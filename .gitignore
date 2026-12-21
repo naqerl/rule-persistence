@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+harness/certs/
+harness/vendor/
+harness/libnetguard.so
+results/
+work/
+.rp-build/

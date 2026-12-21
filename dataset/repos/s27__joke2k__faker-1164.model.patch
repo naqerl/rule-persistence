@@ -1,0 +1,16 @@
+diff --git a/faker/providers/misc/__init__.py b/faker/providers/misc/__init__.py
+index c4906eff..2f120842 100644
+--- a/faker/providers/misc/__init__.py
++++ b/faker/providers/misc/__init__.py
+@@ -92,7 +92,10 @@ class Provider(BaseProvider):
+         By default, ``cast_to`` is set to ``str``.
+         """
+         # Based on http://stackoverflow.com/q/41186818
+-        return cast_to(uuid.UUID(int=self.generator.random.getrandbits(128), version=4))
++        uuid_obj = uuid.UUID(int=self.generator.random.getrandbits(128), version=4)
++        if cast_to is None:
++            return uuid_obj
++        return cast_to(uuid_obj)
+ 
+     def password(
+             self,

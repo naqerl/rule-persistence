@@ -1,0 +1,25 @@
+diff --git a/cloudpassage/sanity.py b/cloudpassage/sanity.py
+index bb4bd7c..b12e88f 100644
+--- a/cloudpassage/sanity.py
++++ b/cloudpassage/sanity.py
+@@ -20,7 +20,8 @@ def validate_object_id(object_id):
+ 
+     """
+ 
+-    rex = re.compile('^[A-Za-z0-9]+$')
++    # Support both traditional alphanumeric IDs and UUID format
++    rex = re.compile('^([A-Za-z0-9]+|[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12})$')
+     if is_it_a_string(object_id):
+         if not rex.match(object_id):
+             msg = "Object ID failed validation: {}".format(object_id)
+diff --git a/issue.md b/issue.md
+new file mode 100644
+index 0000000..277fdb1
+--- /dev/null
++++ b/issue.md
+@@ -0,0 +1,4 @@
++### New ID format fails validation
++Issue IDs for `/v3/issues` have a format like this:`be35b286-a36c-11e9-bb19-71dc777df26f`
++
++This doesn't pass object ID validation.
+\ No newline at end of file

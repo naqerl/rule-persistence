@@ -1,0 +1,19 @@
+diff --git a/lineflow/core.py b/lineflow/core.py
+index b9d31c7..cf8340d 100644
+--- a/lineflow/core.py
++++ b/lineflow/core.py
+@@ -206,6 +206,14 @@ class IterableDataset(Dataset):
+     def __len__(self) -> int:
+         return super(IterableDataset, self).__len__()
+ 
++    def __getitem__(self, index: Union[int, slice]) -> Union[Any, 'IterableDataset']:
++        if isinstance(index, slice):
++            start, stop, step = index.indices(len(self))
++            sliced_data = [self.get_example(i) for i in range(start, stop, step)]
++            return IterableDataset(iter(sliced_data))
++        else:
++            return super(IterableDataset, self).__getitem__(index)
++
+ 
+ class ConcatDataset(Dataset):
+     def __init__(self, *datasets: List[DatasetMixin]) -> None:

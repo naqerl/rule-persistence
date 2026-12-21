@@ -1,0 +1,12 @@
+diff --git a/django_peeringdb/default_settings.py b/django_peeringdb/default_settings.py
+index 23c459d..adea4ad 100644
+--- a/django_peeringdb/default_settings.py
++++ b/django_peeringdb/default_settings.py
+@@ -40,6 +40,7 @@ LOGGING={
+     },
+ }
+ USE_TZ=False
++TIME_ZONE='UTC'
+ # add user defined iso code for Kosovo
+ COUNTRIES_OVERRIDE={
+     'XK': _('Kosovo'),

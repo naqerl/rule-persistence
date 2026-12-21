@@ -1,0 +1,2897 @@
+{
+ "schema": "rule-persistence-harness-fixture-checks-v1",
+ "snapshots": {
+  "s01__encode__starlette-2711": {
+   "ci": {
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s02__minio__minio-py-761": {
+   "ci": {
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s03__sendgrid__sendgrid-python-233": {
+   "ci": {
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s04__awslabs__aws-embedded-metrics-python-20": {
+   "ci": {
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s05__bugsnag__bugsnag-python-333": {
+   "ci": {
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s06__pre-commit__pre-commit-hooks-1039": {
+   "ci": {
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s07__reata__sqllineage-26": {
+   "ci": {
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s08__yt-project__unyt-548": {
+   "ci": {
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s09__adamchainz__apig-wsgi-53": {
+   "ci": {
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s10__facelessuser__soupsieve-80": {
+   "ci": {
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s11__pre-commit__pre-commit-933": {
+   "ci": {
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s12__peterbe__hashin-109": {
+   "ci": {
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s13__peeringdb__django-peeringdb-39": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s14__khornberg__octokit.py-109": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s15__angr__claripy-450": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s16__joblib__joblib-985": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s17__h2non__filetype.py-135": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s18__theskumar__python-dotenv-52": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s19__ucfopen__canvasapi-110": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s20__oasis-open__cti-taxii-client-11": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s21__cdent__gabbi-167": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s22__astanin__python-tabulate-21": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s23__reanahub__reana-client-606": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s24__encode__uvicorn-962": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s25__python-tap__tappy-112": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s26__hgrecco__pint-1113": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s27__joke2k__faker-1164": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s28__duo-labs__py_webauthn-129": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s29__googleapis__python-automl-110": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s30__webscopeio__license.sh-153": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s31__kerrickstaley__genanki-89": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s32__tofunlp__lineflow-254": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s33__unt-libraries__edtf-validate-29": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s34__allo-media__text2num-77": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s35__creisle__markdown_refdocs-19": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s36__tornadoweb__tornado-2745": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s37__simphony__tornado-webapi-19": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s38__cloudpassage__cloudpassage-halo-python-sdk-195": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s39__planetlabs__planet-client-python-900": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s40__exxamalte__python-georss-qld-bushfire-alert-client-30": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s41__joshtemple__lkml-55": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s42__asottile__setup-cfg-fmt-41": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s43__crccheck__project_runpy-17": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s44__darosior__python-bip32-10": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s45__paambaati__mae-2": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s46__btel__svg_utils-62": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s47__repobee__repobee-207": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s48__hgrecco__pint-pandas-104": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s49__google__latexify_py-47": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s50__jamesls__jmeslog-10": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s51__macbre__sql-metadata-387": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s52__cloudevents__sdk-python-172": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s53__rabitt__pysox-104": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s54__dwavesystems__dwave-cloud-client-421": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s55__KIT-IAI__pyWATTS-125": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s56__bskinn__sphobjinv-226": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s57__jpadilla__pyjwt-847": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s58__delfick__python-dict2xml-27": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s59__facelessuser__wcmatch-45": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s60__sgaynetdinov__py-vkontakte-28": {
+   "ci": {
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_scanner",
+     "baseline_scanner_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "ok": true,
+    "scanner_baseline_rc": 1,
+    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  }
+ }
+}

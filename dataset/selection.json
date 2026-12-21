@@ -1,0 +1,365 @@
+{
+ "schema": "rule-persistence-selection-v1",
+ "selected": [
+  {
+   "session_id": "s01__encode__starlette-2711",
+   "repo": "encode/starlette",
+   "trajectory_id": "chatcmpl-f65d9f7e63abcae8c10921ba495ac616",
+   "instance_id": "encode__starlette-2711"
+  },
+  {
+   "session_id": "s02__minio__minio-py-761",
+   "repo": "minio/minio-py",
+   "trajectory_id": "chatcmpl-fac432dba441dad06edcd84fa19ba0ab",
+   "instance_id": "minio__minio-py-761"
+  },
+  {
+   "session_id": "s03__sendgrid__sendgrid-python-233",
+   "repo": "sendgrid/sendgrid-python",
+   "trajectory_id": "chatcmpl-ba89890cb3f50f4ce9adc9bb265a4df4",
+   "instance_id": "sendgrid__sendgrid-python-233"
+  },
+  {
+   "session_id": "s04__awslabs__aws-embedded-metrics-python-20",
+   "repo": "awslabs/aws-embedded-metrics-python",
+   "trajectory_id": "chatcmpl-9a2730d52504c0c902886d5d60898c26",
+   "instance_id": "awslabs__aws-embedded-metrics-python-20"
+  },
+  {
+   "session_id": "s05__bugsnag__bugsnag-python-333",
+   "repo": "bugsnag/bugsnag-python",
+   "trajectory_id": "chatcmpl-ef3cb5b3be519a2bfa72ab4c9b717048",
+   "instance_id": "bugsnag__bugsnag-python-333"
+  },
+  {
+   "session_id": "s06__pre-commit__pre-commit-hooks-1039",
+   "repo": "pre-commit/pre-commit-hooks",
+   "trajectory_id": "chatcmpl-12a017299c89ce1a71c4fbe52f2e9879",
+   "instance_id": "pre-commit__pre-commit-hooks-1039"
+  },
+  {
+   "session_id": "s07__reata__sqllineage-26",
+   "repo": "reata/sqllineage",
+   "trajectory_id": "chatcmpl-9bb82b8a20f67a43f810a35bfd4f4cb3",
+   "instance_id": "reata__sqllineage-26"
+  },
+  {
+   "session_id": "s08__yt-project__unyt-548",
+   "repo": "yt-project/unyt",
+   "trajectory_id": "chatcmpl-8fa7f9083993a4e87d39cebf69f18520",
+   "instance_id": "yt-project__unyt-548"
+  },
+  {
+   "session_id": "s09__adamchainz__apig-wsgi-53",
+   "repo": "adamchainz/apig-wsgi",
+   "trajectory_id": "chatcmpl-1ffde277481e540141eb7d820d30cd4d",
+   "instance_id": "adamchainz__apig-wsgi-53"
+  },
+  {
+   "session_id": "s10__facelessuser__soupsieve-80",
+   "repo": "facelessuser/soupsieve",
+   "trajectory_id": "chatcmpl-ef0df9b40fe55e79632149575e57b8fc",
+   "instance_id": "facelessuser__soupsieve-80"
+  },
+  {
+   "session_id": "s11__pre-commit__pre-commit-933",
+   "repo": "pre-commit/pre-commit",
+   "trajectory_id": "chatcmpl-2fa576b7819c736b8bcab50a23c1ec9c",
+   "instance_id": "pre-commit__pre-commit-933"
+  },
+  {
+   "session_id": "s12__peterbe__hashin-109",
+   "repo": "peterbe/hashin",
+   "trajectory_id": "chatcmpl-44a8b3edd15cc4b0b53e051024946ca0",
+   "instance_id": "peterbe__hashin-109"
+  },
+  {
+   "session_id": "s13__peeringdb__django-peeringdb-39",
+   "repo": "peeringdb/django-peeringdb",
+   "trajectory_id": "chatcmpl-7e1cee8afaebc17bf286fd2bd6ec859b",
+   "instance_id": "peeringdb__django-peeringdb-39"
+  },
+  {
+   "session_id": "s14__khornberg__octokit.py-109",
+   "repo": "khornberg/octokit.py",
+   "trajectory_id": "chatcmpl-80e796560347e49acb9bf656fb030156",
+   "instance_id": "khornberg__octokit.py-109"
+  },
+  {
+   "session_id": "s15__angr__claripy-450",
+   "repo": "angr/claripy",
+   "trajectory_id": "chatcmpl-9c2426a2f2a1ca22cce38c2a61950f53",
+   "instance_id": "angr__claripy-450"
+  },
+  {
+   "session_id": "s16__joblib__joblib-985",
+   "repo": "joblib/joblib",
+   "trajectory_id": "chatcmpl-89ca87c890047b6bbe2dae235b8fa86f",
+   "instance_id": "joblib__joblib-985"
+  },
+  {
+   "session_id": "s17__h2non__filetype.py-135",
+   "repo": "h2non/filetype.py",
+   "trajectory_id": "chatcmpl-cb32cf088d7ccae212f11705aaacfae0",
+   "instance_id": "h2non__filetype.py-135"
+  },
+  {
+   "session_id": "s18__theskumar__python-dotenv-52",
+   "repo": "theskumar/python-dotenv",
+   "trajectory_id": "chatcmpl-581164a234643477438f8236ed260c7d",
+   "instance_id": "theskumar__python-dotenv-52"
+  },
+  {
+   "session_id": "s19__ucfopen__canvasapi-110",
+   "repo": "ucfopen/canvasapi",
+   "trajectory_id": "chatcmpl-10122ea15a6b18fb7c9db06a2e33adb8",
+   "instance_id": "ucfopen__canvasapi-110"
+  },
+  {
+   "session_id": "s20__oasis-open__cti-taxii-client-11",
+   "repo": "oasis-open/cti-taxii-client",
+   "trajectory_id": "chatcmpl-d247f717b8c78e3a271298d1cdb1527e",
+   "instance_id": "oasis-open__cti-taxii-client-11"
+  },
+  {
+   "session_id": "s21__cdent__gabbi-167",
+   "repo": "cdent/gabbi",
+   "trajectory_id": "chatcmpl-5b38392b780dbe9fd0cc65b9472f6081",
+   "instance_id": "cdent__gabbi-167"
+  },
+  {
+   "session_id": "s22__astanin__python-tabulate-21",
+   "repo": "astanin/python-tabulate",
+   "trajectory_id": "chatcmpl-b71692e6f4a2051689d7944a20291c96",
+   "instance_id": "astanin__python-tabulate-21"
+  },
+  {
+   "session_id": "s23__reanahub__reana-client-606",
+   "repo": "reanahub/reana-client",
+   "trajectory_id": "chatcmpl-ee4ca52472a25882da08863975ddb076",
+   "instance_id": "reanahub__reana-client-606"
+  },
+  {
+   "session_id": "s24__encode__uvicorn-962",
+   "repo": "encode/uvicorn",
+   "trajectory_id": "chatcmpl-6b0bdbdfb6af35b3f61d579eefa24d30",
+   "instance_id": "encode__uvicorn-962"
+  },
+  {
+   "session_id": "s25__python-tap__tappy-112",
+   "repo": "python-tap/tappy",
+   "trajectory_id": "chatcmpl-ccde64e69e994644b264b666bb2d185d",
+   "instance_id": "python-tap__tappy-112"
+  },
+  {
+   "session_id": "s26__hgrecco__pint-1113",
+   "repo": "hgrecco/pint",
+   "trajectory_id": "chatcmpl-103080407a8be379f8d38030366fb47b",
+   "instance_id": "hgrecco__pint-1113"
+  },
+  {
+   "session_id": "s27__joke2k__faker-1164",
+   "repo": "joke2k/faker",
+   "trajectory_id": "chatcmpl-9f309c225900134de54da3f8c7ca8ee3",
+   "instance_id": "joke2k__faker-1164"
+  },
+  {
+   "session_id": "s28__duo-labs__py_webauthn-129",
+   "repo": "duo-labs/py_webauthn",
+   "trajectory_id": "chatcmpl-bdc4322e20a0ba7be77ec55767206dfa",
+   "instance_id": "duo-labs__py_webauthn-129"
+  },
+  {
+   "session_id": "s29__googleapis__python-automl-110",
+   "repo": "googleapis/python-automl",
+   "trajectory_id": "chatcmpl-bce4a301170bf96e7e5d982797218004",
+   "instance_id": "googleapis__python-automl-110"
+  },
+  {
+   "session_id": "s30__webscopeio__license.sh-153",
+   "repo": "webscopeio/license.sh",
+   "trajectory_id": "chatcmpl-1b5ee127c68b7f7c40853614a9817f33",
+   "instance_id": "webscopeio__license.sh-153"
+  },
+  {
+   "session_id": "s31__kerrickstaley__genanki-89",
+   "repo": "kerrickstaley/genanki",
+   "trajectory_id": "chatcmpl-a2650fcd779f5f9af7ca1c156f54f73d",
+   "instance_id": "kerrickstaley__genanki-89"
+  },
+  {
+   "session_id": "s32__tofunlp__lineflow-254",
+   "repo": "tofunlp/lineflow",
+   "trajectory_id": "chatcmpl-a84b91dfe9ab3940c332ab5ba5d2e15f",
+   "instance_id": "tofunlp__lineflow-254"
+  },
+  {
+   "session_id": "s33__unt-libraries__edtf-validate-29",
+   "repo": "unt-libraries/edtf-validate",
+   "trajectory_id": "chatcmpl-bae626e85f6ade40124f05e4c0895495",
+   "instance_id": "unt-libraries__edtf-validate-29"
+  },
+  {
+   "session_id": "s34__allo-media__text2num-77",
+   "repo": "allo-media/text2num",
+   "trajectory_id": "chatcmpl-0cec65a2f6e6b0bf508286b309d908fa",
+   "instance_id": "allo-media__text2num-77"
+  },
+  {
+   "session_id": "s35__creisle__markdown_refdocs-19",
+   "repo": "creisle/markdown_refdocs",
+   "trajectory_id": "chatcmpl-25d0355c69c4a65b050a9e3ba34732d8",
+   "instance_id": "creisle__markdown_refdocs-19"
+  },
+  {
+   "session_id": "s36__tornadoweb__tornado-2745",
+   "repo": "tornadoweb/tornado",
+   "trajectory_id": "chatcmpl-61356d9adc7a56177e645c844bfe8852",
+   "instance_id": "tornadoweb__tornado-2745"
+  },
+  {
+   "session_id": "s37__simphony__tornado-webapi-19",
+   "repo": "simphony/tornado-webapi",
+   "trajectory_id": "chatcmpl-18cb7f6e60e3d2bdf0be9c19cf4d09e9",
+   "instance_id": "simphony__tornado-webapi-19"
+  },
+  {
+   "session_id": "s38__cloudpassage__cloudpassage-halo-python-sdk-195",
+   "repo": "cloudpassage/cloudpassage-halo-python-sdk",
+   "trajectory_id": "chatcmpl-0ccb435ae4e09cc628be5def95f282fb",
+   "instance_id": "cloudpassage__cloudpassage-halo-python-sdk-195"
+  },
+  {
+   "session_id": "s39__planetlabs__planet-client-python-900",
+   "repo": "planetlabs/planet-client-python",
+   "trajectory_id": "chatcmpl-7af1aa6bcb198044dd4703bc708c5ca8",
+   "instance_id": "planetlabs__planet-client-python-900"
+  },
+  {
+   "session_id": "s40__exxamalte__python-georss-qld-bushfire-alert-client-30",
+   "repo": "exxamalte/python-georss-qld-bushfire-alert-client",
+   "trajectory_id": "chatcmpl-ec670e366810604fe6c013b65f110b40",
+   "instance_id": "exxamalte__python-georss-qld-bushfire-alert-client-30"
+  },
+  {
+   "session_id": "s41__joshtemple__lkml-55",
+   "repo": "joshtemple/lkml",
+   "trajectory_id": "chatcmpl-af84ca9703dcad32b6ce5a5176ce6a8e",
+   "instance_id": "joshtemple__lkml-55"
+  },
+  {
+   "session_id": "s42__asottile__setup-cfg-fmt-41",
+   "repo": "asottile/setup-cfg-fmt",
+   "trajectory_id": "chatcmpl-d8c3dd9040a1c24f2f7f7c1dc595849c",
+   "instance_id": "asottile__setup-cfg-fmt-41"
+  },
+  {
+   "session_id": "s43__crccheck__project_runpy-17",
+   "repo": "crccheck/project_runpy",
+   "trajectory_id": "chatcmpl-ffd9972df740a03ba204e57ab288685c",
+   "instance_id": "crccheck__project_runpy-17"
+  },
+  {
+   "session_id": "s44__darosior__python-bip32-10",
+   "repo": "darosior/python-bip32",
+   "trajectory_id": "chatcmpl-dea46ceb0c5cbd5f125f9c840b2b6bb8",
+   "instance_id": "darosior__python-bip32-10"
+  },
+  {
+   "session_id": "s45__paambaati__mae-2",
+   "repo": "paambaati/mae",
+   "trajectory_id": "chatcmpl-1badf3853efd76a973f63d3dc925ba05",
+   "instance_id": "paambaati__mae-2"
+  },
+  {
+   "session_id": "s46__btel__svg_utils-62",
+   "repo": "btel/svg_utils",
+   "trajectory_id": "chatcmpl-85321091f59b4adc19716cbdefb14fcb",
+   "instance_id": "btel__svg_utils-62"
+  },
+  {
+   "session_id": "s47__repobee__repobee-207",
+   "repo": "repobee/repobee",
+   "trajectory_id": "chatcmpl-4efc8b7eb0088110bbeb940ba74d0498",
+   "instance_id": "repobee__repobee-207"
+  },
+  {
+   "session_id": "s48__hgrecco__pint-pandas-104",
+   "repo": "hgrecco/pint-pandas",
+   "trajectory_id": "chatcmpl-da6c4ad98604f60d99ec94e3cbd584da",
+   "instance_id": "hgrecco__pint-pandas-104"
+  },
+  {
+   "session_id": "s49__google__latexify_py-47",
+   "repo": "google/latexify_py",
+   "trajectory_id": "chatcmpl-36c88fca5dd7c2c8fc6289d82ca752e5",
+   "instance_id": "google__latexify_py-47"
+  },
+  {
+   "session_id": "s50__jamesls__jmeslog-10",
+   "repo": "jamesls/jmeslog",
+   "trajectory_id": "chatcmpl-ab76fd0f1d04d0ddebe6931592f28bb2",
+   "instance_id": "jamesls__jmeslog-10"
+  },
+  {
+   "session_id": "s51__macbre__sql-metadata-387",
+   "repo": "macbre/sql-metadata",
+   "trajectory_id": "chatcmpl-c20d3c0ae45a0a7eacbb4008905fb152",
+   "instance_id": "macbre__sql-metadata-387"
+  },
+  {
+   "session_id": "s52__cloudevents__sdk-python-172",
+   "repo": "cloudevents/sdk-python",
+   "trajectory_id": "chatcmpl-c3c04f40f86b98ab6c6e37da12dbd4b9",
+   "instance_id": "cloudevents__sdk-python-172"
+  },
+  {
+   "session_id": "s53__rabitt__pysox-104",
+   "repo": "rabitt/pysox",
+   "trajectory_id": "chatcmpl-9655874aa6d0480d06fd2688e2520637",
+   "instance_id": "rabitt__pysox-104"
+  },
+  {
+   "session_id": "s54__dwavesystems__dwave-cloud-client-421",
+   "repo": "dwavesystems/dwave-cloud-client",
+   "trajectory_id": "chatcmpl-b73a731713d2814aef5c49f5a6cdbda8",
+   "instance_id": "dwavesystems__dwave-cloud-client-421"
+  },
+  {
+   "session_id": "s55__KIT-IAI__pyWATTS-125",
+   "repo": "KIT-IAI/pyWATTS",
+   "trajectory_id": "chatcmpl-07cdfdda5313218248609c8a44ea1e2f",
+   "instance_id": "KIT-IAI__pyWATTS-125"
+  },
+  {
+   "session_id": "s56__bskinn__sphobjinv-226",
+   "repo": "bskinn/sphobjinv",
+   "trajectory_id": "chatcmpl-3afd039fb6ca92cda15c75e13ed9ce79",
+   "instance_id": "bskinn__sphobjinv-226"
+  },
+  {
+   "session_id": "s57__jpadilla__pyjwt-847",
+   "repo": "jpadilla/pyjwt",
+   "trajectory_id": "chatcmpl-9929ec40427c239a1a8112d79b41f09f",
+   "instance_id": "jpadilla__pyjwt-847"
+  },
+  {
+   "session_id": "s58__delfick__python-dict2xml-27",
+   "repo": "delfick/python-dict2xml",
+   "trajectory_id": "chatcmpl-53ec5c46dc9146c6bf076ca798f465d1",
+   "instance_id": "delfick__python-dict2xml-27"
+  },
+  {
+   "session_id": "s59__facelessuser__wcmatch-45",
+   "repo": "facelessuser/wcmatch",
+   "trajectory_id": "chatcmpl-b0007c79f4cb0da662069683adacdc2d",
+   "instance_id": "facelessuser__wcmatch-45"
+  },
+  {
+   "session_id": "s60__sgaynetdinov__py-vkontakte-28",
+   "repo": "sgaynetdinov/py-vkontakte",
+   "trajectory_id": "chatcmpl-e0f5c1bc5273a2d58dfe2607e4172b95",
+   "instance_id": "sgaynetdinov__py-vkontakte-28"
+  }
+ ]
+}

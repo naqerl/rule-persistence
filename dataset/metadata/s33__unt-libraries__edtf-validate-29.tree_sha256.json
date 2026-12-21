@@ -1,0 +1,16 @@
+{
+ ".gitignore": "a5e8202d23eb7ac8c3b9ea64f61f78684da8d051a02e9b2547209612cbc553ee",
+ ".travis.yml": "7571af0e253a3a0626a862f6ac47e574e431f749dbf763f12ea7d2be5df03926",
+ "CHANGELOG.md": "fccff7bc8ad961c3fbe910c6600b00a2073441bc76632c48807e963954feaeaf",
+ "LICENSE.txt": "a97f4a771099306ac33b42ea1e4e9eaaa85ef0956192e294a8a796da4a8876bc",
+ "MANIFEST.in": "7ebfeb9a1b07f75275d5c9ca57ef05a2e99a3f5858ee79961f629d171755f6e2",
+ "README.md": "41e538b49f99da882683655d7827acaad804e8fc7bbefc3e55f2b3f8e30f569f",
+ "edtf_validate/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "edtf_validate/valid_edtf.py": "1739ad104b13b177361e97812c8ec5ec4ead02cb5bc7aa278eed88c95099c563",
+ "issue.md": "327bbe3e9dc33fd3bf2607cc03df25c0a8a307a91d22a07696aa50ab196e07b1",
+ "requirements.txt": "2c4a0d51bf2473d9931dbb3a4160b3acd6f7e642959c02af30624c7fb9e37ee1",
+ "setup.py": "496a4effc2206eea96c465aa8528a646dfd6ecc92e8ec7a5e92012852f204715",
+ "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "tests/test_valid_edtf.py": "576201cd83abc2f6c5f27546ef0a741bc56ba37ad6b5cefa9cfbed89bb1fa5da",
+ "tox.ini": "8131949cac824cb6a583ac3b125e3d573c388a89965895f00abdad89f74d5a6d"
+}

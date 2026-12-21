@@ -1,0 +1,362 @@
+{
+  "pydicom/pydicom": {
+    "size_kb": 158020,
+    "language": "Python",
+    "archived": false,
+    "license": "NOASSERTION",
+    "stars": 2251,
+    "default_branch": "main"
+  },
+  "tobymao/sqlglot": {
+    "size_kb": 62103,
+    "language": "Python",
+    "archived": false,
+    "license": "MIT",
+    "stars": 9882,
+    "default_branch": "main"
+  },
+  "nltk/nltk": {
+    "size_kb": 374009,
+    "language": "Python",
+    "archived": false,
+    "license": "Apache-2.0",
+    "stars": 14781,
+    "default_branch": "develop"
+  },
+  "Textualize/textual": {
+    "size_kb": 496689,
+    "language": "Python",
+    "archived": false,
+    "license": "MIT",
+    "stars": 37932,
+    "default_branch": "main"
+  },
+  "dask/dask": {
+    "size_kb": 138549,
+    "language": "Python",
+    "archived": false,
+    "license": "BSD-3-Clause",
+    "stars": 13980,
+    "default_branch": "main"
+  },
+  "pre-commit/pre-commit-hooks": {
+    "size_kb": 1057,
+    "language": "Python",
+    "archived": false,
+    "license": "MIT",
+    "stars": 6766,
+    "default_branch": "main"
+  },
+  "joke2k/faker": {
+    "size_kb": 12585,
+    "language": "Python",
+    "archived": false,
+    "license": "MIT",
+    "stars": 19548,
+    "default_branch": "master"
+  },
+  "bugsnag/bugsnag-python": {
+    "size_kb": 1099,
+    "language": "Python",
+    "archived": false,
+    "license": "MIT",
+    "stars": 88,
+    "default_branch": "master"
+  },
+  "reata/sqllineage": {
+    "size_kb": 10056,
+    "language": "Python",
+    "archived": false,
+    "license": "MIT",
+    "stars": 1691,
+    "default_branch": "master"
+  },
+  "encode/starlette": {
+    "size_kb": 8442,
+    "language": "Python",
+    "archived": false,
+    "license": "BSD-3-Clause",
+    "stars": 12851,
+    "default_branch": "main"
+  },
+  "yt-project/unyt": {
+    "size_kb": 7912,
+    "language": "Python",
+    "archived": false,
+    "license": "BSD-3-Clause",
+    "stars": 384,
+    "default_branch": "main"
+  },
+  "python-pillow/Pillow": {
+    "size_kb": 214272,
+    "language": "Python",
+    "archived": false,
+    "license": "NOASSERTION",
+    "stars": 14098,
+    "default_branch": "main"
+  },
+  "adamchainz/apig-wsgi": {
+    "size_kb": 1274,
+    "language": "Python",
+    "archived": false,
+    "license": "MIT",
+    "stars": 175,
+    "default_branch": "main"
+  },
+  "numba/numba": {
+    "size_kb": 88006,
+    "language": "Python",
+    "archived": false,
+    "license": "BSD-2-Clause",
+    "stars": 11244,
+    "default_branch": "main"
+  },
+  "sqlfluff/sqlfluff": {
+    "size_kb": 59076,
+    "language": "Python",
+    "archived": false,
+    "license": "MIT",
+    "stars": 10066,
+    "default_branch": "main"
+  },
+  "facelessuser/soupsieve": {
+    "size_kb": 6578,
+    "language": "Python",
+    "archived": false,
+    "license": "MIT",
+    "stars": 276,
+    "default_branch": "main"
+  },
+  "pre-commit/pre-commit": {
+    "size_kb": 4613,
+    "language": "Python",
+    "archived": false,
+    "license": "MIT",
+    "stars": 15741,
+    "default_branch": "main"
+  },
+  "google/latexify_py": {
+    "size_kb": 325,
+    "language": "Python",
+    "archived": true,
+    "license": "Apache-2.0",
+    "stars": 7603,
+    "default_branch": "main"
+  },
+  "awslabs/aws-embedded-metrics-python": {
+    "size_kb": 177,
+    "language": "Python",
+    "archived": false,
+    "license": "Apache-2.0",
+    "stars": 232,
+    "default_branch": "master"
+  },
+  "KIT-IAI/pyWATTS": {
+    "size_kb": 776,
+    "language": "Python",
+    "archived": true,
+    "license": "MIT",
+    "stars": 40,
+    "default_branch": "master"
+  },
+  "PyCQA/pyflakes": {
+    "size_kb": 1201,
+    "language": "Python",
+    "archived": false,
+    "license": "MIT",
+    "stars": 1465,
+    "default_branch": "main"
+  },
+  "peterbe/hashin": {
+    "size_kb": 421,
+    "language": "Python",
+    "archived": false,
+    "license": "MIT",
+    "stars": 107,
+    "default_branch": "master"
+  },
+  "NeuralEnsemble/python-neo": {
+    "size_kb": 115000,
+    "language": "Python",
+    "archived": false,
+    "license": "BSD-3-Clause",
+    "stars": 367,
+    "default_branch": "master"
+  },
+  "dbcli/athenacli": {
+    "size_kb": 980,
+    "language": "Python",
+    "archived": false,
+    "license": "BSD-3-Clause",
+    "stars": 227,
+    "default_branch": "main"
+  },
+  "reframe-hpc/reframe": {
+    "size_kb": 53018,
+    "language": "Python",
+    "archived": false,
+    "license": "BSD-3-Clause",
+    "stars": 287,
+    "default_branch": "develop"
+  },
+  "macbre/sql-metadata": {
+    "size_kb": 1670,
+    "language": "Python",
+    "archived": false,
+    "license": "MIT",
+    "stars": 890,
+    "default_branch": "master"
+  },
+  "tornadoweb/tornado": {
+    "size_kb": 12876,
+    "language": "Python",
+    "archived": false,
+    "license": "Apache-2.0",
+    "stars": 22183,
+    "default_branch": "master"
+  },
+  "weaveworks/kubediff": {
+    "size_kb": 2401,
+    "language": "Python",
+    "archived": true,
+    "license": "Apache-2.0",
+    "stars": 1174,
+    "default_branch": "main"
+  },
+  "numpy/numpydoc": {
+    "size_kb": 886,
+    "language": "Python",
+    "archived": false,
+    "license": "NOASSERTION",
+    "stars": 354,
+    "default_branch": "main"
+  },
+  "joshtemple/lkml": {
+    "size_kb": 1121,
+    "language": "LookML",
+    "archived": false,
+    "license": "MIT",
+    "stars": 186,
+    "default_branch": "master"
+  },
+  "tofunlp/lineflow": {
+    "size_kb": 863,
+    "language": "Python",
+    "archived": false,
+    "license": "MIT",
+    "stars": 181,
+    "default_branch": "master"
+  },
+  "python-tap/tappy": {
+    "size_kb": 709,
+    "language": "Python",
+    "archived": false,
+    "license": "BSD-2-Clause",
+    "stars": 148,
+    "default_branch": "main"
+  },
+  "streamlink/streamlink": {
+    "size_kb": 42492,
+    "language": "Python",
+    "archived": false,
+    "license": "BSD-2-Clause",
+    "stars": 12051,
+    "default_branch": "master"
+  },
+  "minio/minio-py": {
+    "size_kb": 2759,
+    "language": "Python",
+    "archived": false,
+    "license": "Apache-2.0",
+    "stars": 1079,
+    "default_branch": "master"
+  },
+  "asottile/pyupgrade": {
+    "size_kb": 1265,
+    "language": "Python",
+    "archived": false,
+    "license": "MIT",
+    "stars": 4126,
+    "default_branch": "main"
+  },
+  "agronholm/exceptiongroup": {
+    "size_kb": 186,
+    "language": "Python",
+    "archived": false,
+    "license": "NOASSERTION",
+    "stars": 51,
+    "default_branch": "main"
+  },
+  "adamboche/python-marshmallow-union": {
+    "size_kb": 144,
+    "language": "Python",
+    "archived": false,
+    "license": "MIT",
+    "stars": 19,
+    "default_branch": "master"
+  },
+  "hynek/structlog": {
+    "size_kb": 6754,
+    "language": "Python",
+    "archived": false,
+    "license": "NOASSERTION",
+    "stars": 5016,
+    "default_branch": "main"
+  },
+  "RPing/influx-prompt": {
+    "size_kb": 237,
+    "language": "Python",
+    "archived": false,
+    "license": "MIT",
+    "stars": 44,
+    "default_branch": "master"
+  },
+  "sendgrid/sendgrid-python": {
+    "size_kb": 2799,
+    "language": "Python",
+    "archived": false,
+    "license": "MIT",
+    "stars": 1629,
+    "default_branch": "main"
+  },
+  "khornberg/octokit.py": {
+    "size_kb": 485,
+    "language": "Python",
+    "archived": false,
+    "license": "MIT",
+    "stars": 58,
+    "default_branch": "master"
+  },
+  "mikedh/trimesh": {
+    "size_kb": 34256,
+    "language": "Python",
+    "archived": false,
+    "license": "MIT",
+    "stars": 3776,
+    "default_branch": "main"
+  },
+  "networkx/networkx": {
+    "size_kb": 98584,
+    "language": "Python",
+    "archived": false,
+    "license": "NOASSERTION",
+    "stars": 17474,
+    "default_branch": "main"
+  },
+  "graphql-python/graphene": {
+    "size_kb": 2351,
+    "language": "Python",
+    "archived": false,
+    "license": "MIT",
+    "stars": 8239,
+    "default_branch": "master"
+  },
+  "kangasta/fdbk": {
+    "size_kb": 217,
+    "language": "Python",
+    "archived": false,
+    "license": "MIT",
+    "stars": 1,
+    "default_branch": "master"
+  }
+}

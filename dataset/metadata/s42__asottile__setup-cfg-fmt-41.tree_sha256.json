@@ -1,0 +1,16 @@
+{
+ ".gitignore": "673b77d9b01460c5a586bdbf7f0353699f1984e47a36974667a779c9cc349efe",
+ ".pre-commit-config.yaml": "eb57ed82d787b54a66788a06fc4c6dbe7c3fe19e016da696a62cddab18462aa8",
+ ".pre-commit-hooks.yaml": "2d6a48253280ceaa473053c2b35402fba0db5ebbcc0349d913ffcd4d4bd990b4",
+ "LICENSE": "ec23c4aef7ee6ef24530669b023a9ba700cadaa1cf5f5ae167cd16be467b66f5",
+ "README.md": "04e2fdf19f44167f457e462bb339e1c8bf4057d9852c95723b26ab10e0143bd3",
+ "azure-pipelines.yml": "6ca4cb41c033702dab6a6ef98801fd3a9bcb5df6e0a9d6efb50be94596e162a8",
+ "issue.md": "9af89c72d9d4848770c20727954596d34b3f6a2bb5caab06ec9621bbe216e0ec",
+ "requirements-dev.txt": "10846cbe2fca01d7ff15217783825137fe655831e1407f3587029b94ff89b6a6",
+ "setup.cfg": "d3ca3b480dff6aef75a2c5317acc035fc2733a34070f755cef090f948513a47a",
+ "setup.py": "76189f7511a9eb8dab0ccaf022097f598fa32c3026ce2c2174ea7e7c3fccc71e",
+ "setup_cfg_fmt.py": "f19ebb36955c62836bb05a0e851ff44a3e50ddbae275c3ecbb4b2e2cb8ab1761",
+ "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "tests/setup_cfg_fmt_test.py": "e8a29e4133bd03fe453b7dbea3debcb966be55c03be2633f686bdd11d74cfb6d",
+ "tox.ini": "9c63bfeb4690e12e73f9c06224047d271e59672b670db51eb0bd6ca9fe437e57"
+}

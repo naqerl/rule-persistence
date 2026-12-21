@@ -1,0 +1,22 @@
+diff --git a/starlette/staticfiles.py b/starlette/staticfiles.py
+index 7498c30..5dc3f04 100644
+--- a/starlette/staticfiles.py
++++ b/starlette/staticfiles.py
+@@ -150,12 +150,16 @@ class StaticFiles:
+ 
+     def lookup_path(self, path: str) -> tuple[str, os.stat_result | None]:
+         for directory in self.all_directories:
++            # Resolve directory path first to handle cases where directory itself is a symlink
++            if self.follow_symlink:
++                directory = os.path.abspath(directory)
++            else:
++                directory = os.path.realpath(directory)
+             joined_path = os.path.join(directory, path)
+             if self.follow_symlink:
+                 full_path = os.path.abspath(joined_path)
+             else:
+                 full_path = os.path.realpath(joined_path)
+-            directory = os.path.realpath(directory)
+             if os.path.commonpath([full_path, directory]) != directory:
+                 # Don't allow misbehaving clients to break out of the static files
+                 # directory.

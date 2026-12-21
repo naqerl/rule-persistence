@@ -1,0 +1,28 @@
+diff --git a/issue.md b/issue.md
+new file mode 100644
+index 0000000..0c45854
+--- /dev/null
++++ b/issue.md
+@@ -0,0 +1,2 @@
++### Spanish numbers like ciento veintitrés not correctly converted
++The number "ciento veintitrés" in Spanish is converted to 100 instead of 123. It seems "veintitrés" is not recognized.
+\ No newline at end of file
+diff --git a/text_to_num/lang/spanish.py b/text_to_num/lang/spanish.py
+index cecbf8d..3e7bc5d 100644
+--- a/text_to_num/lang/spanish.py
++++ b/text_to_num/lang/spanish.py
+@@ -61,6 +61,14 @@ STENS: Dict[str, int] = {
+     )
+ }
+ 
++# Add accented versions
++STENS.update({
++    "dieciséis": 16,
++    "veintidós": 22,
++    "veintitrés": 23,
++    "veintiséis": 26,
++})
++
+ # Ten multiples
+ # Ten multiples may be followed by a unit only;
+ MTENS: Dict[str, int] = {

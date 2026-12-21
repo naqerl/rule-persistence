@@ -1,0 +1,3 @@
+# vendored for offline runs in harness/vendor (not committed):
+#   uv pip install --python /usr/bin/python3 --target harness/vendor tiktoken==0.14.0
+tiktoken==0.14.0

@@ -1,0 +1,15 @@
+diff --git a/soupsieve/css_parser.py b/soupsieve/css_parser.py
+index c41ce7e..18dba4b 100644
+--- a/soupsieve/css_parser.py
++++ b/soupsieve/css_parser.py
+@@ -518,8 +518,8 @@ class CSSParser(object):
+                 s2 += nth_parts.group('b')
+             else:
+                 s2 = '0'
+-            s1 = int(s1, 16)
+-            s2 = int(s2, 16)
++            s1 = int(s1)
++            s2 = int(s2)
+ 
+         pseudo_sel = util.lower(m.group('pseudo_nth' + postfix))
+         if postfix == '_child':

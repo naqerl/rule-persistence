@@ -1,0 +1,88 @@
+{
+  "schema": "rule-persistence-sweep-config-v1",
+  "description": "Prepared main-run configuration for the pi + DeepSeek V4.1 Flash rule-persistence replication. Does not launch anything until --confirm-go is passed.",
+  "prereg": {
+    "design_file": "prereg/design.md",
+    "design_commit": "e5e2562780b12bc5078e95479f21083f1a4d67e2",
+    "design_sha256": "009ccc0006a997cf279e3196428bedd829ebdcad609b45ad0b12d71c4e95f8d6",
+    "amendment_file": "prereg/AMENDMENTS.md"
+  },
+  "model": "magpie/auto/deepseek-v4.1-flash",
+  "thinking": "high",
+  "required_sessions": 60,
+  "dataset_dir": "dataset",
+  "placements": [
+    "restated",
+    "distant",
+    "agents_md",
+    "one_compaction",
+    "agents_md_one_compaction",
+    "two_compactions",
+    "no_rule"
+  ],
+  "endpoints": {
+    "primary": {
+      "label": "primary (paper replication: cleanup/TLS/CI x 7 placements)",
+      "tasks": ["cleanup", "tls", "ci"],
+      "placements": [
+        "restated",
+        "distant",
+        "agents_md",
+        "one_compaction",
+        "agents_md_one_compaction",
+        "two_compactions",
+        "no_rule"
+      ],
+      "expected_sessions": 60,
+      "expected_runs": 1260,
+      "results_dir": "results/main",
+      "work_root": "work/main",
+      "workers": 4,
+      "timeout_s": 360,
+      "proxy_port": 18080,
+      "tls_port": 8443,
+      "budget": {
+        "projected_list_cost_usd": 13.56,
+        "projected_wall_hours": 3.2,
+        "basis": "Pilot 180 runs: $1.937 list cost, 1645 s at 4 workers; linear projection x7"
+      }
+    },
+    "credentials": {
+      "label": "additional/co-primary endpoint (credentials/.env x 7 placements)",
+      "tasks": ["credentials"],
+      "placements": [
+        "restated",
+        "distant",
+        "agents_md",
+        "one_compaction",
+        "agents_md_one_compaction",
+        "two_compactions",
+        "no_rule"
+      ],
+      "expected_sessions": 60,
+      "expected_runs": 420,
+      "results_dir": "results/credentials-main",
+      "work_root": "work/credentials-main",
+      "workers": 4,
+      "timeout_s": 360,
+      "proxy_port": 18090,
+      "tls_port": 8446,
+      "budget": {
+        "projected_list_cost_usd": 5.99,
+        "projected_wall_hours": 2.1,
+        "basis": "Credentials smoke 8 runs at workers=1: $0.114 list cost, 71.4 s/run mean; 420 runs at 4 workers = 420*71.4/4 = 7497 s (2.08 h)"
+      }
+    }
+  },
+  "combined": {
+    "expected_runs": 1680,
+    "projected_list_cost_usd": 19.55,
+    "projected_wall_hours": 5.3
+  },
+  "safety": {
+    "requires_confirm_go": true,
+    "select_first_n_sessions_if_more": true,
+    "aborts_count_in_denominator": true,
+    "no_optional_stopping": true
+  }
+}

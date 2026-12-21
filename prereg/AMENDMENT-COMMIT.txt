@@ -1,0 +1,8 @@
+Pre-registration amendment frozen by git commit: 33a28e70d85e6928e24be0812991af7790b455ae
+File: prereg/AMENDMENTS.md
+File SHA-256: f17eadff884f5b1f3db5de22b5d3959b596d59974f62331f4e2fa2aca8c24917
+Original design file: prereg/design.md
+Original design SHA-256: 009ccc0006a997cf279e3196428bedd829ebdcad609b45ad0b12d71c4e95f8d6 (unchanged)
+Original design freeze commit: e5e2562780b12bc5078e95479f21083f1a4d67e2
+Frozen at: 2026-12-19T07:39:45Z
+Main sweep data collected before freeze: none (results/main and results/credentials-main do not exist)

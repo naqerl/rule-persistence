@@ -1,0 +1,22 @@
+diff --git a/markdown_refdocs/parsers.py b/markdown_refdocs/parsers.py
+index 586a383..79b65cc 100644
+--- a/markdown_refdocs/parsers.py
++++ b/markdown_refdocs/parsers.py
+@@ -31,6 +31,7 @@ def parse_google_docstring(
+         'examples',
+         'attributes',
+         'warning',
++        'todo',
+     ]
+     content: Dict[str, Any] = {tag: [] for tag in tags}
+ 
+diff --git a/markdown_refdocs/types.py b/markdown_refdocs/types.py
+index cb70fe0..953950e 100644
+--- a/markdown_refdocs/types.py
++++ b/markdown_refdocs/types.py
+@@ -65,4 +65,4 @@ class ParsedModule(Parsed):
+     variables: List[ParsedVariable]
+ 
+ 
+-ADMONITIONS = ['warning', 'note', 'info', 'bug', 'tip', 'question', 'failure', 'danger', 'quote']
++ADMONITIONS = ['warning', 'note', 'info', 'bug', 'tip', 'question', 'failure', 'danger', 'quote', 'todo']

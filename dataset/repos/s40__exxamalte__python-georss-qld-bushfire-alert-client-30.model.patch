@@ -1,0 +1,28 @@
+diff --git a/.openhands/TASKS.md b/.openhands/TASKS.md
+new file mode 100644
+index 0000000..cf52bca
+--- /dev/null
++++ b/.openhands/TASKS.md
+@@ -0,0 +1,9 @@
++# Task List
++
++1. ✅ Run reproduction script to verify fix
++
++2. ✅ Run existing tests to ensure no regression
++
++3. ✅ Test edge cases and comprehensive verification
++
++
+diff --git a/georss_qld_bushfire_alert_client/feed.py b/georss_qld_bushfire_alert_client/feed.py
+index 6623a7d..b848064 100644
+--- a/georss_qld_bushfire_alert_client/feed.py
++++ b/georss_qld_bushfire_alert_client/feed.py
+@@ -8,7 +8,7 @@ from georss_client.feed import GeoRssFeed
+ 
+ from .feed_entry import QldBushfireAlertFeedEntry
+ 
+-URL: Final = "https://www.qfes.qld.gov.au/data/alerts/bushfireAlert.xml"
++URL: Final = "https://publiccontent-gis-psba-qld-gov-au.s3.amazonaws.com/content/Feeds/BushfireCurrentIncidents/bushfireAlert.xml"
+ 
+ 
+ class QldBushfireAlertFeed(GeoRssFeed):

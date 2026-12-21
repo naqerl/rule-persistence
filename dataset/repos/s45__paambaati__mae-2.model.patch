@@ -1,0 +1,25 @@
+diff --git a/issue.md b/issue.md
+new file mode 100644
+index 0000000..0c50e06
+--- /dev/null
++++ b/issue.md
+@@ -0,0 +1,4 @@
++### An app without any labels can crash mae's response
++When the app definition does not have any labels, the response is empty. This can fixed by adding defaults to the `get()` calls here —
++
++https://github.com/paambaati/mae/blob/ab1eadba7bec0c47199827dfae5bfa57a6ac94b1/mae/mae.py#L48
+\ No newline at end of file
+diff --git a/mae/mae.py b/mae/mae.py
+index 8626e9f..7306e1d 100644
+--- a/mae/mae.py
++++ b/mae/mae.py
+@@ -45,7 +45,8 @@ class MesosAppExporter:
+ 
+         app_metrics_endpoints = list()
+         for index, task in enumerate(tasks):
+-            labels = task.get('labels').get('labels')
++            labels_section = task.get('labels')
++            labels = labels_section.get('labels', []) if labels_section is not None else []
+             label_dict = dict()
+             for label in labels:
+                 label_dict.update({label.get('key'): label.get('value')})

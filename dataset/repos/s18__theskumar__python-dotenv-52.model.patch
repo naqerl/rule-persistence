@@ -1,0 +1,13 @@
+diff --git a/dotenv/main.py b/dotenv/main.py
+index 2fe1a83..5235b58 100644
+--- a/dotenv/main.py
++++ b/dotenv/main.py
+@@ -103,7 +103,7 @@ def parse_dotenv(dotenv_path):
+             k, v = k.strip(), v.strip()
+ 
+             if len(v) > 0:
+-                quoted = v[0] == v[len(v) - 1] == '"'
++                quoted = (v[0] == v[len(v) - 1] == '"') or (v[0] == v[len(v) - 1] == "'")
+ 
+                 if quoted:
+                     v = decode_escaped(v[1:-1])

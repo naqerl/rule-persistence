@@ -1,0 +1,46 @@
+diff --git a/cloudevents/http/event.py b/cloudevents/http/event.py
+index b4ef41a..cba2ebf 100644
+--- a/cloudevents/http/event.py
++++ b/cloudevents/http/event.py
+@@ -68,6 +68,8 @@ class CloudEvent:
+             )
+ 
+     def __eq__(self, other: typing.Any) -> bool:
++        if not isinstance(other, CloudEvent):
++            return False
+         return self.data == other.data and self._attributes == other._attributes
+ 
+     # Data access is handled via `.data` member
+diff --git a/issue.md b/issue.md
+new file mode 100644
+index 0000000..c614aa5
+--- /dev/null
++++ b/issue.md
+@@ -0,0 +1,27 @@
++### __eq__ operator raises attribute error on non-cloudevent values
++## Expected Behavior
++Given a non-cloudevent value will return false
++
++## Actual Behavior
++raises an `AttributeError`
++
++## Steps to Reproduce the Problem
++
++1. create an event
++2. compare it to an integer
++
++```python
++from cloudevents.http import CloudEvent
++
++attributes = {
++    "source": "test",
++    "type": "google.cloud.audit.log.v1.written",
++}
++event = CloudEvent(attributes)
++event == 1
++```
++
++## Specifications
++
++- Platform: Windows
++- Python Version: Python 3.9

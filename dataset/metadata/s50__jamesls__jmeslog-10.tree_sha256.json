@@ -1,0 +1,18 @@
+{
+ ".changes/0.1.0.json": "5cec33ee783028b8e789e449ea4a0acd5313affca7a4765bc296a19e45d7e5ad",
+ ".changes/0.1.1.json": "75b512ddd085e5fa92bcffbcf4a2c11664d50e746cd638534db8b30237e9e2b0",
+ ".changes/next-release/22911366940-feature-oldformat-36389.json": "12f849131368cfa543335cc86fe793641a5806ae9b2051fa5a4a8aeb4d1c5639",
+ ".changes/next-release/47210011768-feature-template-10463.json": "eef0b5b3bfeb806941ef59ac268bde666d8964ac58943e4d2336d0512d2eab18",
+ ".github/workflows/run-tests.yml": "77ac5dd0f4e529c89a28c173a92f780256b46e0ae3efcb648c7be375a08bdd0f",
+ ".gitignore": "6fb861f711fe4d8ffcc69a8b9f78a69f1386415af3d5410c8e0f27e46ef73424",
+ "CHANGELOG.rst": "af7485aac1b813061d6d889e16dfac318ab0460bfadfcb0f1030db55e7ff5216",
+ "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+ "Makefile": "6911adbdd52e268d83060989c41162df6817e74d02a2823e3df3d71f33b7a28d",
+ "NOTICE": "3f6a47e4adddfd8de2a3453f7d53a5d442ec33602feae96d35c05e37c56f72e7",
+ "README.rst": "500a1ef1bf7d043b7f70a52ab3116d30544a70970cfca561c463e24baf2f41fb",
+ "jmeslog.py": "31164e85a759aa64f670f9385de8ab8af03995bd278502991b2c1b9c572043bf",
+ "requirements.txt": "7fbc5b3db2d121f8735f786cbc74bd3eb379eca20d8327ee69839f3c7c6eee72",
+ "setup.py": "9d4a2915c4b00337b774c6c03a75610facc9f1e7f59cd3f13d50efc96f3d46be",
+ "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "tests/test_jmeslog.py": "602d2a70436973df5072013ae63109c2156f1dd48d7a43970fce50cf1c294e00"
+}

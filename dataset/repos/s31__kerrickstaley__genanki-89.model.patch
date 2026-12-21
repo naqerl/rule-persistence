@@ -1,0 +1,22 @@
+diff --git a/genanki/note.py b/genanki/note.py
+index 0ffcd98..42609be 100644
+--- a/genanki/note.py
++++ b/genanki/note.py
+@@ -47,7 +47,7 @@ class _TagList(list):
+ 
+ 
+ class Note:
+-  _INVALID_HTML_TAG_RE = re.compile(r'<(?!/?[a-z0-9]+(?: .*|/?)>)(?:.|\n)*?>')
++  _INVALID_HTML_TAG_RE = re.compile(r'<(?!/?[a-zA-Z0-9]+(?: .*|/?)>)(?:.|\n)*?>')
+ 
+   def __init__(self, model=None, fields=None, sort_field=None, tags=None, guid=None, due=0):
+     self.model = model
+diff --git a/issue.md b/issue.md
+new file mode 100644
+index 0000000..2114e39
+--- /dev/null
++++ b/issue.md
+@@ -0,0 +1,2 @@
++### HTML tags are not case sensitive
++`_INVALID_HTML_TAG_RE` is case sensitive, so I'm getting false positive warnings on tags like `<TABLE>, `<TD>`, etc.
+\ No newline at end of file

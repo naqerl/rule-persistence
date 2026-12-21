@@ -1,0 +1,40 @@
+diff --git a/.openhands/TASKS.md b/.openhands/TASKS.md
+new file mode 100644
+index 0000000..71f3cbb
+--- /dev/null
++++ b/.openhands/TASKS.md
+@@ -0,0 +1,13 @@
++# Task List
++
++1. ✅ Understand the nested function indentation issue
++
++2. ✅ Create reproduction script to verify the issue
++
++3. ✅ Identify that inspect.getsource() returns indented code for nested functions
++
++4. ✅ Add textwrap.dedent() to remove leading indentation before parsing
++
++5. ✅ Test that the fix resolves the issue and doesn't break existing functionality
++
++
+diff --git a/src/latexify/core.py b/src/latexify/core.py
+index bc50596..2e41db9 100644
+--- a/src/latexify/core.py
++++ b/src/latexify/core.py
+@@ -17,6 +17,7 @@
+ 
+ import ast
+ import inspect
++import textwrap
+ 
+ import dill
+ 
+@@ -307,6 +308,8 @@ def get_latex(fn, *args, **kwargs):
+         # Maybe running on console.
+         source = dill.source.getsource(fn)
+ 
++    # Dedent the source to handle nested functions properly.
++    source = textwrap.dedent(source)
+     return LatexifyVisitor(*args, **kwargs).visit(ast.parse(source))
+ 
+ 

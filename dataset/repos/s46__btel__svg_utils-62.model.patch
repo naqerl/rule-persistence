@@ -1,0 +1,27 @@
+diff --git a/src/svgutils/transform.py b/src/svgutils/transform.py
+index 384379e..09e1362 100644
+--- a/src/svgutils/transform.py
++++ b/src/svgutils/transform.py
+@@ -242,14 +242,22 @@ class SVGFigure(object):
+             try:
+                 # width is an instance of Unit
+                 self._width = width.value
++                self.root.set("width", str(width))
+             except AttributeError:
+                 # int or str
+                 self._width = width
++                self.root.set("width", str(width))
+         if height:
+             try:
+                 self._height = height.value
++                self.root.set("height", str(height))
+             except AttributeError:
+                 self._height = height
++                self.root.set("height", str(height))
++        
++        # Set viewBox if both width and height are provided
++        if width and height:
++            self.root.set("viewBox", "0 0 %s %s" % (self._width, self._height))
+ 
+     @property
+     def width(self):

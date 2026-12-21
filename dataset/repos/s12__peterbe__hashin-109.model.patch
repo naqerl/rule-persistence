@@ -1,0 +1,25 @@
+diff --git a/hashin.py b/hashin.py
+index a296359..e9d863e 100755
+--- a/hashin.py
++++ b/hashin.py
+@@ -754,7 +754,7 @@ def get_parser():
+     parser.add_argument(
+         "--index-url",
+         help="alternate package index url (default {0})".format(DEFAULT_INDEX_URL),
+-        default=None,
++        default=DEFAULT_INDEX_URL,
+     )
+     return parser
+ 
+diff --git a/tests/test_arg_parse.py b/tests/test_arg_parse.py
+index 23288db..0f2e5f0 100644
+--- a/tests/test_arg_parse.py
++++ b/tests/test_arg_parse.py
+@@ -85,6 +85,6 @@ def test_minimal():
+         update_all=False,
+         interactive=False,
+         synchronous=False,
+-        index_url=None,
++        index_url="https://pypi.org/",
+     )
+     assert args == (expected, [])

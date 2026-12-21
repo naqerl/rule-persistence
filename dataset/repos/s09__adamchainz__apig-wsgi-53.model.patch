@@ -1,0 +1,13 @@
+diff --git a/apig_wsgi.py b/apig_wsgi.py
+index 3a1045b..89d32c8 100644
+--- a/apig_wsgi.py
++++ b/apig_wsgi.py
+@@ -95,7 +95,7 @@ class Response(object):
+ 
+     def as_apig_response(self):
+         response = {
+-            'statusCode': self.status_code,
++            'statusCode': int(self.status_code),
+             'headers': dict(self.headers),
+         }
+ 

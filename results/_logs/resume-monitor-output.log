@@ -1,0 +1,11 @@
+{
+  "start": "2026-12-19T13:02:11Z",
+  "end": "2026-12-19T14:11:09Z",
+  "stopped": false,
+  "stop_info": null,
+  "final_new_complete": 247,
+  "final_new_aborted": 0,
+  "final_new_harness_errors": 0,
+  "final_new_cost_usd": 3.53155,
+  "total_recorded": 420
+}

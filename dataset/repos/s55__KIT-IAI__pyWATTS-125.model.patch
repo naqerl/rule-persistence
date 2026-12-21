@@ -1,0 +1,22 @@
+diff --git a/pywatts/modules/rolling_metric_base.py b/pywatts/modules/rolling_metric_base.py
+index a842a30..38b7b9d 100644
+--- a/pywatts/modules/rolling_metric_base.py
++++ b/pywatts/modules/rolling_metric_base.py
+@@ -74,13 +74,14 @@ class RollingMetricBase(BaseTransformer, ABC):
+         for key, y_hat in kwargs.items():
+             p = y_hat.values
+             p_, t_ = p.reshape((len(p), -1)), t.reshape((len(t), -1))
+-            index = y.indexes[_get_time_indeces(kwargs)[0]]
++            index = y.indexes[_get_time_indeces(y)[0]]
+             results[key] = self._apply_rolling_metric(p_, t_, index)
+         time = y.indexes[_get_time_indeces(y)[0]]
++        time_dim_name = _get_time_indeces(y)[0]
+ 
+         return xr.DataArray(np.concatenate(list(results.values()), axis=1),
+-                            coords={"time": time, "predictions": list(results.keys())},
+-                            dims=["time", "predictions"])
++                            coords={time_dim_name: time, "predictions": list(results.keys())},
++                            dims=[time_dim_name, "predictions"])
+ 
+     @abstractmethod
+     def _apply_rolling_metric(self, p_, t_, index):

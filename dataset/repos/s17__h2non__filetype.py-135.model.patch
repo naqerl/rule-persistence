@@ -1,0 +1,15 @@
+diff --git a/filetype/utils.py b/filetype/utils.py
+index c345c9c..ec2f53a 100644
+--- a/filetype/utils.py
++++ b/filetype/utils.py
+@@ -56,6 +56,10 @@ def get_bytes(obj):
+     Raises:
+         TypeError: if obj is not a supported type.
+     """
++    # Handle file-like objects with read() method
++    if hasattr(obj, 'read'):
++        return signature(bytearray(obj.read(_NUM_SIGNATURE_BYTES)))
++
+     if isinstance(obj, bytearray):
+         return signature(obj)
+ 

@@ -1,0 +1,13 @@
+diff --git a/minio/helpers.py b/minio/helpers.py
+index 69881c7..85ff215 100644
+--- a/minio/helpers.py
++++ b/minio/helpers.py
+@@ -53,7 +53,7 @@ DEFAULT_PART_SIZE = MIN_PART_SIZE # Currently its 5MiB
+ 
+ _VALID_BUCKETNAME_REGEX = re.compile('^[a-z0-9][a-z0-9\\.\\-]+[a-z0-9]$')
+ _ALLOWED_HOSTNAME_REGEX = re.compile(
+-    '^((?!-)[A-Z\\d-]{1,63}(?<!-)\\.)*((?!-)[A-Z\\d-]{1,63}(?<!-))$',
++    '^((?!-)[A-Z\\d_-]{1,63}(?<!-)\\.)*((?!-)[A-Z\\d_-]{1,63}(?<!-))$',
+     re.IGNORECASE)
+ 
+ _EXTRACT_REGION_REGEX = re.compile('s3[.-]?(.+?).amazonaws.com')

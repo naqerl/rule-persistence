@@ -1,0 +1,14 @@
+diff --git a/pre_commit_hooks/pretty_format_json.py b/pre_commit_hooks/pretty_format_json.py
+index 627a11c..7e0ed8e 100644
+--- a/pre_commit_hooks/pretty_format_json.py
++++ b/pre_commit_hooks/pretty_format_json.py
+@@ -115,7 +115,8 @@ def main(argv: Sequence[str] | None = None) -> int:
+                 f'Input File {json_file} is not a valid JSON, consider using '
+                 f'check-json',
+             )
+-            return 1
++            status = 1
++            continue
+ 
+         if contents != pretty_contents:
+             if args.autofix:

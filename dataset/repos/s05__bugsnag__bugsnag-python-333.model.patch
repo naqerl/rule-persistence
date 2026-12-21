@@ -1,0 +1,54 @@
+diff --git a/.openhands/TASKS.md b/.openhands/TASKS.md
+new file mode 100644
+index 0000000..6fee0e2
+--- /dev/null
++++ b/.openhands/TASKS.md
+@@ -0,0 +1,11 @@
++# Task List
++
++1. ⏳ Fix the constructor deprecation warning message
++
++2. ⏳ Fix the property deprecation warning message
++
++3. ⏳ Update test to expect correct warning messages
++
++4. ⏳ Verify the fix works with reproduction script
++
++
+diff --git a/bugsnag/event.py b/bugsnag/event.py
+index a06cae3..1b18a9d 100644
+--- a/bugsnag/event.py
++++ b/bugsnag/event.py
+@@ -113,7 +113,7 @@ class Event:
+ 
+         self.metadata = {}  # type: Dict[str, Dict[str, Any]]
+         if 'meta_data' in options:
+-            warnings.warn('The Event "metadata" argument has been replaced ' +
++            warnings.warn('The Event "meta_data" argument has been replaced ' +
+                           'with "metadata"', DeprecationWarning)
+             for name, tab in options.pop("meta_data").items():
+                 self.add_tab(name, tab)
+@@ -126,8 +126,8 @@ class Event:
+ 
+     @property
+     def meta_data(self) -> Dict[str, Dict[str, Any]]:
+-        warnings.warn('The Event "metadata" property has been replaced ' +
+-                      'with "meta_data".', DeprecationWarning)
++        warnings.warn('The Event "meta_data" property has been replaced ' +
++                      'with "metadata".', DeprecationWarning)
+         return self.metadata
+ 
+     @property
+diff --git a/tests/test_event.py b/tests/test_event.py
+index a5d91b3..7eda818 100644
+--- a/tests/test_event.py
++++ b/tests/test_event.py
+@@ -358,7 +358,7 @@ class TestEvent(unittest.TestCase):
+ 
+             assert len(records) > 0
+             i = len(records) - 1
+-            assert str(records[i].message) == ('The Event "metadata" ' +
++            assert str(records[i].message) == ('The Event "meta_data" ' +
+                                                'argument has been replaced ' +
+                                                'with "metadata"')
+             assert event.metadata['nuts']['almonds']

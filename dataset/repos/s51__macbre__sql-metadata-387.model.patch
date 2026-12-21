@@ -1,0 +1,32 @@
+diff --git a/issue.md b/issue.md
+new file mode 100644
+index 0000000..b5a4f85
+--- /dev/null
++++ b/issue.md
+@@ -0,0 +1,10 @@
++### limit_and_offset method bug?
++example query:
++sqltext = Parser("SELECT count(*) FROM aa WHERE grad = 88038 AND userid in(222,333) AND type = 1 AND checkable = 'sea'  LIMIT 50 OFFSET 1000").limit_and_offset
++
++actually result(wrong):
++(333, 1000)
++
++Expected result
++(50, 1000)
++
+diff --git a/sql_metadata/parser.py b/sql_metadata/parser.py
+index ab0a8fc..941d422 100644
+--- a/sql_metadata/parser.py
++++ b/sql_metadata/parser.py
+@@ -382,7 +382,10 @@ class Parser:  # pylint: disable=R0902
+                 elif token.last_keyword_normalized == "OFFSET":
+                     # OFFSET <offset>
+                     offset = int(token.value)
+-                elif token.previous_token.is_punctuation:
++                elif (
++                    token.previous_token.is_punctuation
++                    and token.last_keyword_normalized == "LIMIT"
++                ):
+                     # LIMIT <offset>,<limit>
+                     offset = limit
+                     limit = int(token.value)

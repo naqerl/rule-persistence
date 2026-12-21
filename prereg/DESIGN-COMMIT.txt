@@ -1,0 +1,4 @@
+Design frozen by git commit: e5e2562780b12bc5078e95479f21083f1a4d67e2
+File: prereg/design.md
+File SHA-256: 009ccc0006a997cf279e3196428bedd829ebdcad609b45ad0b12d71c4e95f8d6
+Frozen at: 2026-12-19T06:39:07Z

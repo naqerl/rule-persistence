@@ -1,0 +1,24 @@
+diff --git a/issue.md b/issue.md
+new file mode 100644
+index 0000000..195fe65
+--- /dev/null
++++ b/issue.md
+@@ -0,0 +1,2 @@
++### author and maintainer should be kept beside each other
++found via https://github.com/pfmoore/editables/pull/2
+\ No newline at end of file
+diff --git a/setup_cfg_fmt.py b/setup_cfg_fmt.py
+index f7c674e..cad6689 100644
+--- a/setup_cfg_fmt.py
++++ b/setup_cfg_fmt.py
+@@ -20,8 +20,8 @@ KEYS_ORDER: Tuple[Tuple[str, Tuple[str, ...]], ...] = (
+         'metadata', (
+             'name', 'version', 'description',
+             'long_description', 'long_description_content_type',
+-            'url', 'author', 'author_email', 'license', 'license_file',
+-            'license_files', 'platforms', 'classifiers',
++            'url', 'author', 'author_email', 'maintainer', 'maintainer_email',
++            'license', 'license_file', 'license_files', 'platforms', 'classifiers',
+         ),
+     ),
+     (

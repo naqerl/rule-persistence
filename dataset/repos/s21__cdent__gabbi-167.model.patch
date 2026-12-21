@@ -1,0 +1,13 @@
+diff --git a/gabbi/handlers.py b/gabbi/handlers.py
+index e4ed7f5..1e820b0 100644
+--- a/gabbi/handlers.py
++++ b/gabbi/handlers.py
+@@ -111,7 +111,7 @@ class JSONResponseHandler(ResponseHandler):
+                 and expected.endswith('/')):
+             expected = expected.strip('/').rstrip('/')
+             test.assertRegexpMatches(
+-                match, expected,
++                str(match), expected,
+                 'Expect jsonpath %s to match /%s/, got %s' %
+                 (path, expected, match))
+         else:

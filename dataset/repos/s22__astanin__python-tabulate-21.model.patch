@@ -1,0 +1,13 @@
+diff --git a/tabulate.py b/tabulate.py
+index 92164fb..63923fa 100755
+--- a/tabulate.py
++++ b/tabulate.py
+@@ -1423,7 +1423,7 @@ def tabulate(
+ 
+     has_invisible = re.search(_invisible_codes, plain_text)
+     enable_widechars = wcwidth is not None and WIDE_CHARS_MODE
+-    if tablefmt in multiline_formats and _is_multiline(plain_text):
++    if isinstance(tablefmt, str) and tablefmt in multiline_formats and _is_multiline(plain_text):
+         tablefmt = multiline_formats.get(tablefmt, tablefmt)
+         is_multiline = True
+     else:

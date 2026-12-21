@@ -1,0 +1,24 @@
+diff --git a/lkml/simple.py b/lkml/simple.py
+index 1ad2c77..2a8ba58 100644
+--- a/lkml/simple.py
++++ b/lkml/simple.py
+@@ -210,6 +210,9 @@ class DictParser:
+         parent key. If its parent key is `access_grant`, it is a list and cannot be
+         repeated. Otherwise, it can be repeated.
+ 
++        Keys `dimensions` and `measures` are special cases within `query` blocks and
++        should remain as list keys rather than being expanded.
++
+         Args:
+             key: The name of the key to test.
+ 
+@@ -218,6 +221,9 @@ class DictParser:
+         return singular_key in PLURAL_KEYS and not (
+             singular_key == "allowed_value"
+             and self.parent_key.rstrip("s") == "access_grant"
++        ) and not (
++            key in ("dimensions", "measures")
++            and self.parent_key == "query"
+         )
+ 
+     def resolve_filters(self, values: List[dict]) -> Union[List[BlockNode], ListNode]:

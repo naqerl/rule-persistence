@@ -1,0 +1,24 @@
+diff --git a/issue.md b/issue.md
+new file mode 100644
+index 0000000..508a860
+--- /dev/null
++++ b/issue.md
+@@ -0,0 +1,4 @@
++### Change BadRequest error to BadRepresentation
++BadRequest is HTTP. It's technically a bad representation that the CRUD methods handle, and the exception should reflect that.
++
++Migrated from https://github.com/simphony/simphony-remote/issues/181
+\ No newline at end of file
+diff --git a/tornadowebapi/exceptions.py b/tornadowebapi/exceptions.py
+index a5f3dd3..1963720 100644
+--- a/tornadowebapi/exceptions.py
++++ b/tornadowebapi/exceptions.py
+@@ -44,7 +44,7 @@ class NotFound(WebAPIException):
+         return None
+ 
+ 
+-class BadRequest(WebAPIException):
++class BadRepresentation(WebAPIException):
+     """Exception raised when the resource representation is
+     invalid or does not contain the appropriate keys.
+     Raise this exception in your handlers when the received
