@@ -1,0 +1,86 @@
+diff --git a/.openhands/TASKS.md b/.openhands/TASKS.md
+new file mode 100644
+index 0000000..ddc09a9
+--- /dev/null
++++ b/.openhands/TASKS.md
+@@ -0,0 +1,19 @@
++# Task List
++
++1. ✅ Reading and understanding the problem
++Identified that gs_pip_install v0.2.4 uses hardcoded pyenv path instead of respecting current Python environment
++2. ✅ Running tests to understand current behavior
++Confirmed tests run successfully and identified the specific issue location
++3. ✅ Exploring codebase to locate problem files
++Found the issue in gs_pip_install/gs_pip_install.py line 83 with hardcoded pyenv path
++4. ✅ Create reproduction script to verify issue
++Created script that confirmed the hardcoded pyenv path was being used instead of sys.executable
++5. ✅ Analyze the fix approach
++Determined that replacing hardcoded path with sys.executable would solve the issue
++6. ✅ Implement the fix
++Replaced hardcoded pyenv path with sys.executable and removed unnecessary fallback logic
++7. ✅ Verify the fix works correctly
++Created comprehensive tests showing the fix resolves the virtual environment issue
++8. ✅ Final review and validation
++Confirmed all requirements met and fix addresses the core issue
++
+diff --git a/gs_pip_install/gs_pip_install.py b/gs_pip_install/gs_pip_install.py
+index c17a315..20a6167 100644
+--- a/gs_pip_install/gs_pip_install.py
++++ b/gs_pip_install/gs_pip_install.py
+@@ -80,10 +80,10 @@ def install_packages(
+         if extras.get(package):
+             install_path = f"{install_path}{extras[package]}"
+ 
+-        shims_python = f"{os.environ['HOME']}/.pyenv/shims/python"
++        python_executable = sys.executable
+         if not target_dir:
+             install_command = [
+-                shims_python,
++                python_executable,
+                 "-m",
+                 "pip",
+                 "install",
+@@ -93,7 +93,7 @@ def install_packages(
+             ]
+         else:
+             install_command = [
+-                shims_python,
++                python_executable,
+                 "-m",
+                 "pip",
+                 "install",
+@@ -104,13 +104,7 @@ def install_packages(
+                 target_dir,
+                 install_path,
+             ]
+-        try:
+-            subprocess.check_output(install_command)
+-        except Exception as e:
+-            logging.error(f"install failed using: {install_command}")
+-            logging.warning(f"{e}\nAttempting pip install with sys.executable\n")
+-            install_command[0] = sys.executable
+-            subprocess.check_output(install_command)
++        subprocess.check_output(install_command)
+ 
+ 
+ def download_packages(
+diff --git a/issue.md b/issue.md
+new file mode 100644
+index 0000000..1b94410
+--- /dev/null
++++ b/issue.md
+@@ -0,0 +1,14 @@
++### gs_pip_install v0.2.4 installs in incorrect location
++* gs_pip_install version: 0.2.4
++* Python version: 3.6.8
++* Operating System: Linux (Ubuntu)
++
++### Description
++when running gs_pip_install, it does not install in correct python system site package. The site package in my virtualenv was `/home/matthewwong/.local/share/virtualenvs/airflow-dag-utilities-W9jupXEt/lib/python3.6/site-packages` but it was installed in `/home/matthewwong/.pyenv/versions/3.6.8/lib/python3.6/site-packages`.
++
++I suspect the reason it does this because `gs-pip-install` uses a different python to run `pip install`.
++- gs_pip_install uses: `/home/matthewwong/.pyenv/shims/python`
++- current venv uses: `/home/matthewwong/.local/share/virtualenvs/airflow-dag-utilities-W9jupXEt/bin/python`
++
++### What I Did
++Use version 0.2.3 instead

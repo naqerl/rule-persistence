@@ -1,0 +1,35 @@
+diff --git a/issue.md b/issue.md
+new file mode 100644
+index 0000000..e1de1ac
+--- /dev/null
++++ b/issue.md
+@@ -0,0 +1,6 @@
++### "dirname" and "filename" not used in ReadWriteCredentialsCache
++The arguments "dirname" and "filename" are never used. Instead "_DIRNAME" and "_FILENAME" are used.
++
++→ `self._path = _get_default_credentials_path(_DIRNAME, _FILENAME)`
++I think it should be:
++→ `self._path = _get_default_credentials_path(dirname, filename)`
+\ No newline at end of file
+diff --git a/pydata_google_auth/cache.py b/pydata_google_auth/cache.py
+index a5d7aa6..cd2ff61 100644
+--- a/pydata_google_auth/cache.py
++++ b/pydata_google_auth/cache.py
+@@ -169,7 +169,7 @@ class ReadWriteCredentialsCache(CredentialsCache):
+ 
+     def __init__(self, dirname=_DIRNAME, filename=_FILENAME):
+         super(ReadWriteCredentialsCache, self).__init__()
+-        self._path = _get_default_credentials_path(_DIRNAME, _FILENAME)
++        self._path = _get_default_credentials_path(dirname, filename)
+ 
+     def load(self):
+         """
+@@ -215,7 +215,7 @@ class WriteOnlyCredentialsCache(CredentialsCache):
+ 
+     def __init__(self, dirname=_DIRNAME, filename=_FILENAME):
+         super(WriteOnlyCredentialsCache, self).__init__()
+-        self._path = _get_default_credentials_path(_DIRNAME, _FILENAME)
++        self._path = _get_default_credentials_path(dirname, filename)
+ 
+     def save(self, credentials):
+         """

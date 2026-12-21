@@ -1,0 +1,33 @@
+diff --git a/peppy/project.py b/peppy/project.py
+index d16d470..dc3730f 100644
+--- a/peppy/project.py
++++ b/peppy/project.py
+@@ -227,21 +227,25 @@ class Project(PathExAttMap):
+ 
+         return self
+ 
+-    def to_dict(self, expand: bool = False, extended: bool = False) -> dict:
++    def to_dict(self, expand: bool = False, extended: bool = False, orient: str = 'dict') -> dict:
+         """
+         Convert the Project object to a dictionary.
+ 
+         :param bool expand: whether to expand the paths
+         :param bool extended: whether to produce complete project dict (used to reinit the project)
++        :param str orient: orientation of the output structure for samples and subsamples data frames.
++            Same as pandas.DataFrame.to_dict() orient parameter.
++            Options: 'dict', 'list', 'series', 'split', 'tight', 'records', 'index'.
++            Default: 'dict'
+         :return dict: a dictionary representation of the Project object
+         """
+         if extended:
+             if self[SUBSAMPLE_DF_KEY] is not None:
+-                sub_df = [sub_a.to_dict() for sub_a in self[SUBSAMPLE_DF_KEY]]
++                sub_df = [sub_a.to_dict(orient=orient) for sub_a in self[SUBSAMPLE_DF_KEY]]
+             else:
+                 sub_df = None
+             p_dict = {
+-                SAMPLE_RAW_DICT_KEY: self[SAMPLE_DF_KEY].to_dict(),
++                SAMPLE_RAW_DICT_KEY: self[SAMPLE_DF_KEY].to_dict(orient=orient),
+                 CONFIG_KEY: self[CONFIG_KEY],
+                 SUBSAMPLE_RAW_DICT_KEY: sub_df,
+                 NAME_KEY: self[NAME_KEY],

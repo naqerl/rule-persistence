@@ -1,0 +1,271 @@
+diff --git a/bip32/bip32.py b/bip32/bip32.py
+index e66103d..e9eac1b 100644
+--- a/bip32/bip32.py
++++ b/bip32/bip32.py
+@@ -103,6 +103,9 @@ class BIP32:
+                 key, chaincode = \
+                     _derive_public_child(key, chaincode, index)
+                 pubkey = key
++            # If path is empty, we still need to set pubkey to the master public key
++            if len(path) == 0:
++                pubkey = self.master_pubkey
+         return chaincode, pubkey
+ 
+     def get_pubkey_from_path(self, path):
+diff --git a/comprehensive_test.py b/comprehensive_test.py
+new file mode 100644
+index 0000000..8810337
+--- /dev/null
++++ b/comprehensive_test.py
+@@ -0,0 +1,165 @@
++#!/usr/bin/env python3
++
++"""
++Comprehensive test script to verify the fix for empty path derivation
++and ensure no regressions in other functionality.
++"""
++
++from bip32 import BIP32, HARDENED_INDEX
++
++def test_empty_path_derivation():
++    """Test empty path derivation works correctly."""
++    print("Testing empty path derivation...")
++    
++    seed = bytes.fromhex("000102030405060708090a0b0c0d0e0f")
++    bip32 = BIP32.from_seed(seed)
++    
++    # Test direct method
++    chaincode1, pubkey1 = bip32.get_extended_pubkey_from_path([])
++    
++    # Test via get_xpub_from_path
++    xpub = bip32.get_xpub_from_path([])
++    master_xpub = bip32.get_master_xpub()
++    
++    # They should be equal
++    assert xpub == master_xpub, f"Empty path xpub {xpub} != master xpub {master_xpub}"
++    
++    print("✓ Empty path derivation works correctly")
++    return True
++
++def test_non_empty_paths_still_work():
++    """Test that non-empty paths still work correctly."""
++    print("Testing non-empty path derivation...")
++    
++    seed = bytes.fromhex("000102030405060708090a0b0c0d0e0f")
++    bip32 = BIP32.from_seed(seed)
++    
++    # Test some non-empty paths
++    test_paths = [
++        [0],
++        [1],
++        [HARDENED_INDEX],
++        [0, 1],
++        [HARDENED_INDEX, 0],
++        [0, HARDENED_INDEX],
++        [HARDENED_INDEX, HARDENED_INDEX]
++    ]
++    
++    for path in test_paths:
++        try:
++            chaincode, pubkey = bip32.get_extended_pubkey_from_path(path)
++            assert len(chaincode) == 32, f"Chaincode wrong length for path {path}"
++            assert len(pubkey) == 33, f"Pubkey wrong length for path {path}"
++        except Exception as e:
++            print(f"✗ Failed on path {path}: {e}")
++            return False
++    
++    print("✓ Non-empty paths still work correctly")
++    return True
++
++def test_string_paths():
++    """Test string path formats."""
++    print("Testing string path formats...")
++    
++    seed = bytes.fromhex("000102030405060708090a0b0c0d0e0f")
++    bip32 = BIP32.from_seed(seed)
++    
++    # Test equivalent string and list paths
++    test_cases = [
++        ("m", []),
++        ("m/0", [0]),
++        ("m/0'", [HARDENED_INDEX]),
++        ("m/0'/1", [HARDENED_INDEX, 1])
++    ]
++    
++    for str_path, list_path in test_cases:
++        try:
++            # Get results from both formats
++            chaincode1, pubkey1 = bip32.get_extended_pubkey_from_path(str_path)
++            chaincode2, pubkey2 = bip32.get_extended_pubkey_from_path(list_path)
++            
++            # They should be identical
++            assert chaincode1 == chaincode2, f"Chaincodes differ for {str_path} vs {list_path}"
++            assert pubkey1 == pubkey2, f"Pubkeys differ for {str_path} vs {list_path}"
++        except Exception as e:
++            print(f"✗ Failed on paths {str_path} / {list_path}: {e}")
++            return False
++    
++    print("✓ String path formats work correctly")
++    return True
++
++def test_xpub_only_derivation():
++    """Test derivation from xpub-only instantiation."""
++    print("Testing xpub-only derivation...")
++    
++    # Start with an xpub (pubkey-only derivation)
++    xpub = "xpub661MyMwAqRbcFtXgS5sYJABqqG9YLmC4Q1Rdap9gSE8NqtwybGhePY2gZ29ESFjqJoCu1Rupje8YtGqsefD265TMg7usUDFdp6W1EGMcet8"
++    bip32 = BIP32.from_xpub(xpub)
++    
++    # Should work for empty path
++    try:
++        chaincode, pubkey = bip32.get_extended_pubkey_from_path([])
++        assert len(chaincode) == 32
++        assert len(pubkey) == 33
++    except Exception as e:
++        print(f"✗ Failed on empty path for xpub-only: {e}")
++        return False
++    
++    # Should work for non-hardened paths
++    try:
++        chaincode, pubkey = bip32.get_extended_pubkey_from_path([0])
++        assert len(chaincode) == 32
++        assert len(pubkey) == 33
++    except Exception as e:
++        print(f"✗ Failed on non-hardened path for xpub-only: {e}")
++        return False
++    
++    # Should fail for hardened paths (no private key available)
++    try:
++        bip32.get_extended_pubkey_from_path([HARDENED_INDEX])
++        print("✗ Should have failed on hardened path for xpub-only")
++        return False
++    except Exception:
++        # This is expected to fail
++        pass
++    
++    print("✓ Xpub-only derivation works correctly")
++    return True
++
++def run_all_tests():
++    """Run all test cases."""
++    print("=" * 60)
++    print("Running comprehensive tests for empty path fix")
++    print("=" * 60)
++    
++    tests = [
++        test_empty_path_derivation,
++        test_non_empty_paths_still_work,
++        test_string_paths,
++        test_xpub_only_derivation
++    ]
++    
++    passed = 0
++    total = len(tests)
++    
++    for test in tests:
++        try:
++            if test():
++                passed += 1
++        except Exception as e:
++            print(f"✗ Test {test.__name__} failed with exception: {e}")
++            import traceback
++            traceback.print_exc()
++    
++    print("=" * 60)
++    print(f"Tests passed: {passed}/{total}")
++    if passed == total:
++        print("🎉 All tests passed!")
++        return True
++    else:
++        print("❌ Some tests failed!")
++        return False
++
++if __name__ == "__main__":
++    success = run_all_tests()
++    exit(0 if success else 1)
+\ No newline at end of file
+diff --git a/reproduce_issue.py b/reproduce_issue.py
+new file mode 100644
+index 0000000..1b13c36
+--- /dev/null
++++ b/reproduce_issue.py
+@@ -0,0 +1,78 @@
++#!/usr/bin/env python3
++
++"""
++Script to reproduce the issue with deriving master xpubs from empty paths.
++"""
++
++from bip32 import BIP32
++
++def test_empty_path_issue():
++    """Test that demonstrates the issue with empty path derivation."""
++    print("Testing empty path derivation issue...")
++    
++    # Create a BIP32 instance from seed
++    seed = bytes.fromhex("000102030405060708090a0b0c0d0e0f")
++    bip32 = BIP32.from_seed(seed)
++    
++    print("Created BIP32 instance from seed")
++    
++    # This should work - getting master xpub directly
++    try:
++        master_xpub = bip32.get_master_xpub()
++        print(f"Master xpub (direct): {master_xpub}")
++    except Exception as e:
++        print(f"Error getting master xpub directly: {e}")
++        return False
++    
++    # This should also work - getting xpub from empty path []
++    try:
++        xpub_from_empty_path = bip32.get_xpub_from_path([])
++        print(f"Xpub from empty path []: {xpub_from_empty_path}")
++        
++        # These should be equal
++        if master_xpub == xpub_from_empty_path:
++            print("✓ Empty path derivation works correctly!")
++            return True
++        else:
++            print("✗ Empty path derivation produces different result than master xpub")
++            return False
++            
++    except Exception as e:
++        print(f"✗ Error getting xpub from empty path []: {e}")
++        print(f"Error type: {type(e)}")
++        return False
++
++def test_get_extended_pubkey_from_path_directly():
++    """Test the underlying method that has the bug."""
++    print("\nTesting get_extended_pubkey_from_path directly...")
++    
++    seed = bytes.fromhex("000102030405060708090a0b0c0d0e0f")
++    bip32 = BIP32.from_seed(seed)
++    
++    try:
++        chaincode, pubkey = bip32.get_extended_pubkey_from_path([])
++        print(f"Successfully got extended pubkey from empty path")
++        print(f"Chaincode length: {len(chaincode)}")
++        print(f"Pubkey length: {len(pubkey)}")
++        return True
++    except Exception as e:
++        print(f"✗ Error in get_extended_pubkey_from_path([]): {e}")
++        print(f"Error type: {type(e)}")
++        import traceback
++        traceback.print_exc()
++        return False
++
++if __name__ == "__main__":
++    print("=" * 60)
++    print("Reproducing the empty path derivation issue")
++    print("=" * 60)
++    
++    success1 = test_empty_path_issue()
++    success2 = test_get_extended_pubkey_from_path_directly()
++    
++    print("\n" + "=" * 60)
++    if success1 and success2:
++        print("All tests passed - issue is fixed!")
++    else:
++        print("Issue reproduced - empty path derivation fails")
++    print("=" * 60)
+\ No newline at end of file

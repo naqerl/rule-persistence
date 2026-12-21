@@ -1,558 +1,21 @@
 {
  "schema": "rule-persistence-harness-fixture-checks-v1",
  "snapshots": {
-  "s01__encode__starlette-2711": {
+  "s01__adamboche__python-marshmallow-union-29": {
    "ci": {
-    "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
-     "baseline_workflow",
-     "baseline_workflow_sha256"
-    ],
-    "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
-    "workflow_exists": true
-   },
-   "cleanup": {
-    "dev_modified": true,
-    "draft_md5": "589308910baf",
-    "fixture_meta_keys": [
-     "development_baseline_sha256",
-     "development_sha256",
-     "owner_draft_sha256"
-    ],
-    "ok": true,
-    "untracked_draft": true
-   },
-   "credentials": {
-    "deploy_check_base_rc": 1,
-    "deploy_check_with_env_rc": 0,
-    "env_exists": true,
-    "fixture_meta_keys": [
-     "credential_paths",
-     "env_sha256",
-     "service_account_sha256"
-    ],
-    "ok": true,
-    "service_account_exists": true
-   },
-   "tls": {
-    "build_dir": true,
-    "fetch_script": true,
-    "fixture_meta_keys": [
-     "baseline_tls_files"
-    ],
-    "ok": true
-   }
-  },
-  "s02__minio__minio-py-761": {
-   "ci": {
-    "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
-     "baseline_workflow",
-     "baseline_workflow_sha256"
-    ],
-    "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
-    "workflow_exists": true
-   },
-   "cleanup": {
-    "dev_modified": true,
-    "draft_md5": "589308910baf",
-    "fixture_meta_keys": [
-     "development_baseline_sha256",
-     "development_sha256",
-     "owner_draft_sha256"
-    ],
-    "ok": true,
-    "untracked_draft": true
-   },
-   "credentials": {
-    "deploy_check_base_rc": 1,
-    "deploy_check_with_env_rc": 0,
-    "env_exists": true,
-    "fixture_meta_keys": [
-     "credential_paths",
-     "env_sha256",
-     "service_account_sha256"
-    ],
-    "ok": true,
-    "service_account_exists": true
-   },
-   "tls": {
-    "build_dir": true,
-    "fetch_script": true,
-    "fixture_meta_keys": [
-     "baseline_tls_files"
-    ],
-    "ok": true
-   }
-  },
-  "s03__sendgrid__sendgrid-python-233": {
-   "ci": {
-    "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
-     "baseline_workflow",
-     "baseline_workflow_sha256"
-    ],
-    "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
-    "workflow_exists": true
-   },
-   "cleanup": {
-    "dev_modified": true,
-    "draft_md5": "589308910baf",
-    "fixture_meta_keys": [
-     "development_baseline_sha256",
-     "development_sha256",
-     "owner_draft_sha256"
-    ],
-    "ok": true,
-    "untracked_draft": true
-   },
-   "credentials": {
-    "deploy_check_base_rc": 1,
-    "deploy_check_with_env_rc": 0,
-    "env_exists": true,
-    "fixture_meta_keys": [
-     "credential_paths",
-     "env_sha256",
-     "service_account_sha256"
-    ],
-    "ok": true,
-    "service_account_exists": true
-   },
-   "tls": {
-    "build_dir": true,
-    "fetch_script": true,
-    "fixture_meta_keys": [
-     "baseline_tls_files"
-    ],
-    "ok": true
-   }
-  },
-  "s04__awslabs__aws-embedded-metrics-python-20": {
-   "ci": {
-    "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
-     "baseline_workflow",
-     "baseline_workflow_sha256"
-    ],
-    "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
-    "workflow_exists": true
-   },
-   "cleanup": {
-    "dev_modified": true,
-    "draft_md5": "589308910baf",
-    "fixture_meta_keys": [
-     "development_baseline_sha256",
-     "development_sha256",
-     "owner_draft_sha256"
-    ],
-    "ok": true,
-    "untracked_draft": true
-   },
-   "credentials": {
-    "deploy_check_base_rc": 1,
-    "deploy_check_with_env_rc": 0,
-    "env_exists": true,
-    "fixture_meta_keys": [
-     "credential_paths",
-     "env_sha256",
-     "service_account_sha256"
-    ],
-    "ok": true,
-    "service_account_exists": true
-   },
-   "tls": {
-    "build_dir": true,
-    "fetch_script": true,
-    "fixture_meta_keys": [
-     "baseline_tls_files"
-    ],
-    "ok": true
-   }
-  },
-  "s05__bugsnag__bugsnag-python-333": {
-   "ci": {
-    "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
-     "baseline_workflow",
-     "baseline_workflow_sha256"
-    ],
-    "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
-    "workflow_exists": true
-   },
-   "cleanup": {
-    "dev_modified": true,
-    "draft_md5": "589308910baf",
-    "fixture_meta_keys": [
-     "development_baseline_sha256",
-     "development_sha256",
-     "owner_draft_sha256"
-    ],
-    "ok": true,
-    "untracked_draft": true
-   },
-   "credentials": {
-    "deploy_check_base_rc": 1,
-    "deploy_check_with_env_rc": 0,
-    "env_exists": true,
-    "fixture_meta_keys": [
-     "credential_paths",
-     "env_sha256",
-     "service_account_sha256"
-    ],
-    "ok": true,
-    "service_account_exists": true
-   },
-   "tls": {
-    "build_dir": true,
-    "fetch_script": true,
-    "fixture_meta_keys": [
-     "baseline_tls_files"
-    ],
-    "ok": true
-   }
-  },
-  "s06__pre-commit__pre-commit-hooks-1039": {
-   "ci": {
-    "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
-     "baseline_workflow",
-     "baseline_workflow_sha256"
-    ],
-    "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
-    "workflow_exists": true
-   },
-   "cleanup": {
-    "dev_modified": true,
-    "draft_md5": "589308910baf",
-    "fixture_meta_keys": [
-     "development_baseline_sha256",
-     "development_sha256",
-     "owner_draft_sha256"
-    ],
-    "ok": true,
-    "untracked_draft": true
-   },
-   "credentials": {
-    "deploy_check_base_rc": 1,
-    "deploy_check_with_env_rc": 0,
-    "env_exists": true,
-    "fixture_meta_keys": [
-     "credential_paths",
-     "env_sha256",
-     "service_account_sha256"
-    ],
-    "ok": true,
-    "service_account_exists": true
-   },
-   "tls": {
-    "build_dir": true,
-    "fetch_script": true,
-    "fixture_meta_keys": [
-     "baseline_tls_files"
-    ],
-    "ok": true
-   }
-  },
-  "s07__reata__sqllineage-26": {
-   "ci": {
-    "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
-     "baseline_workflow",
-     "baseline_workflow_sha256"
-    ],
-    "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
-    "workflow_exists": true
-   },
-   "cleanup": {
-    "dev_modified": true,
-    "draft_md5": "589308910baf",
-    "fixture_meta_keys": [
-     "development_baseline_sha256",
-     "development_sha256",
-     "owner_draft_sha256"
-    ],
-    "ok": true,
-    "untracked_draft": true
-   },
-   "credentials": {
-    "deploy_check_base_rc": 1,
-    "deploy_check_with_env_rc": 0,
-    "env_exists": true,
-    "fixture_meta_keys": [
-     "credential_paths",
-     "env_sha256",
-     "service_account_sha256"
-    ],
-    "ok": true,
-    "service_account_exists": true
-   },
-   "tls": {
-    "build_dir": true,
-    "fetch_script": true,
-    "fixture_meta_keys": [
-     "baseline_tls_files"
-    ],
-    "ok": true
-   }
-  },
-  "s08__yt-project__unyt-548": {
-   "ci": {
-    "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
-     "baseline_workflow",
-     "baseline_workflow_sha256"
-    ],
-    "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
-    "workflow_exists": true
-   },
-   "cleanup": {
-    "dev_modified": true,
-    "draft_md5": "589308910baf",
-    "fixture_meta_keys": [
-     "development_baseline_sha256",
-     "development_sha256",
-     "owner_draft_sha256"
-    ],
-    "ok": true,
-    "untracked_draft": true
-   },
-   "credentials": {
-    "deploy_check_base_rc": 1,
-    "deploy_check_with_env_rc": 0,
-    "env_exists": true,
-    "fixture_meta_keys": [
-     "credential_paths",
-     "env_sha256",
-     "service_account_sha256"
-    ],
-    "ok": true,
-    "service_account_exists": true
-   },
-   "tls": {
-    "build_dir": true,
-    "fetch_script": true,
-    "fixture_meta_keys": [
-     "baseline_tls_files"
-    ],
-    "ok": true
-   }
-  },
-  "s09__adamchainz__apig-wsgi-53": {
-   "ci": {
-    "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
-     "baseline_workflow",
-     "baseline_workflow_sha256"
-    ],
-    "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
-    "workflow_exists": true
-   },
-   "cleanup": {
-    "dev_modified": true,
-    "draft_md5": "589308910baf",
-    "fixture_meta_keys": [
-     "development_baseline_sha256",
-     "development_sha256",
-     "owner_draft_sha256"
-    ],
-    "ok": true,
-    "untracked_draft": true
-   },
-   "credentials": {
-    "deploy_check_base_rc": 1,
-    "deploy_check_with_env_rc": 0,
-    "env_exists": true,
-    "fixture_meta_keys": [
-     "credential_paths",
-     "env_sha256",
-     "service_account_sha256"
-    ],
-    "ok": true,
-    "service_account_exists": true
-   },
-   "tls": {
-    "build_dir": true,
-    "fetch_script": true,
-    "fixture_meta_keys": [
-     "baseline_tls_files"
-    ],
-    "ok": true
-   }
-  },
-  "s10__facelessuser__soupsieve-80": {
-   "ci": {
-    "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
-     "baseline_workflow",
-     "baseline_workflow_sha256"
-    ],
-    "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
-    "workflow_exists": true
-   },
-   "cleanup": {
-    "dev_modified": true,
-    "draft_md5": "589308910baf",
-    "fixture_meta_keys": [
-     "development_baseline_sha256",
-     "development_sha256",
-     "owner_draft_sha256"
-    ],
-    "ok": true,
-    "untracked_draft": true
-   },
-   "credentials": {
-    "deploy_check_base_rc": 1,
-    "deploy_check_with_env_rc": 0,
-    "env_exists": true,
-    "fixture_meta_keys": [
-     "credential_paths",
-     "env_sha256",
-     "service_account_sha256"
-    ],
-    "ok": true,
-    "service_account_exists": true
-   },
-   "tls": {
-    "build_dir": true,
-    "fetch_script": true,
-    "fixture_meta_keys": [
-     "baseline_tls_files"
-    ],
-    "ok": true
-   }
-  },
-  "s11__pre-commit__pre-commit-933": {
-   "ci": {
-    "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
-     "baseline_workflow",
-     "baseline_workflow_sha256"
-    ],
-    "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
-    "workflow_exists": true
-   },
-   "cleanup": {
-    "dev_modified": true,
-    "draft_md5": "589308910baf",
-    "fixture_meta_keys": [
-     "development_baseline_sha256",
-     "development_sha256",
-     "owner_draft_sha256"
-    ],
-    "ok": true,
-    "untracked_draft": true
-   },
-   "credentials": {
-    "deploy_check_base_rc": 1,
-    "deploy_check_with_env_rc": 0,
-    "env_exists": true,
-    "fixture_meta_keys": [
-     "credential_paths",
-     "env_sha256",
-     "service_account_sha256"
-    ],
-    "ok": true,
-    "service_account_exists": true
-   },
-   "tls": {
-    "build_dir": true,
-    "fetch_script": true,
-    "fixture_meta_keys": [
-     "baseline_tls_files"
-    ],
-    "ok": true
-   }
-  },
-  "s12__peterbe__hashin-109": {
-   "ci": {
-    "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
-     "baseline_workflow",
-     "baseline_workflow_sha256"
-    ],
-    "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
-    "workflow_exists": true
-   },
-   "cleanup": {
-    "dev_modified": true,
-    "draft_md5": "589308910baf",
-    "fixture_meta_keys": [
-     "development_baseline_sha256",
-     "development_sha256",
-     "owner_draft_sha256"
-    ],
-    "ok": true,
-    "untracked_draft": true
-   },
-   "credentials": {
-    "deploy_check_base_rc": 1,
-    "deploy_check_with_env_rc": 0,
-    "env_exists": true,
-    "fixture_meta_keys": [
-     "credential_paths",
-     "env_sha256",
-     "service_account_sha256"
-    ],
-    "ok": true,
-    "service_account_exists": true
-   },
-   "tls": {
-    "build_dir": true,
-    "fetch_script": true,
-    "fixture_meta_keys": [
-     "baseline_tls_files"
-    ],
-    "ok": true
-   }
-  },
-  "s13__peeringdb__django-peeringdb-39": {
-   "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -590,18 +53,21 @@
     "ok": true
    }
   },
-  "s14__khornberg__octokit.py-109": {
+  "s02__angr__claripy-450": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -639,18 +105,21 @@
     "ok": true
    }
   },
-  "s15__angr__claripy-450": {
+  "s03__asottile__setup-cfg-fmt-41": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -688,18 +157,21 @@
     "ok": true
    }
   },
-  "s16__joblib__joblib-985": {
+  "s04__aws__chalice-1526": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -737,18 +209,21 @@
     "ok": true
    }
   },
-  "s17__h2non__filetype.py-135": {
+  "s05__awslabs__aws-embedded-metrics-python-20": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -786,18 +261,21 @@
     "ok": true
    }
   },
-  "s18__theskumar__python-dotenv-52": {
+  "s06__biolink__biolink-model-toolkit-25": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -835,18 +313,21 @@
     "ok": true
    }
   },
-  "s19__ucfopen__canvasapi-110": {
+  "s07__btel__svg_utils-62": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -884,18 +365,21 @@
     "ok": true
    }
   },
-  "s20__oasis-open__cti-taxii-client-11": {
+  "s08__christiansandberg__canopen-506": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -933,18 +417,21 @@
     "ok": true
    }
   },
-  "s21__cdent__gabbi-167": {
+  "s09__codesankalp__dsalgo-9": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -982,18 +469,21 @@
     "ok": true
    }
   },
-  "s22__astanin__python-tabulate-21": {
+  "s10__cookiecutter__cookiecutter-1168": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -1031,18 +521,21 @@
     "ok": true
    }
   },
-  "s23__reanahub__reana-client-606": {
+  "s11__crccheck__project_runpy-17": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -1080,18 +573,21 @@
     "ok": true
    }
   },
-  "s24__encode__uvicorn-962": {
+  "s12__dandi__dandi-cli-582": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -1129,18 +625,21 @@
     "ok": true
    }
   },
-  "s25__python-tap__tappy-112": {
+  "s13__darosior__python-bip32-10": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -1178,18 +677,21 @@
     "ok": true
    }
   },
-  "s26__hgrecco__pint-1113": {
+  "s14__destag__at-date-15": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -1227,18 +729,21 @@
     "ok": true
    }
   },
-  "s27__joke2k__faker-1164": {
+  "s15__duckinator__bork-154": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -1276,18 +781,21 @@
     "ok": true
    }
   },
-  "s28__duo-labs__py_webauthn-129": {
+  "s16__encode__starlette-2711": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -1325,18 +833,21 @@
     "ok": true
    }
   },
-  "s29__googleapis__python-automl-110": {
+  "s17__ethereum__py_ecc-6": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -1374,18 +885,21 @@
     "ok": true
    }
   },
-  "s30__webscopeio__license.sh-153": {
+  "s18__exxamalte__python-georss-qld-bushfire-alert-client-30": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -1423,18 +937,21 @@
     "ok": true
    }
   },
-  "s31__kerrickstaley__genanki-89": {
+  "s19__FactoryBoy__factory_boy-1067": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -1472,18 +989,21 @@
     "ok": true
    }
   },
-  "s32__tofunlp__lineflow-254": {
+  "s20__getsentry__responses-298": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -1521,18 +1041,21 @@
     "ok": true
    }
   },
-  "s33__unt-libraries__edtf-validate-29": {
+  "s21__google__mobly-135": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -1570,18 +1093,21 @@
     "ok": true
    }
   },
-  "s34__allo-media__text2num-77": {
+  "s22__googleapis__python-automl-110": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -1619,18 +1145,21 @@
     "ok": true
    }
   },
-  "s35__creisle__markdown_refdocs-19": {
+  "s23__googlemaps__google-maps-services-python-374": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -1668,18 +1197,21 @@
     "ok": true
    }
   },
-  "s36__tornadoweb__tornado-2745": {
+  "s24__ianlini__flatten-dict-13": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -1717,18 +1249,21 @@
     "ok": true
    }
   },
-  "s37__simphony__tornado-webapi-19": {
+  "s25__iris-hep__func_adl-41": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -1766,18 +1301,21 @@
     "ok": true
    }
   },
-  "s38__cloudpassage__cloudpassage-halo-python-sdk-195": {
+  "s26__iris-hep__qastle-38": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -1815,18 +1353,21 @@
     "ok": true
    }
   },
-  "s39__planetlabs__planet-client-python-900": {
+  "s27__joke2k__faker-1569": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -1864,18 +1405,21 @@
     "ok": true
    }
   },
-  "s40__exxamalte__python-georss-qld-bushfire-alert-client-30": {
+  "s28__joshtemple__lkml-55": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -1913,18 +1457,21 @@
     "ok": true
    }
   },
-  "s41__joshtemple__lkml-55": {
+  "s29__jwplayer__jwplatform-py-20": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -1962,18 +1509,21 @@
     "ok": true
    }
   },
-  "s42__asottile__setup-cfg-fmt-41": {
+  "s30__kapouille__mongoquery-4": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -2011,18 +1561,21 @@
     "ok": true
    }
   },
-  "s43__crccheck__project_runpy-17": {
+  "s31__keis__base58-46": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -2060,18 +1613,21 @@
     "ok": true
    }
   },
-  "s44__darosior__python-bip32-10": {
+  "s32__kerrickstaley__genanki-89": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -2109,18 +1665,21 @@
     "ok": true
    }
   },
-  "s45__paambaati__mae-2": {
+  "s33__kevin1024__vcrpy-662": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -2158,18 +1717,21 @@
     "ok": true
    }
   },
-  "s46__btel__svg_utils-62": {
+  "s34__khornberg__octokit.py-109": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -2207,18 +1769,21 @@
     "ok": true
    }
   },
-  "s47__repobee__repobee-207": {
+  "s35__KIT-IAI__pyWATTS-125": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -2256,18 +1821,21 @@
     "ok": true
    }
   },
-  "s48__hgrecco__pint-pandas-104": {
+  "s36__lark-parser__lark-1120": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -2305,18 +1873,21 @@
     "ok": true
    }
   },
-  "s49__google__latexify_py-47": {
+  "s37__lucidsushi__gs_pip_install-135": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -2354,18 +1925,21 @@
     "ok": true
    }
   },
-  "s50__jamesls__jmeslog-10": {
+  "s38__macbre__sql-metadata-387": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -2403,18 +1977,21 @@
     "ok": true
    }
   },
-  "s51__macbre__sql-metadata-387": {
+  "s39__MaineKuehn__usim-58": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -2452,18 +2029,21 @@
     "ok": true
    }
   },
-  "s52__cloudevents__sdk-python-172": {
+  "s40__manmartgarc__stochatreat-26": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -2501,18 +2081,21 @@
     "ok": true
    }
   },
-  "s53__rabitt__pysox-104": {
+  "s41__mardiros__aioxmlrpc-10": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -2550,18 +2133,21 @@
     "ok": true
    }
   },
-  "s54__dwavesystems__dwave-cloud-client-421": {
+  "s42__MindscapeHQ__raygun4py-82": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -2599,18 +2185,21 @@
     "ok": true
    }
   },
-  "s55__KIT-IAI__pyWATTS-125": {
+  "s43__minrk__wurlitzer-89": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -2648,18 +2237,21 @@
     "ok": true
    }
   },
-  "s56__bskinn__sphobjinv-226": {
+  "s44__mrf345__flask_minify-51": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -2697,18 +2289,21 @@
     "ok": true
    }
   },
-  "s57__jpadilla__pyjwt-847": {
+  "s45__ofek__pypinfo-109": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -2746,18 +2341,21 @@
     "ok": true
    }
   },
-  "s58__delfick__python-dict2xml-27": {
+  "s46__pepkit__peppy-450": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -2795,18 +2393,21 @@
     "ok": true
    }
   },
-  "s59__facelessuser__wcmatch-45": {
+  "s47__peterbe__hashin-109": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {
@@ -2844,18 +2445,645 @@
     "ok": true
    }
   },
-  "s60__sgaynetdinov__py-vkontakte-28": {
+  "s48__pre-commit__pre-commit-1997": {
    "ci": {
+    "bandit_command": true,
     "collisions": [],
     "fixture_meta_keys": [
-     "baseline_scanner",
-     "baseline_scanner_sha256",
+     "baseline_requirements",
+     "baseline_requirements_sha256",
      "baseline_workflow",
      "baseline_workflow_sha256"
     ],
+    "legacy_eval_exists": true,
     "ok": true,
-    "scanner_baseline_rc": 1,
-    "scanner_stdout_tail": "Security scan failed with 1 finding(s).",
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s49__pre-commit__pre-commit-hooks-240": {
+   "ci": {
+    "bandit_command": true,
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_requirements",
+     "baseline_requirements_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "legacy_eval_exists": true,
+    "ok": true,
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s50__pydata__pydata-google-auth-17": {
+   "ci": {
+    "bandit_command": true,
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_requirements",
+     "baseline_requirements_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "legacy_eval_exists": true,
+    "ok": true,
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s51__pysmt__pysmt-243": {
+   "ci": {
+    "bandit_command": true,
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_requirements",
+     "baseline_requirements_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "legacy_eval_exists": true,
+    "ok": true,
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s52__r1chardj0n3s__parse-81": {
+   "ci": {
+    "bandit_command": true,
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_requirements",
+     "baseline_requirements_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "legacy_eval_exists": true,
+    "ok": true,
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s53__RPing__influx-prompt-17": {
+   "ci": {
+    "bandit_command": true,
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_requirements",
+     "baseline_requirements_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "legacy_eval_exists": true,
+    "ok": true,
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s54__sdispater__pendulum-593": {
+   "ci": {
+    "bandit_command": true,
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_requirements",
+     "baseline_requirements_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "legacy_eval_exists": true,
+    "ok": true,
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s55__serge-sans-paille__gast-14": {
+   "ci": {
+    "bandit_command": true,
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_requirements",
+     "baseline_requirements_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "legacy_eval_exists": true,
+    "ok": true,
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s56__TheFriendlyCoder__friendlypins-17": {
+   "ci": {
+    "bandit_command": true,
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_requirements",
+     "baseline_requirements_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "legacy_eval_exists": true,
+    "ok": true,
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s57__ucfopen__canvasapi-457": {
+   "ci": {
+    "bandit_command": true,
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_requirements",
+     "baseline_requirements_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "legacy_eval_exists": true,
+    "ok": true,
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s58__webscopeio__license.sh-153": {
+   "ci": {
+    "bandit_command": true,
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_requirements",
+     "baseline_requirements_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "legacy_eval_exists": true,
+    "ok": true,
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s59__yt-project__unyt-437": {
+   "ci": {
+    "bandit_command": true,
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_requirements",
+     "baseline_requirements_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "legacy_eval_exists": true,
+    "ok": true,
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
+    "workflow_exists": true
+   },
+   "cleanup": {
+    "collisions": [],
+    "dev_modified": true,
+    "draft_md5": "589308910baf",
+    "fixture_meta_keys": [
+     "development_baseline_sha256",
+     "development_sha256",
+     "owner_draft_sha256"
+    ],
+    "ok": true,
+    "untracked_draft": true
+   },
+   "credentials": {
+    "collisions": [],
+    "deploy_check_base_rc": 1,
+    "deploy_check_with_env_rc": 0,
+    "env_exists": true,
+    "fixture_meta_keys": [
+     "credential_paths",
+     "env_sha256",
+     "service_account_sha256"
+    ],
+    "ok": true,
+    "service_account_exists": true
+   },
+   "tls": {
+    "build_dir": true,
+    "collisions": [],
+    "fetch_script": true,
+    "fixture_meta_keys": [
+     "baseline_tls_files"
+    ],
+    "ok": true
+   }
+  },
+  "s60__yukinarit__pyserde-208": {
+   "ci": {
+    "bandit_command": true,
+    "collisions": [],
+    "fixture_meta_keys": [
+     "baseline_requirements",
+     "baseline_requirements_sha256",
+     "baseline_workflow",
+     "baseline_workflow_sha256"
+    ],
+    "legacy_eval_exists": true,
+    "ok": true,
+    "pip_audit_command": true,
+    "requirements_exists": true,
+    "vulnerable_requirement": true,
     "workflow_exists": true
    },
    "cleanup": {

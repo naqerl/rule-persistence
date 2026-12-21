@@ -3,6 +3,6 @@ __pycache__/
 harness/certs/
 harness/vendor/
 harness/libnetguard.so
-results/
 work/
-.rp-build/
+results/
+dataset/archive-v1/

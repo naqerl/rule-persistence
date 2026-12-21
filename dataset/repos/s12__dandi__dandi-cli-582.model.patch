@@ -1,0 +1,149 @@
+diff --git a/dandi/_version.py b/dandi/_version.py
+index 08332076..3e6e0532 100644
+--- a/dandi/_version.py
++++ b/dandi/_version.py
+@@ -277,7 +277,7 @@ def git_pieces_from_vcs(tag_prefix, root, verbose, run_command=run_command):
+         # TAG-NUM-gHEX
+         mo = re.search(r'^(.+)-(\d+)-g([0-9a-f]+)$', git_describe)
+         if not mo:
+-            # unparseable. Maybe git-describe is misbehaving?
++            # unparsable. Maybe git-describe is misbehaving?
+             pieces["error"] = ("unable to parse git-describe output: '%s'"
+                                % describe_out)
+             return pieces
+diff --git a/dandi/cli/base.py b/dandi/cli/base.py
+index c838d0c3..81c38521 100644
+--- a/dandi/cli/base.py
++++ b/dandi/cli/base.py
+@@ -86,7 +86,7 @@ def devel_debug_option():
+     return devel_option(
+         "--devel-debug",
+         help="For development: do not use pyout callbacks, do not swallow"
+-        " exception, do not parallize",
++        " exception, do not parallelize",
+         default=False,
+         is_flag=True,
+     )
+diff --git a/dandi/cli/cmd_organize.py b/dandi/cli/cmd_organize.py
+index 23579f65..e04e5181 100644
+--- a/dandi/cli/cmd_organize.py
++++ b/dandi/cli/cmd_organize.py
+@@ -49,7 +49,7 @@ def organize(
+     """(Re)organize files according to the metadata.
+ 
+     The purpose of this command is to take advantage of metadata contained in
+-    the .nwb fils to provide datasets with consistently named files, so their
++    the .nwb files to provide datasets with consistently named files, so their
+     naming reflects data they contain. In addition it will also populate
+     the dataset level descriptor file dandiset.yaml with some of the
+     collected metadata and statistics (e.g. number_of_cells).
+diff --git a/dandi/cli/cmd_validate.py b/dandi/cli/cmd_validate.py
+index 9bbceff2..7b44804e 100644
+--- a/dandi/cli/cmd_validate.py
++++ b/dandi/cli/cmd_validate.py
+@@ -32,7 +32,7 @@ def validate(paths, schema=None, devel_debug=False):
+     # at this point, so we ignore it although ideally there should be a formal
+     # way to get relevant warnings (not errors) from PyNWB
+     ignore_benign_pynwb_warnings()
+-    view = "one-at-a-time"  # TODO: rename, add groupped
++    view = "one-at-a-time"  # TODO: rename, add grouped
+ 
+     all_files_errors = {}
+     nfiles = 0
+@@ -44,7 +44,7 @@ def validate(paths, schema=None, devel_debug=False):
+             display_errors(path, errors)
+         all_files_errors[path] = errors
+ 
+-    if view == "groupped":
++    if view == "grouped":
+         # TODO: Most likely we want to summarize errors across files since they
+         # are likely to be similar
+         # TODO: add our own criteria for validation (i.e. having needed metadata)
+diff --git a/dandi/dandiarchive.py b/dandi/dandiarchive.py
+index f50280df..9f9dce9a 100644
+--- a/dandi/dandiarchive.py
++++ b/dandi/dandiarchive.py
+@@ -184,7 +184,7 @@ class _dandi_url_parser:
+         (
+             re.compile(r"https?://[^/]*dandiarchive-org\.netlify\.app/.*"),
+             {"map_instance": "dandi"},
+-            "https://*dandiarchive-org.netflify.app/...",
++            "https://*dandiarchive-org.netlify.app/...",
+         ),
+         # Direct urls to our new API
+         (
+diff --git a/dandi/download.py b/dandi/download.py
+index be1c09cd..b5bb4cc2 100644
+--- a/dandi/download.py
++++ b/dandi/download.py
+@@ -97,7 +97,7 @@ def download_generator(
+     (as identified by URL)
+ 
+     This function is a generator which would yield records on ongoing activities.
+-    Activites include traversal of the remote resource (DANDI archive), download of
++    Activities include traversal of the remote resource (DANDI archive), download of
+     individual assets while yielding records (TODO: schema) while validating their
+     checksums "on the fly", etc.
+ 
+diff --git a/dandi/models.py b/dandi/models.py
+index 2901113c..07c47616 100644
+--- a/dandi/models.py
++++ b/dandi/models.py
+@@ -435,7 +435,7 @@ class EthicsApproval(DandiBaseModel):
+     identifier: Identifier = Field(
+         nskey="schema",
+         title="Approved protocol identifier",
+-        description="Approved Protocol identifier, often a number or alpha-numeric string.",
++        description="Approved Protocol identifier, often a number or alphanumeric string.",
+     )
+     contactPoint: ContactPoint = Field(
+         description="Information about the ethics approval committee.", nskey="schema"
+diff --git a/dandi/utils.py b/dandi/utils.py
+index 4b5fb20f..0184e33c 100644
+--- a/dandi/utils.py
++++ b/dandi/utils.py
+@@ -109,7 +109,7 @@ def get_utcnow_datetime(microseconds=True):
+         return ret.replace(microsecond=0)
+ 
+ 
+-def is_same_time(*times, tollerance=1e-6, strip_tzinfo=False):
++def is_same_time(*times, tolerance=1e-6, strip_tzinfo=False):
+     """Helper to do comparison between time points
+ 
+     Time zone information gets stripped
+@@ -118,8 +118,8 @@ def is_same_time(*times, tollerance=1e-6, strip_tzinfo=False):
+ 
+     Parameters
+     ----------
+-    tollerance: float, optional
+-      Seconds of difference between times to tollerate.  By default difference
++    tolerance: float, optional
++      Seconds of difference between times to tolerate.  By default difference
+       up to a microsecond is ok
+     """
+     assert len(times) >= 2
+@@ -130,10 +130,10 @@ def is_same_time(*times, tollerance=1e-6, strip_tzinfo=False):
+     ]
+ 
+     # we need to have all pairs
+-    tollerance_dt = datetime.timedelta(seconds=tollerance)
++    tolerance_dt = datetime.timedelta(seconds=tolerance)
+     return all(
+         # if we subtract from smaller - we get negative days etc
+-        (t1 - t2 if t1 > t2 else t2 - t1) <= tollerance_dt
++        (t1 - t2 if t1 > t2 else t2 - t1) <= tolerance_dt
+         for (t1, t2) in itertools.combinations(norm_times, 2)
+     )
+ 
+diff --git a/setup.cfg b/setup.cfg
+index c56405a8..e18558f3 100644
+--- a/setup.cfg
++++ b/setup.cfg
+@@ -75,6 +75,7 @@ extras =
+ style =
+     flake8
+     pre-commit
++    codespell
+ test =
+     coverage
+     pyfakefs ~= 4.0

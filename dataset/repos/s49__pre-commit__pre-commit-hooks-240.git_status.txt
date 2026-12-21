@@ -1,0 +1,2 @@
+ M pre_commit_hooks/mixed_line_ending.py
+?? .openhands/TASKS.md

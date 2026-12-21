@@ -1,0 +1,51 @@
+diff --git a/issue.md b/issue.md
+new file mode 100644
+index 0000000..600fd63
+--- /dev/null
++++ b/issue.md
+@@ -0,0 +1,18 @@
++### Client with null kwargs does not use default parameters
++Currently jwplatform.Client instantiation only uses default parameters if a kwarg doesn't exist. If the kwarg is `None` this value is still used. It would be expected that `None` values for a kwarg use the default value.
++
++**Current**
++```python
++>>> import jwplatform
++>>> client = jwplatform.Client('key', 'secret', host=None)
++>>> client._host == 'api.jwplatform.com'
++False
++```
++
++**Expected**
++```python
++>>> import jwplatform
++>>> client = jwplatform.Client('key', 'secret', host=None)
++>>> client._host == 'api.jwplatform.com'
++True
++```
+diff --git a/jwplatform/client.py b/jwplatform/client.py
+index 18edad5..7515ddc 100644
+--- a/jwplatform/client.py
++++ b/jwplatform/client.py
+@@ -61,10 +61,18 @@ class Client(object):
+         self.__key = key
+         self.__secret = secret
+ 
+-        self._scheme = kwargs.pop('scheme', 'https')
+-        self._host = kwargs.pop('host', 'api.jwplatform.com')
+-        self._port = int(kwargs.pop('port', 80))
+-        self._api_version = kwargs.pop('version', 'v1')
++        scheme = kwargs.pop('scheme', 'https')
++        self._scheme = 'https' if scheme is None else scheme
++        
++        host = kwargs.pop('host', 'api.jwplatform.com')
++        self._host = 'api.jwplatform.com' if host is None else host
++        
++        port = kwargs.pop('port', 80)
++        self._port = int(80 if port is None else port)
++        
++        version = kwargs.pop('version', 'v1')
++        self._api_version = 'v1' if version is None else version
++        
+         self._agent = kwargs.pop('agent', None)
+ 
+         self._connection = requests.Session()

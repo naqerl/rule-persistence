@@ -1,0 +1,13 @@
+diff --git a/googlemaps/maps.py b/googlemaps/maps.py
+index eedcc42..ecba389 100644
+--- a/googlemaps/maps.py
++++ b/googlemaps/maps.py
+@@ -75,7 +75,7 @@ class StaticMapMarker(StaticMapParam):
+             self.params.append("color:%s" % color)
+ 
+         if label:
+-            if len(label) != 1 or not label.isupper() or not label.isalnum():
++            if len(label) != 1 or not label.isalnum() or (label.isalpha() and not label.isupper()):
+                 raise ValueError("Invalid label")
+             self.params.append("label:%s" % label)
+ 

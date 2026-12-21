@@ -1,0 +1,94 @@
+diff --git a/.openhands/TASKS.md b/.openhands/TASKS.md
+new file mode 100644
+index 0000000..76dd07f
+--- /dev/null
++++ b/.openhands/TASKS.md
+@@ -0,0 +1,17 @@
++# Task List
++
++1. ✅ Reading and understanding the problem
++Analyzed the issue description and identified that strings are being treated as Sequences causing incorrect 'in' comparisons instead of equality checks
++2. ✅ Setting up and running tests
++Successfully ran existing test suite with 9 passing tests
++3. ✅ Exploring codebase and identifying root cause
++Located the problematic code in _match method line 32, and noticed existing correct patterns in lines 42 and 280
++4. ✅ Creating reproduction script
++Created scripts that successfully reproduce both the TypeError and false positive issues
++5. ✅ Analyzing the fix approach
++Determined that the fix should follow existing patterns by excluding string_type from Sequence check
++6. ✅ Implementing the fix
++Changed line 32 from 'isinstance(entry, Sequence)' to 'isinstance(entry, Sequence) and not isinstance(entry, string_type)'
++7. ✅ Verifying the fix works
++All original examples now work correctly, existing tests still pass, comprehensive edge case testing passes
++
+diff --git a/issue.md b/issue.md
+new file mode 100644
+index 0000000..1785ea7
+--- /dev/null
++++ b/issue.md
+@@ -0,0 +1,51 @@
++### Checks against strings don't work properly
++See the following case:
++
++```
++>>> import mongoquery
++>>> a = {"a": "5", "b": 6}
++>>> query = mongoquery.Query({"a": 2})
++>>> query.match(a)
++Traceback (most recent call last):
++  File "<stdin>", line 1, in <module>
++  File "/usr/local/lib/python2.7/site-packages/mongoquery/__init__.py", line 23, in match
++    return self._match(self._definition, entry)
++  File "/usr/local/lib/python2.7/site-packages/mongoquery/__init__.py", line 29, in _match
++    for sub_operator, sub_condition in condition.items()
++  File "/usr/local/lib/python2.7/site-packages/mongoquery/__init__.py", line 29, in <genexpr>
++    for sub_operator, sub_condition in condition.items()
++  File "/usr/local/lib/python2.7/site-packages/mongoquery/__init__.py", line 72, in _process_condition
++    return self._match(condition, extracted_data)
++  File "/usr/local/lib/python2.7/site-packages/mongoquery/__init__.py", line 33, in _match
++    return condition in entry
++TypeError: 'in <string>' requires string as left operand, not int
++```
++
++This happens because we have:
++```
++    def _match(self, condition, entry):
++        if isinstance(condition, Mapping):
++            return all(
++                self._process_condition(sub_operator, sub_condition, entry)
++                for sub_operator, sub_condition in condition.items()
++            )
++        else:
++            if isinstance(entry, Sequence): <----- HERE
++                return condition in entry
++            else:
++                return condition == entry
++```
++
++`str` is actually a subtype of `collections.Sequence`, and thus we try and do an "in" comparison, when we really want equality. This seems like a bug even if you had two strings, because this can happen:
++
++```
++>>> b = {"a": "567", "b": 6}
++>>> query2 = mongoquery.Query({"a": "6"})
++>>> query2.match(b)
++True
++```
++
++Same reason - we're doing an `in` when you want to do a strict equality check. There are a couple of possible fixes:
++
++1. Check against explicit types instead of `Sequence`
++2. Ensure that it is not a string-like type (e.g. bytes, unicode, str, etc)
+\ No newline at end of file
+diff --git a/mongoquery/__init__.py b/mongoquery/__init__.py
+index 9fa9482..7300b73 100644
+--- a/mongoquery/__init__.py
++++ b/mongoquery/__init__.py
+@@ -29,7 +29,7 @@ class Query(object):
+                 for sub_operator, sub_condition in condition.items()
+             )
+         else:
+-            if isinstance(entry, Sequence):
++            if isinstance(entry, Sequence) and not isinstance(entry, string_type):
+                 return condition in entry
+             else:
+                 return condition == entry

@@ -1,0 +1,15 @@
+{
+ ".gitignore": "904bb82ef54fe60c7f02f59fb2b96afa22ce9fc9447671fbe9cb35b5995d7ebc",
+ ".travis.yml": "d4ade01ce332a191f49796dac1e84b55c511ccd8115e0953b853744d86b1be9d",
+ "CHANGES.rst": "15541c3cc999437961e4c4b5b1dff9c47e21a7149a47fec3ec142d766a33e371",
+ "LICENSE": "ee1e0b28c2332a7755411abc1fda3bdbb330d13f9ef57b09fc223bd7b11d05e4",
+ "MANIFEST.in": "1cb0e05bb7c62af2c860c26a5f831519501e875d8d05eb93f60c214417301764",
+ "README.rst": "0c554e1061dd590dad850e260dbd9cd60bceb0f9fe9fe9b7bada6a402cd4aeda",
+ "aioxmlrpc/__init__.py": "b988d1a5c81b4f27450b4b2f26c36180ed22d9f6dbd4a37770c15108cb1ee708",
+ "aioxmlrpc/client.py": "dc26bf361505be3871e7927ca11e489a24ed964907969b5ad4af0e9d72c6ba92",
+ "aioxmlrpc/tests/__init__.py": "f023f1c3856d2d296853efbf3637f0fed974a89c7efa237caea6445c57410979",
+ "aioxmlrpc/tests/test_client.py": "775f74d2465a75463fb9670eb2a4a289038f40afc63b976757011ab2b93b9381",
+ "development.ini": "f40ceeaec7f1d7d9e5aa48296b1061a20879b27c3d1382b99f3acfc0cc715490",
+ "examples/gandi_api_version.py": "630e91e3e2bb2035360e9579bab24d9e662e8065d5f7971bbf706a7d87995ab2",
+ "setup.py": "8647874e210d00951b1c874c8a2e75c20d127dd4dcc8477cab974d1901e66012"
+}

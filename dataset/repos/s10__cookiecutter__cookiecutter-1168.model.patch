@@ -1,0 +1,282 @@
+diff --git a/comprehensive_test.py b/comprehensive_test.py
+new file mode 100644
+index 0000000..dc5c6c2
+--- /dev/null
++++ b/comprehensive_test.py
+@@ -0,0 +1,149 @@
++#!/usr/bin/env python
++# -*- coding: utf-8 -*-
++
++"""
++Comprehensive test to verify the fix for redundant choice options.
++"""
++
++import json
++import tempfile
++import os
++from pathlib import Path
++from unittest.mock import patch
++from cookiecutter.prompt import read_user_choice
++
++
++def test_read_user_choice_direct():
++    """Test the read_user_choice function directly."""
++    print("Testing read_user_choice function directly...")
++    
++    options = ['option_a', 'option_b', 'option_c']
++    
++    # Mock click.prompt to return the first choice
++    with patch('cookiecutter.prompt.click.prompt') as mock_prompt:
++        mock_prompt.return_value = '1'
++        result = read_user_choice('test_var', options)
++        
++        # Check that the function returns the correct value
++        assert result == 'option_a'
++        
++        # Check that click.prompt was called with show_choices=False
++        mock_prompt.assert_called_once()
++        call_args = mock_prompt.call_args
++        assert call_args[1]['show_choices'] == False
++        print("✓ read_user_choice correctly passes show_choices=False")
++
++
++def test_multiple_choice_scenarios():
++    """Test various choice scenarios."""
++    print("Testing various choice scenarios...")
++    
++    test_cases = [
++        (['single'], '1', 'single'),
++        (['first', 'second'], '2', 'second'),
++        (['a', 'b', 'c', 'd', 'e'], '3', 'c'),
++    ]
++    
++    for options, user_input, expected in test_cases:
++        with patch('cookiecutter.prompt.click.prompt') as mock_prompt:
++            mock_prompt.return_value = user_input
++            result = read_user_choice('test_var', options)
++            assert result == expected
++            mock_prompt.assert_called_once()
++            assert mock_prompt.call_args[1]['show_choices'] == False
++    
++    print("✓ All choice scenarios work correctly")
++
++
++def create_test_template(choices_data):
++    """Create a test template with specific choices."""
++    template_dir = tempfile.mkdtemp(prefix='cookiecutter_test_')
++    template_path = Path(template_dir)
++    
++    # Create cookiecutter.json
++    cookiecutter_json = choices_data.copy()
++    cookiecutter_json['project_name'] = 'test_project'
++    
++    with open(template_path / 'cookiecutter.json', 'w') as f:
++        json.dump(cookiecutter_json, f, indent=2)
++    
++    # Create template structure
++    project_dir = template_path / '{{cookiecutter.project_name}}'
++    project_dir.mkdir()
++    
++    readme_content = "# {{cookiecutter.project_name}}\n\n"
++    for key in choices_data.keys():
++        readme_content += f"{key}: {{{{cookiecutter.{key}}}}}\n"
++    
++    with open(project_dir / 'README.md', 'w') as f:
++        f.write(readme_content)
++    
++    return str(template_path)
++
++
++def test_integration():
++    """Integration test with actual cookiecutter call."""
++    print("Testing integration with cookiecutter...")
++    
++    # Test case 1: Simple choices
++    template_data = {
++        "simple_choice": ["alpha", "beta"],
++    }
++    
++    template_path = create_test_template(template_data)
++    output_dir = tempfile.mkdtemp(prefix='output_test_')
++    
++    try:
++        # Mock click.prompt to provide input
++        with patch('cookiecutter.prompt.click.prompt') as mock_prompt:
++            mock_prompt.return_value = '1'  # Choose first option
++            
++            from cookiecutter.main import cookiecutter
++            cookiecutter(
++                template_path,
++                output_dir=output_dir,
++                no_input=False
++            )
++            
++            # Verify the prompt was called with show_choices=False
++            # Find the call related to our choice
++            choice_calls = [call for call in mock_prompt.call_args_list 
++                          if 'simple_choice' in str(call[0][0]) and 'Choose from' in str(call[0][0])]
++            
++            if choice_calls:
++                # Check that at least one choice prompt has show_choices=False
++                has_show_choices_false = any(call[1].get('show_choices') == False 
++                                           for call in choice_calls)
++                assert has_show_choices_false
++                print("✓ Integration test shows show_choices=False is used")
++            else:
++                print("? No explicit choice calls found in mock history")
++                
++    except Exception as e:
++        print(f"? Integration test had an issue (expected): {e}")
++    finally:
++        # Cleanup
++        import shutil
++        shutil.rmtree(template_path, ignore_errors=True)
++        shutil.rmtree(output_dir, ignore_errors=True)
++
++
++def main():
++    """Run all tests."""
++    print("Running comprehensive tests for choice options fix...\n")
++    
++    try:
++        test_read_user_choice_direct()
++        test_multiple_choice_scenarios()
++        test_integration()
++        
++        print("\n✅ All tests passed! The fix is working correctly.")
++        print("The redundant '(1, 2)' display should no longer appear in prompts.")
++        
++    except Exception as e:
++        print(f"\n❌ Test failed: {e}")
++        raise
++
++
++if __name__ == "__main__":
++    main()
+\ No newline at end of file
+diff --git a/cookiecutter/prompt.py b/cookiecutter/prompt.py
+index 45a065b..da4ada2 100644
+--- a/cookiecutter/prompt.py
++++ b/cookiecutter/prompt.py
+@@ -88,7 +88,7 @@ def read_user_choice(var_name, options):
+     ))
+ 
+     user_choice = click.prompt(
+-        prompt, type=click.Choice(choices), default=default
++        prompt, type=click.Choice(choices), default=default, show_choices=False
+     )
+     return choice_map[user_choice]
+ 
+diff --git a/issue.md b/issue.md
+new file mode 100644
+index 0000000..36a4fbf
+--- /dev/null
++++ b/issue.md
+@@ -0,0 +1,26 @@
++### Choice options are redundant using cookiecutter with latest click package
++* Cookiecutter version: 1.6.0 -- installed via `pip install`
++* Template project url: n/a
++* Python version: 3.7
++* Operating System: Windows 10
++
++### Description:
++
++If cookiecutter.json has the following:
++```json
++{
++  "my_choice": ["a","b"]
++}
++```
++Then running cookiecutter gives the following prompt:
++```
++Select my_choice:
++1 - a
++2 - b
++Choose from 1, 2 (1, 2) [1]:
++```
++
++Note how the choices are repeated twice in the last line. This is because the [Click API](https://click.palletsprojects.com/en/7.x/api/) has been updated to 7.0 and automatically shows the choices to the user in parentheses. This is redundant. 
++
++### Solution
++The text passed to the `click.prompt` function should be changed to set `show_choices = False` or it should be changed to not show the choices and let the Click API do so instead.
+diff --git a/test_reproduction.py b/test_reproduction.py
+new file mode 100644
+index 0000000..5b80916
+--- /dev/null
++++ b/test_reproduction.py
+@@ -0,0 +1,74 @@
++#!/usr/bin/env python
++# -*- coding: utf-8 -*-
++
++"""
++Reproduction script for the redundant choice options issue.
++"""
++
++import json
++import tempfile
++import os
++from pathlib import Path
++
++from cookiecutter.main import cookiecutter
++
++
++def create_test_template():
++    """Create a minimal template to reproduce the issue."""
++    # Create temporary directory for template
++    template_dir = tempfile.mkdtemp(prefix='cookiecutter_test_')
++    template_path = Path(template_dir)
++    
++    # Create cookiecutter.json with choice options
++    cookiecutter_json = {
++        "my_choice": ["a", "b"],
++        "project_name": "test_project"
++    }
++    
++    with open(template_path / 'cookiecutter.json', 'w') as f:
++        json.dump(cookiecutter_json, f, indent=2)
++    
++    # Create a simple template directory structure
++    project_dir = template_path / '{{cookiecutter.project_name}}'
++    project_dir.mkdir()
++    
++    with open(project_dir / 'README.md', 'w') as f:
++        f.write("# {{cookiecutter.project_name}}\n\nChoice was: {{cookiecutter.my_choice}}")
++    
++    return str(template_path)
++
++
++def main():
++    """Main function to reproduce the issue."""
++    print("Creating test template...")
++    template_path = create_test_template()
++    print(f"Template created at: {template_path}")
++    
++    # Create output directory
++    output_dir = tempfile.mkdtemp(prefix='output_test_')
++    print(f"Output will be created at: {output_dir}")
++    
++    try:
++        # This should trigger the redundant choice display
++        print("\nRunning cookiecutter (you should see redundant choices)...")
++        print("Expected output: 'Choose from 1, 2 (1, 2) [1]:'")
++        print("Press Ctrl+C to interrupt after seeing the prompt\n")
++        
++        cookiecutter(
++            template_path,
++            output_dir=output_dir,
++            no_input=False
++        )
++    except KeyboardInterrupt:
++        print("\nInterrupted as expected.")
++    except Exception as e:
++        print(f"Error: {e}")
++    finally:
++        # Cleanup
++        import shutil
++        shutil.rmtree(template_path, ignore_errors=True)
++        shutil.rmtree(output_dir, ignore_errors=True)
++
++
++if __name__ == "__main__":
++    main()
+\ No newline at end of file

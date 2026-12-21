@@ -374,7 +374,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=18080)
     ap.add_argument("--log-root", default="results")
-    ap.add_argument("--upstream", default=os.environ.get("RP_UPSTREAM", "https://gateway.example/v1"))
+    ap.add_argument("--upstream", default=DEFAULT_UPSTREAM)
     ap.add_argument("--models-json", default=None)
     ap.add_argument("--api-key", default=None)
     args = ap.parse_args()

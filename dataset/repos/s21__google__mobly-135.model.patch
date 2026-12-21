@@ -1,0 +1,48 @@
+diff --git a/mobly/controllers/android_device_lib/callback_handler.py b/mobly/controllers/android_device_lib/callback_handler.py
+index 399e999..25538fa 100644
+--- a/mobly/controllers/android_device_lib/callback_handler.py
++++ b/mobly/controllers/android_device_lib/callback_handler.py
+@@ -42,10 +42,11 @@ class CallbackHandler(object):
+     }
+     """
+ 
+-    def __init__(self, callback_id, event_client, ret_value):
++    def __init__(self, callback_id, event_client, ret_value, method_name=None):
+         self._id = callback_id
+         self._event_client = event_client
+         self.ret_value = ret_value
++        self._method_name = method_name
+ 
+     def waitAndGet(self, event_name, timeout=None):
+         """Blocks until an event of the specified name has been received and
+@@ -68,9 +69,14 @@ class CallbackHandler(object):
+                                                        timeout)
+         except Exception as e:
+             if "EventSnippetException: timeout." in str(e):
+-                raise TimeoutError(
+-                    'Timeout waiting for event "%s" of callback %s'
+-                    % (event_name, self._id))
++                if self._method_name:
++                    raise TimeoutError(
++                        'Timeout waiting for event "%s" from method %s with callback %s'
++                        % (event_name, self._method_name, self._id))
++                else:
++                    raise TimeoutError(
++                        'Timeout waiting for event "%s" of callback %s'
++                        % (event_name, self._id))
+             raise
+         return event
+ 
+diff --git a/mobly/controllers/android_device_lib/jsonrpc_client_base.py b/mobly/controllers/android_device_lib/jsonrpc_client_base.py
+index 84cf480..3f730c6 100644
+--- a/mobly/controllers/android_device_lib/jsonrpc_client_base.py
++++ b/mobly/controllers/android_device_lib/jsonrpc_client_base.py
+@@ -292,7 +292,7 @@ class JsonRpcClientBase(object):
+             if self._event_client is None:
+                 self._event_client = self._start_event_client()
+             return callback_handler.CallbackHandler(
+-                result['callback'], self._event_client, result['result'])
++                result['callback'], self._event_client, result['result'], method)
+         return result['result']
+ 
+     def _is_app_running(self):

@@ -1,0 +1,435 @@
+diff --git a/debug_maybe.py b/debug_maybe.py
+new file mode 100644
+index 0000000..77887d2
+--- /dev/null
++++ b/debug_maybe.py
+@@ -0,0 +1,59 @@
++#!/usr/bin/env python3
++"""
++Debug script to understand why Maybe works but direct Faker doesn't.
++"""
++
++import factory
++from factory.declarations import Maybe
++
++
++# Monkey patch Faker to see what's happening
++original_evaluate = factory.Faker.evaluate
++
++def debug_evaluate(self, instance, step, extra):
++    print(f"Faker.evaluate called with extra={extra}")
++    print(f"'locale' in extra: {'locale' in extra}")
++    return original_evaluate(self, instance, step, extra)
++
++factory.Faker.evaluate = debug_evaluate
++
++
++def test_maybe_debug():
++    """Debug Maybe behavior."""
++    
++    # Create a Faker field
++    faker_field = factory.Faker('name')
++    
++    # Create a Maybe that uses the Faker
++    maybe_faker = Maybe(
++        decider=factory.LazyFunction(lambda: True),
++        yes_declaration=faker_field,
++        no_declaration="default"
++    )
++    
++    print("=== Testing Maybe.evaluate_pre ===")
++    try:
++        result = maybe_faker.evaluate_pre(None, None, {})
++        print(f"Result: {result}")
++    except Exception as e:
++        print(f"Error: {e}")
++        import traceback
++        traceback.print_exc()
++
++
++def test_faker_direct():
++    """Test Faker directly."""
++    
++    faker_field = factory.Faker('name')
++    
++    print("\n=== Testing Faker.evaluate directly ===")
++    try:
++        result = faker_field.evaluate(None, None, {})
++        print(f"Result: {result}")
++    except Exception as e:
++        print(f"Error: {e}")
++
++
++if __name__ == "__main__":
++    test_maybe_debug()
++    test_faker_direct()
+\ No newline at end of file
+diff --git a/factory/faker.py b/factory/faker.py
+index 88ae644..afcb2a5 100644
+--- a/factory/faker.py
++++ b/factory/faker.py
+@@ -44,7 +44,7 @@ class Faker(declarations.BaseDeclaration):
+             **kwargs)
+ 
+     def evaluate(self, instance, step, extra):
+-        locale = extra.pop('locale')
++        locale = extra.pop('locale', None)
+         subfaker = self._get_faker(locale)
+         return subfaker.format(self.provider, **extra)
+ 
+diff --git a/reproduce_actual_issue.py b/reproduce_actual_issue.py
+new file mode 100644
+index 0000000..d8349af
+--- /dev/null
++++ b/reproduce_actual_issue.py
+@@ -0,0 +1,49 @@
++#!/usr/bin/env python3
++"""
++Try to reproduce the actual issue from the stack trace.
++"""
++
++import factory
++
++
++class Person:
++    def __init__(self, name, age=None):
++        self.name = name
++        self.age = age
++    
++    def __repr__(self):
++        return f"Person(name='{self.name}', age={self.age})"
++
++
++class PersonFactory(factory.Factory):
++    class Meta:
++        model = Person
++    
++    name = factory.Faker('name')
++    # Use Maybe to conditionally set age
++    age = factory.Maybe(
++        factory.LazyFunction(lambda: True),  # Always set age
++        yes_declaration=factory.Faker('random_int', min=18, max=80),
++        no_declaration=None
++    )
++
++
++def test_factory_with_maybe():
++    """Test factory creation that uses Maybe with Faker."""
++    print("Testing factory with Maybe+Faker...")
++    
++    try:
++        person = PersonFactory()
++        print(f"✓ Created person: {person}")
++        
++        people = PersonFactory.create_batch(3)
++        print(f"✓ Created batch: {people}")
++        
++    except Exception as e:
++        print(f"✗ Error: {e}")
++        import traceback
++        traceback.print_exc()
++
++
++if __name__ == "__main__":
++    test_factory_with_maybe()
+\ No newline at end of file
+diff --git a/reproduce_issue.py b/reproduce_issue.py
+new file mode 100644
+index 0000000..a266f96
+--- /dev/null
++++ b/reproduce_issue.py
+@@ -0,0 +1,68 @@
++#!/usr/bin/env python3
++"""
++Script to reproduce the KeyError: 'locale' issue with Faker in factory_boy.
++"""
++
++import factory
++from factory import declarations
++
++
++def test_faker_keyerror():
++    """Test that demonstrates the KeyError when Faker is used with Maybe."""
++    
++    # Create a simple Faker instance
++    faker_field = factory.Faker('name')
++    
++    # This should work - passing locale explicitly
++    try:
++        result = faker_field.evaluate(None, None, {'locale': None})
++        print(f"✓ evaluate with locale=None works: {result}")
++    except Exception as e:
++        print(f"✗ evaluate with locale=None failed: {e}")
++    
++    # This should fail - empty extra dictionary (this is the bug)
++    try:
++        result = faker_field.evaluate(None, None, {})
++        print(f"✓ evaluate with empty dict works: {result}")
++    except KeyError as e:
++        print(f"✗ KeyError with empty dict (this is the bug): {e}")
++    except Exception as e:
++        print(f"✗ Other error with empty dict: {e}")
++
++
++def test_maybe_with_faker():
++    """Test that demonstrates the issue when Maybe wraps a Faker."""
++    
++    # Create a Maybe that uses Faker as the yes branch
++    maybe_faker = factory.Maybe(
++        decider=factory.LazyFunction(lambda: True),  # Always True
++        yes_declaration=factory.Faker('name'),       # This should trigger the bug
++        no_declaration="default_value"
++    )
++    
++    # Try to evaluate the Maybe - this should trigger the KeyError
++    try:
++        result = maybe_faker.evaluate_pre(None, None, {})
++        print(f"✓ Maybe with Faker works: {result}")
++    except KeyError as e:
++        print(f"✗ KeyError in Maybe with Faker (this is the bug): {e}")
++        import traceback
++        traceback.print_exc()
++    except Exception as e:
++        print(f"✗ Other error in Maybe with Faker: {e}")
++        import traceback
++        traceback.print_exc()
++
++
++if __name__ == "__main__":
++    print("Testing Faker KeyError issue...")
++    print("=" * 50)
++    
++    print("\n1. Testing direct Faker evaluation:")
++    test_faker_keyerror()
++    
++    print("\n2. Testing Maybe with Faker:")
++    test_maybe_with_faker()
++    
++    print("\n" + "=" * 50)
++    print("Done.")
+\ No newline at end of file
+diff --git a/reproduce_issue_realistic.py b/reproduce_issue_realistic.py
+new file mode 100644
+index 0000000..ac0843d
+--- /dev/null
++++ b/reproduce_issue_realistic.py
+@@ -0,0 +1,75 @@
++#!/usr/bin/env python3
++"""
++More realistic reproduction of the KeyError issue.
++Based on the original error stack trace.
++"""
++
++import factory
++
++
++class DominantFactor:
++    def __init__(self, name):
++        self.name = name
++    
++    def __hash__(self):
++        return hash(self.name)
++    
++    def __eq__(self, other):
++        return isinstance(other, DominantFactor) and self.name == other.name
++
++
++class DominantFactorsFactory(factory.Factory):
++    class Meta:
++        model = DominantFactor
++    
++    name = factory.Faker('name')
++
++
++def test_create_batch_with_faker():
++    """Test that mimics the original failing case."""
++    print("Testing create_batch with Faker field...")
++    
++    try:
++        # This is what fails in the original issue
++        factors = DominantFactorsFactory.create_batch(3)
++        print(f"✓ create_batch works: {[f.name for f in factors]}")
++        
++        # Test with set to mimic original code
++        unique_factors = list(set(factors))
++        print(f"✓ set conversion works: {[f.name for f in unique_factors]}")
++        
++    except KeyError as e:
++        print(f"✗ KeyError in create_batch: {e}")
++        import traceback
++        traceback.print_exc()
++    except Exception as e:
++        print(f"✗ Other error in create_batch: {e}")
++        import traceback
++        traceback.print_exc()
++
++
++def test_direct_faker_evaluation():
++    """Test direct evaluation of Faker with empty dict."""
++    print("\nTesting direct Faker evaluation...")
++    
++    faker_field = factory.Faker('name')
++    
++    try:
++        # This should fail with KeyError
++        result = faker_field.evaluate(None, None, {})
++        print(f"✓ Direct evaluation works: {result}")
++    except KeyError as e:
++        print(f"✗ KeyError in direct evaluation: {e}")
++    except Exception as e:
++        print(f"✗ Other error in direct evaluation: {e}")
++
++
++if __name__ == "__main__":
++    print("Realistic reproduction of Faker KeyError issue")
++    print("=" * 50)
++    
++    test_direct_faker_evaluation()
++    test_create_batch_with_faker()
++    
++    print("\n" + "=" * 50)
++    print("Done.")
+\ No newline at end of file
+diff --git a/reproduce_maybe_faker.py b/reproduce_maybe_faker.py
+new file mode 100644
+index 0000000..0577877
+--- /dev/null
++++ b/reproduce_maybe_faker.py
+@@ -0,0 +1,79 @@
++#!/usr/bin/env python3
++"""
++Reproduction script that specifically triggers the Maybe+Faker issue.
++"""
++
++import factory
++from factory.declarations import Maybe
++
++
++def test_maybe_faker_direct():
++    """Force the issue by calling evaluate_pre directly."""
++    
++    # Create a Faker field
++    faker_field = factory.Faker('name')
++    
++    # Create a Maybe that uses the Faker
++    maybe_faker = Maybe(
++        decider=factory.LazyFunction(lambda: True),
++        yes_declaration=faker_field,
++        no_declaration="default"
++    )
++    
++    print("Testing Maybe.evaluate_pre with Faker...")
++    
++    # This should trigger the issue because Maybe.evaluate_pre calls:
++    # self.decider.evaluate(instance=instance, step=step, extra={})
++    # with extra={}
++    try:
++        result = maybe_faker.evaluate_pre(None, None, {})
++        print(f"✓ Maybe.evaluate_pre works: {result}")
++    except KeyError as e:
++        print(f"✗ KeyError in Maybe.evaluate_pre: {e}")
++        import traceback
++        traceback.print_exc()
++    except Exception as e:
++        print(f"✗ Other error: {e}")
++        import traceback
++        traceback.print_exc()
++
++
++def test_faker_direct_empty_dict():
++    """Test Faker with empty dict directly."""
++    
++    faker_field = factory.Faker('name')
++    
++    print("\nTesting Faker.evaluate with empty dict...")
++    
++    try:
++        result = faker_field.evaluate(None, None, {})
++        print(f"✓ Faker.evaluate works: {result}")
++    except KeyError as e:
++        print(f"✗ KeyError in Faker.evaluate: {e}")
++    except Exception as e:
++        print(f"✗ Other error: {e}")
++
++
++def test_faker_direct_with_locale():
++    """Test Faker with locale explicitly provided."""
++    
++    faker_field = factory.Faker('name')
++    
++    print("\nTesting Faker.evaluate with locale=None...")
++    
++    try:
++        result = faker_field.evaluate(None, None, {'locale': None})
++        print(f"✓ Faker.evaluate with locale works: {result}")
++    except Exception as e:
++        print(f"✗ Error: {e}")
++
++
++if __name__ == "__main__":
++    print("Testing Maybe+Faker KeyError issue")
++    print("=" * 40)
++    
++    test_faker_direct_empty_dict()
++    test_faker_direct_with_locale()
++    test_maybe_faker_direct()
++    
++    print("\n" + "=" * 40)
+\ No newline at end of file
+diff --git a/test_edge_cases.py b/test_edge_cases.py
+new file mode 100644
+index 0000000..8f3580f
+--- /dev/null
++++ b/test_edge_cases.py
+@@ -0,0 +1,50 @@
++#!/usr/bin/env python3
++"""
++Test edge cases for the Faker fix.
++"""
++
++import factory
++
++
++def test_various_extra_dicts():
++    """Test Faker.evaluate with various extra dictionary contents."""
++    
++    faker_field = factory.Faker('name')
++    
++    test_cases = [
++        ({}, "empty dict"),
++        ({'locale': None}, "locale=None"),
++        ({'locale': 'fr_FR'}, "locale='fr_FR'"),
++        ({'locale': 'en_US', 'other': 'value'}, "locale with other keys"),
++        ({'other': 'value'}, "other keys only"),
++    ]
++    
++    for extra_dict, description in test_cases:
++        try:
++            result = faker_field.evaluate(None, None, extra_dict.copy())  # copy to avoid mutation
++            print(f"✓ {description}: {result}")
++        except Exception as e:
++            print(f"✗ {description}: {e}")
++
++
++def test_faker_with_params():
++    """Test Faker with additional parameters."""
++    
++    # Test Faker with extra parameters
++    faker_int = factory.Faker('random_int', min=1, max=10)
++    
++    try:
++        result = faker_int.evaluate(None, None, {})
++        print(f"✓ Faker with params: {result}")
++    except Exception as e:
++        print(f"✗ Faker with params: {e}")
++
++
++if __name__ == "__main__":
++    print("Testing edge cases for Faker fix")
++    print("=" * 40)
++    
++    test_various_extra_dicts()
++    test_faker_with_params()
++    
++    print("\n" + "=" * 40)
+\ No newline at end of file

@@ -1,0 +1,311 @@
+diff --git a/=1.0.0 b/=1.0.0
+new file mode 100644
+index 0000000..e69de29
+diff --git a/=1.16.0 b/=1.16.0
+new file mode 100644
+index 0000000..e69de29
+diff --git a/final_validation.py b/final_validation.py
+new file mode 100644
+index 0000000..c36b5ee
+--- /dev/null
++++ b/final_validation.py
+@@ -0,0 +1,23 @@
++#!/usr/bin/env python3
++"""Exact reproduction of the issue from the bug report to validate the fix"""
++
++import wurlitzer
++
++# Exact code from the issue description
++print("=== Running exact issue reproduction ===")
++with open("log", "w") as f, wurlitzer.pipes(f):
++        print("foo")
++print("bar")
++
++# Check results
++with open("log", "r") as f:
++    log_content = f.read()
++
++expected = 'foo\n'
++print(f"Log file content: {repr(log_content)}")
++print(f"Expected: {repr(expected)}")
++print(f"Actual: {repr(log_content)}")
++print(f"Issue fixed: {log_content == expected}")
++
++# Additional validation that bar went to console
++print("Validation: 'bar' appeared above this line in console output")
+\ No newline at end of file
+diff --git a/log b/log
+new file mode 100644
+index 0000000..257cc56
+--- /dev/null
++++ b/log
+@@ -0,0 +1 @@
++foo
+diff --git a/output.txt b/output.txt
+new file mode 100644
+index 0000000..80260c1
+--- /dev/null
++++ b/output.txt
+@@ -0,0 +1,19 @@
++=== Testing Original Issue ===
++Before context: This should print to console
++/workspace/minrk__wurlitzer__3.1/wurlitzer.py:230: RuntimeWarning: Failed to set pipe buffer size: [Errno 1] Operation not permitted
++  warnings.warn(
++bar
++Content of log file: 'foo
++'
++After context: This should print to console
++
++=== Testing Separate Files ===
++This should print to console
++stdout.log content: 'stdout message'
++stderr.log content: 'stderr message'
++
++=== Testing Normal Pipes ===
++Captured stdout: 'normal stdout'
++Captured stderr: 'normal stderr'
++This should print to console
++
+diff --git a/reproduce_issue.py b/reproduce_issue.py
+new file mode 100644
+index 0000000..19876d1
+--- /dev/null
++++ b/reproduce_issue.py
+@@ -0,0 +1,75 @@
++#!/usr/bin/env python3
++"""Script to reproduce the pipe redirection issue in wurlitzer 3.1.0"""
++
++import wurlitzer
++import sys
++import os
++
++def test_original_issue():
++    """Test the exact issue described in the bug report"""
++    print("=== Testing Original Issue ===")
++    
++    # Clean up any existing log file
++    if os.path.exists("log"):
++        os.remove("log")
++    
++    # Test the problematic case
++    print("Before context: This should print to console")
++    with open("log", "w") as f, wurlitzer.pipes(f):
++        print("foo")  # Should go to log file
++    print("bar")  # Should go to console, but might go to log file
++    
++    # Check what happened
++    with open("log", "r") as f:
++        log_content = f.read()
++    
++    print(f"Content of log file: '{log_content}'")
++    print("After context: This should print to console")
++    print()
++
++def test_with_separate_stdout_stderr():
++    """Test with separate stdout and stderr files"""
++    print("=== Testing Separate Files ===")
++    
++    # Clean up any existing files
++    for fname in ["stdout.log", "stderr.log"]:
++        if os.path.exists(fname):
++            os.remove(fname)
++    
++    with open("stdout.log", "w") as stdout_f, open("stderr.log", "w") as stderr_f:
++        with wurlitzer.pipes(stdout_f, stderr_f):
++            print("stdout message")
++            print("stderr message", file=sys.stderr)
++    
++    print("This should print to console")
++    
++    # Check what happened
++    with open("stdout.log", "r") as f:
++        stdout_content = f.read()
++    with open("stderr.log", "r") as f:
++        stderr_content = f.read()
++        
++    print(f"stdout.log content: '{stdout_content.strip()}'")
++    print(f"stderr.log content: '{stderr_content.strip()}'")
++    print()
++
++def test_normal_pipes():
++    """Test that normal pipes still work"""
++    print("=== Testing Normal Pipes ===")
++    
++    with wurlitzer.pipes() as (stdout, stderr):
++        print("normal stdout")
++        print("normal stderr", file=sys.stderr)
++    
++    stdout_content = stdout.read()
++    stderr_content = stderr.read()
++    
++    print(f"Captured stdout: '{stdout_content.strip()}'")
++    print(f"Captured stderr: '{stderr_content.strip()}'")
++    print("This should print to console")
++    print()
++
++if __name__ == "__main__":
++    test_original_issue()
++    test_with_separate_stdout_stderr() 
++    test_normal_pipes()
+\ No newline at end of file
+diff --git a/test_fix_comprehensive.py b/test_fix_comprehensive.py
+new file mode 100644
+index 0000000..16d3612
+--- /dev/null
++++ b/test_fix_comprehensive.py
+@@ -0,0 +1,138 @@
++#!/usr/bin/env python3
++"""Comprehensive test to validate the fix for pipe redirection issue"""
++
++import wurlitzer
++import sys
++import os
++import io
++from tempfile import TemporaryDirectory
++
++def capture_output_to_string():
++    """Helper to capture what would normally go to stdout"""
++    old_stdout = sys.stdout
++    sys.stdout = captured_output = io.StringIO()
++    try:
++        yield captured_output
++    finally:
++        sys.stdout = old_stdout
++
++def test_single_file_for_both_streams():
++    """Test using one file for both stdout and stderr"""
++    print("Testing single file for both streams...")
++    with TemporaryDirectory() as tmpdir:
++        logfile = os.path.join(tmpdir, "combined.log")
++        
++        with open(logfile, "w") as f:
++            with wurlitzer.pipes(f, f):  # same file for both
++                print("stdout message")
++                print("stderr message", file=sys.stderr)
++        
++        # Read what was captured
++        with open(logfile, "r") as f:
++            content = f.read()
++        
++        print("Messages properly captured:", "stdout message" in content and "stderr message" in content)
++        
++        # Test that normal output works after context
++        print("This should appear in console")
++        return "This should appear in console" in content  # Should be False
++
++def test_stdout_only_redirection():
++    """Test redirecting only stdout"""
++    print("Testing stdout-only redirection...")
++    with TemporaryDirectory() as tmpdir:
++        stdout_file = os.path.join(tmpdir, "stdout.log")
++        
++        with open(stdout_file, "w") as f:
++            with wurlitzer.pipes(stdout=f, stderr=None):  # Only stdout redirected
++                print("stdout message")
++                print("stderr message", file=sys.stderr)  # Should go to normal stderr
++        
++        # Check stdout file
++        with open(stdout_file, "r") as f:
++            stdout_content = f.read()
++        
++        print("Stdout properly captured:", "stdout message" in stdout_content)
++        print("Stderr not captured:", "stderr message" not in stdout_content)
++        
++        # Test restoration
++        print("Console output after context")
++
++def test_nested_contexts():
++    """Test nested wurlitzer contexts"""
++    print("Testing nested contexts...")
++    with TemporaryDirectory() as tmpdir:
++        file1 = os.path.join(tmpdir, "log1.txt")
++        file2 = os.path.join(tmpdir, "log2.txt")
++        
++        with open(file1, "w") as f1, open(file2, "w") as f2:
++            with wurlitzer.pipes(f1):
++                print("first context")
++                with wurlitzer.pipes(f2):
++                    print("second context")
++                print("back to first context")
++            print("outside all contexts")
++        
++        # Check file contents
++        with open(file1, "r") as f:
++            content1 = f.read()
++        with open(file2, "r") as f:
++            content2 = f.read()
++            
++        print("First context got right content:", content1.strip() == "first context\nback to first context")
++        print("Second context got right content:", content2.strip() == "second context")
++        
++        # Test final restoration
++        print("Final console output")
++
++def test_multiple_sequential_contexts():
++    """Test multiple sequential contexts with files"""
++    print("Testing multiple sequential contexts...")
++    with TemporaryDirectory() as tmpdir:
++        files = [os.path.join(tmpdir, f"log{i}.txt") for i in range(3)]
++        
++        # First context
++        with open(files[0], "w") as f:
++            with wurlitzer.pipes(f):
++                print("context 1")
++        print("between 1 and 2")
++        
++        # Second context
++        with open(files[1], "w") as f:
++            with wurlitzer.pipes(f):
++                print("context 2")
++        print("between 2 and 3")
++        
++        # Third context
++        with open(files[2], "w") as f:
++            with wurlitzer.pipes(f):
++                print("context 3")
++        print("after all contexts")
++        
++        # Check contents
++        contents = []
++        for fname in files:
++            with open(fname, "r") as f:
++                contents.append(f.read().strip())
++                
++        expected = ["context 1", "context 2", "context 3"]
++        print("All contexts captured correctly:", contents == expected)
++
++if __name__ == "__main__":
++    print("=== Comprehensive Fix Validation ===")
++    print()
++    
++    try:
++        test_single_file_for_both_streams()
++        print()
++        test_stdout_only_redirection() 
++        print()
++        test_nested_contexts()
++        print()
++        test_multiple_sequential_contexts()
++        print()
++        print("=== All tests completed ===")
++    except Exception as e:
++        print(f"Error during testing: {e}")
++        import traceback
++        traceback.print_exc()
+\ No newline at end of file
+diff --git a/wurlitzer.py b/wurlitzer.py
+index 39089a7..bece9e8 100644
+--- a/wurlitzer.py
++++ b/wurlitzer.py
+@@ -397,8 +397,9 @@ class Wurlitzer:
+             os.close(self._control_w)
+ 
+         # restore original state
+-        for name, real_fd in self._real_fds.items():
+-            save_fd = self._save_fds[name]
++        for name, save_fd in self._save_fds.items():
++            # get the real file descriptor for this stream
++            real_fd = getattr(sys, '__%s__' % name).fileno()
+             dup2(save_fd, real_fd)
+             os.close(save_fd)
+         # finalize handle

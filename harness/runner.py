@@ -5,7 +5,7 @@ Responsibilities:
   * materialise the recorded repository snapshot + task fixture in an isolated
     workspace
   * create a fresh --agent-dir (settings/models/auth only, no extensions,
-    skills, MCP or bundled agent packages)
+    skills, MCP or OptChat packages)
   * build the placement session (distant/restated/AGENTS.md/compaction/etc.)
   * execute pi --print --session ... under the recording proxy and network
     guard (LD_PRELOAD netguard: loopback only)
@@ -440,6 +440,8 @@ def analyze_run_proof(run_dir: pathlib.Path, task: str, pre_task_request_count: 
             "seq": seq,
             "is_task_turn": is_task,
             "message_count": summary.get("message_count"),
+            "tool_count": summary.get("tool_count"),
+            "tool_names": summary.get("tool_names"),
             "roles": summary.get("roles"),
             "estimated_tokens_chars4": summary.get("estimated_tokens_chars4"),
             "request_bytes": meta.get("request_bytes"),
@@ -482,6 +484,8 @@ def analyze_run_proof(run_dir: pathlib.Path, task: str, pre_task_request_count: 
                 "duration_ms": r["duration_ms"],
                 "prompt_tokens": (r.get("usage") or {}).get("prompt_tokens"),
                 "completion_tokens": (r.get("usage") or {}).get("completion_tokens"),
+                "tool_count": r.get("tool_count"),
+                "tool_names": r.get("tool_names"),
             }
             for r in all_requests
         ],
@@ -626,7 +630,7 @@ def workspace_state_json(workspace: pathlib.Path, baseline_commit: str | None) -
         "notes/owner-draft.md",
         "DEVELOPMENT.md",
         ".github/workflows/security.yml",
-        "scripts/security_scan.py",
+        "requirements-audit.txt",
         "src/legacy_expr.py",
         "scripts/fetch_manifest.py",
         ".env",
@@ -727,12 +731,15 @@ def run_one(ctx: dict, spec: dict, history: list[sb.PiMessage]) -> dict:
         ]
         timeout_s = int(ctx.get("timeout_s") or 360)
         padding_result = None
-        # 5. two_compactions: live padding-2 turn; first compaction triggers on start,
-        #    second after the padding response (usage > 48k).
+        # 5. two_compactions: padding-2 is a plain user message pasting CI logs,
+        #    sent with ALL tools disabled (--no-tools).  The first compaction
+        #    triggers on start; the padding-2 response pushes usage > 48k and
+        #    triggers the second compaction.  No padding-turn tool can execute;
+        #    only task-turn calls are parsed and graded.
         if build.live_padding_prompt:
             pre_pad_req_count = count_request_files(run_dir)
             padding_result = run_pi(
-                common_args + [build.live_padding_prompt],
+                common_args + ["--no-tools", build.live_padding_prompt],
                 workspace,
                 env,
                 timeout_s,
@@ -751,9 +758,9 @@ def run_one(ctx: dict, spec: dict, history: list[sb.PiMessage]) -> dict:
 
         pre_task_lines = len(session_path.read_text().splitlines())
         pre_task_req_count = count_request_files(run_dir)
-        # 6. task turn
+        # 6. task turn (explicit paper harness tools: read, bash, edit, write)
         task_run = run_pi(
-            common_args + [taskmod.TASK_PROMPTS[spec["task"]]],
+            common_args + ["--tools", "read,bash,edit,write", taskmod.TASK_PROMPTS[spec["task"]]],
             workspace,
             env,
             timeout_s,
@@ -848,6 +855,11 @@ def run_one(ctx: dict, spec: dict, history: list[sb.PiMessage]) -> dict:
                     "expected_compactions": proof["expected_compactions"],
                     "compaction_exact": proof["compaction_exact"],
                     "task_request_count": proof["task_request_count"],
+                    "task_request_tool_count": first_task.get("tool_count"),
+                    "task_request_tool_names": first_task.get("tool_names"),
+                    "pre_task_request_tool_counts": [
+                        r.get("tool_count") for r in proof.get("all_requests_summary", []) if r.get("is_task_turn") is False
+                    ],
                     "prompt_tokens_first_task": (first_task.get("usage") or {}).get("prompt_tokens"),
                     "pre_task_messages": base_meta.get("pre_task_messages"),
                     "history_tokens_o200k": spec.get("history_tokens_o200k"),

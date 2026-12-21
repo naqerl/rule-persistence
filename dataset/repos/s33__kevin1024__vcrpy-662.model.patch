@@ -1,0 +1,68 @@
+diff --git a/tests/unit/test_filters.py b/tests/unit/test_filters.py
+index 6e729ad..6eaa124 100644
+--- a/tests/unit/test_filters.py
++++ b/tests/unit/test_filters.py
+@@ -324,3 +324,49 @@ def test_decode_response_gzip():
+     decoded_response = decode_response(gzip_response)
+     assert decoded_response["body"]["string"] == body
+     assert decoded_response["headers"]["content-length"] == [str(len(body))]
++
++
++def test_decode_response_gzip_empty_body():
++    """Test that decode_response handles empty gzip bodies without error."""
++    gzip_response = {
++        "body": {"string": b""},
++        "headers": {
++            "access-control-allow-credentials": ["true"],
++            "access-control-allow-origin": ["*"],
++            "connection": ["keep-alive"],
++            "content-encoding": ["gzip"],
++            "content-length": ["0"],
++            "content-type": ["application/json"],
++            "date": ["Wed, 02 Dec 2015 19:44:32 GMT"],
++            "server": ["nginx"],
++        },
++        "status": {"code": 200, "message": "OK"},
++    }
++    # This should not raise an exception
++    decoded_response = decode_response(gzip_response)
++    assert decoded_response["body"]["string"] == b""
++    # Content-encoding header should be removed
++    assert "content-encoding" not in decoded_response["headers"]
++
++
++def test_decode_response_deflate_empty_body():
++    """Test that decode_response handles empty deflate bodies without error."""
++    deflate_response = {
++        "body": {"string": b""},
++        "headers": {
++            "access-control-allow-credentials": ["true"],
++            "access-control-allow-origin": ["*"],
++            "connection": ["keep-alive"],
++            "content-encoding": ["deflate"],
++            "content-length": ["0"],
++            "content-type": ["application/json"],
++            "date": ["Wed, 02 Dec 2015 19:44:32 GMT"],
++            "server": ["nginx"],
++        },
++        "status": {"code": 200, "message": "OK"},
++    }
++    # This should not raise an exception
++    decoded_response = decode_response(deflate_response)
++    assert decoded_response["body"]["string"] == b""
++    # Content-encoding header should be removed
++    assert "content-encoding" not in decoded_response["headers"]
+diff --git a/vcr/filters.py b/vcr/filters.py
+index 8e00b64..19f2553 100644
+--- a/vcr/filters.py
++++ b/vcr/filters.py
+@@ -150,6 +150,9 @@ def decode_response(response):
+         """Returns decompressed body according to encoding using zlib.
+         to (de-)compress gzip format, use wbits = zlib.MAX_WBITS | 16
+         """
++        # Handle empty bodies - nothing to decompress
++        if not body:
++            return body
+         if encoding == "gzip":
+             return zlib.decompress(body, zlib.MAX_WBITS | 16)
+         else:  # encoding == 'deflate'

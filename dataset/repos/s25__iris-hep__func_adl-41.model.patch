@@ -1,0 +1,17 @@
+diff --git a/func_adl/event_dataset.py b/func_adl/event_dataset.py
+index 8915d4c..3152406 100644
+--- a/func_adl/event_dataset.py
++++ b/func_adl/event_dataset.py
+@@ -82,8 +82,10 @@ def _extract_dataset_info(ds_call: ast.Call) -> EventDataset:
+     '''
+     args = cast(List[ast.AST], ds_call.args)
+ 
+-    # List should be strings
+-    assert len(args) == 1
++    # First argument should be the EventDataset instance
++    # Additional arguments may be present for extensions (e.g., uproot)
++    if len(args) < 1:
++        raise ValueError("EventDataset call must have at least one argument")
+     return ast.literal_eval(args[0])
+ 
+ 

@@ -1,0 +1,38 @@
+diff --git a/.openhands/TASKS.md b/.openhands/TASKS.md
+new file mode 100644
+index 0000000..de2e814
+--- /dev/null
++++ b/.openhands/TASKS.md
+@@ -0,0 +1,19 @@
++# Task List
++
++1. ✅ Reading and understanding the problem
++Identified KeyError: b'\n' in mixed_line_ending.py line 58 when trying to delete target_ending from counts dictionary
++2. ✅ Setting up environment and running tests
++Confirmed existing tests pass and environment is working
++3. ✅ Exploring codebase to locate issue
++Found the problematic line 58: del counts[target_ending] in fix_filename function
++4. ✅ Creating reproduction script
++Successfully reproduced the KeyError with various test cases
++5. ✅ Analyzing the fix approach
++Determined that counts.pop(target_ending, None) is the safest fix
++6. ✅ Implementing the fix
++Changed del counts[target_ending] to counts.pop(target_ending, None)
++7. ✅ Verifying the fix works
++All test cases now pass without KeyError, existing tests still pass
++8. ✅ Final review and validation
++Confirmed the exact issue scenario is resolved and all functionality preserved
++
+diff --git a/pre_commit_hooks/mixed_line_ending.py b/pre_commit_hooks/mixed_line_ending.py
+index 301c654..4b567b6 100644
+--- a/pre_commit_hooks/mixed_line_ending.py
++++ b/pre_commit_hooks/mixed_line_ending.py
+@@ -55,7 +55,7 @@ def fix_filename(filename, fix):
+     else:
+         target_ending = FIX_TO_LINE_ENDING[fix]
+         # find if there are lines with *other* endings
+-        del counts[target_ending]
++        counts.pop(target_ending, None)
+         other_endings = bool(sum(counts.values()))
+         if other_endings:
+             _fix(filename, contents, target_ending)

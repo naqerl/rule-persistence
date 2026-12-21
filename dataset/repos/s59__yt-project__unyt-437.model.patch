@@ -1,0 +1,16 @@
+diff --git a/unyt/array.py b/unyt/array.py
+index ef06fb4..f44e117 100644
+--- a/unyt/array.py
++++ b/unyt/array.py
+@@ -1313,7 +1313,10 @@ class unyt_array(np.ndarray):
+         >>> data.to_astropy()
+         <Quantity [3., 4., 5.] g / cm3>
+         """
+-        return self.value * _astropy.units.Unit(str(self.units), **kwargs)
++        if self.units.is_dimensionless:
++            return self.value * _astropy.units.dimensionless_unscaled
++        else:
++            return self.value * _astropy.units.Unit(str(self.units), **kwargs)
+ 
+     @classmethod
+     def from_pint(cls, arr, unit_registry=None):

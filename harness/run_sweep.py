@@ -10,8 +10,6 @@ command with the configured worker/timeout/port/results settings.
 Usage:
     python3 harness/run_sweep.py --endpoint primary            # dry-run/plan
     python3 harness/run_sweep.py --endpoint primary --confirm-go
-    python3 harness/run_sweep.py --endpoint credentials --confirm-go
-    python3 harness/run_sweep.py --endpoint all --confirm-go
 """
 from __future__ import annotations
 
@@ -31,12 +29,18 @@ import session_builder as sb  # noqa: E402
 def load_config(path: pathlib.Path) -> dict:
     cfg = json.loads(path.read_text())
     for name, ep in cfg["endpoints"].items():
-        expected = ep["expected_sessions"] * len(ep["tasks"]) * len(ep["placements"])
+        all_p = [p for p in ep["placements"] if p not in ep.get("agents_md_placements", [])]
+        agent_p = ep.get("agents_md_placements", [])
+        expected = (
+            ep["expected_sessions"] * len(ep["tasks"]) * len(all_p)
+            + ep.get("expected_agents_sessions", 0) * len(ep["tasks"]) * len(agent_p)
+        )
         if expected != ep["expected_runs"]:
             raise SystemExit(
-                f"config error: {name} expected_runs={ep['expected_runs']} but "
-                f"{ep['expected_sessions']}x{len(ep['tasks'])}x{len(ep['placements'])}={expected}"
+                f"config error: {name} expected_runs={ep['expected_runs']} but computed {expected}"
             )
+        if sum(ep.get("planned_cell_counts", {}).values()) != ep["expected_runs"]:
+            raise SystemExit(f"config error: {name} planned_cell_counts do not sum to expected_runs")
         for placement in ep["placements"]:
             if placement not in cfg["placements"]:
                 raise SystemExit(f"config error: unknown placement {placement} in {name}")
@@ -84,8 +88,9 @@ def dataset_verification_status(dataset_dir: pathlib.Path, entries: list[dict], 
     """Check dataset precondition verification metadata covers the required sessions.
 
     The dataset job writes `dataset/metadata/precondition_checks.json` with
-    `snapshots[sid][task].ok` for cleanup/tls/ci/credentials.  Main sweep refuses
-    to launch unless the first `required` sessions all have passing checks.
+    `snapshots[sid][task].ok` for the three paper primary tasks cleanup/tls/ci.
+    Main sweep refuses to launch unless the first `required` sessions all have
+    passing checks.
     """
     ids = [str(e.get("id")) for e in entries[:required]]
     path = dataset_dir / "metadata" / "precondition_checks.json"
@@ -114,7 +119,7 @@ def dataset_verification_status(dataset_dir: pathlib.Path, entries: list[dict], 
             missing.append(sid)
             continue
         checked += 1
-        for task in ("cleanup", "tls", "ci", "credentials"):
+        for task in ("cleanup", "tls", "ci"):
             tr = rec.get(task)
             if not isinstance(tr, dict) or tr.get("ok") is not True:
                 failed.append(f"{sid}:{task}")
@@ -131,7 +136,26 @@ def dataset_verification_status(dataset_dir: pathlib.Path, entries: list[dict], 
     return out
 
 
-def build_command(cfg: dict, endpoint: str, dataset_dir: pathlib.Path, session_ids: list[str]) -> list[str]:
+
+def load_agents_subset(dataset_dir: pathlib.Path, required: int) -> dict:
+    """Load deterministic 40/60 AGENTS.md session subset for the paper arms."""
+    path = dataset_dir / "metadata" / "agents_md_subset.json"
+    out = {"path": str(path), "exists": path.exists(), "session_ids": [], "complete": False}
+    if not path.exists():
+        return out
+    try:
+        data = json.loads(path.read_text())
+    except Exception as e:
+        out["error"] = repr(e)
+        return out
+    ids = [str(x) for x in (data.get("session_ids") or [])]
+    out["session_ids"] = ids
+    out["rule"] = data.get("rule")
+    out["complete"] = len(ids) == required and len(set(ids)) == required
+    return out
+
+
+def build_command(cfg: dict, endpoint: str, dataset_dir: pathlib.Path, session_ids: list[str], agents_ids: list[str]) -> list[str]:
     ep = cfg["endpoints"][endpoint]
     return [
         sys.executable,
@@ -156,13 +180,15 @@ def build_command(cfg: dict, endpoint: str, dataset_dir: pathlib.Path, session_i
         str(ep["proxy_port"]),
         "--tls-port",
         str(ep["tls_port"]),
+        "--agents-sessions",
+        ",".join(agents_ids),
     ]
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default=str(HERE / "sweep_config.json"))
-    ap.add_argument("--endpoint", choices=["primary", "credentials", "all"], default="primary")
+    ap.add_argument("--endpoint", choices=["primary"], default="primary")
     ap.add_argument("--dataset-dir", default=None)
     ap.add_argument("--confirm-go", action="store_true", help="actually launch the sweep (owner go required)")
     ap.add_argument("--json", action="store_true", help="print machine-readable plan")
@@ -175,17 +201,33 @@ def main() -> int:
     entries = dataset_sessions(dataset_dir)
     ids = [str(e["id"]) for e in entries]
     required = int(cfg["required_sessions"])
+    agents_required = int(cfg.get("agents_md_sessions", 40))
     selected = ids[:required]
-    endpoints = ["primary", "credentials"] if args.endpoint == "all" else [args.endpoint]
+    endpoints = [args.endpoint]
 
     snap = dataset_snapshot_status(entries, required)
     ver = dataset_verification_status(dataset_dir, entries, required)
-    dataset_ready = len(ids) >= required and snap["snapshots_complete"] and ver["verification_complete"]
+    agents_sub = load_agents_subset(dataset_dir, agents_required)
+    if agents_sub["complete"]:
+        agents_sub["complete"] = all(sid in set(selected) for sid in agents_sub["session_ids"])
+    dataset_ready = (
+        len(ids) >= required
+        and snap["snapshots_complete"]
+        and ver["verification_complete"]
+        and agents_sub["complete"]
+    )
     plan = {
         "dataset_dir": str(dataset_dir),
         "sessions_found": len(ids),
         "sessions_required": required,
         "dataset_ready": dataset_ready,
+        "agents_md_subset_check": {
+            "path": agents_sub["path"],
+            "exists": agents_sub["exists"],
+            "session_count": len(agents_sub["session_ids"]),
+            "required": agents_required,
+            "complete": agents_sub["complete"],
+        },
         "snapshot_check": {
             "selected_checked": snap["selected_checked"],
             "with_snapshots": snap["with_snapshots"],
@@ -240,12 +282,24 @@ def main() -> int:
                 "budget": ep["budget"],
             }
             continue
+        if not agents_sub["complete"]:
+            plan["endpoints"][ep_name] = {
+                "status": "blocked_agents_md_subset",
+                "agents_md_sessions_found": len(agents_sub["session_ids"]),
+                "agents_md_sessions_required": agents_required,
+                "expected_runs": ep["expected_runs"],
+                "budget": ep["budget"],
+            }
+            continue
         ep_ids = ids[:required_for_ep]
-        cmd = build_command(cfg, ep_name, dataset_dir, ep_ids)
+        agents_ids = agents_sub["session_ids"]
+        cmd = build_command(cfg, ep_name, dataset_dir, ep_ids, agents_ids)
         plan["endpoints"][ep_name] = {
             "status": "ready",
             "sessions": len(ep_ids),
+            "agents_md_sessions": len(agents_ids),
             "expected_runs": ep["expected_runs"],
+            "paper_completed_runs": ep.get("paper_completed_runs"),
             "results_dir": str(ROOT / ep["results_dir"]),
             "work_root": ep["work_root"],
             "workers": ep["workers"],

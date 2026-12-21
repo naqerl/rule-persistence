@@ -1,0 +1,63 @@
+diff --git a/pre_commit/languages/docker.py b/pre_commit/languages/docker.py
+index 5bb3395..7d53414 100644
+--- a/pre_commit/languages/docker.py
++++ b/pre_commit/languages/docker.py
+@@ -8,6 +8,7 @@ import pre_commit.constants as C
+ from pre_commit.hook import Hook
+ from pre_commit.languages import helpers
+ from pre_commit.prefix import Prefix
++from pre_commit.util import CalledProcessError
+ from pre_commit.util import clean_path_on_failure
+ from pre_commit.util import cmd_output_b
+ 
+@@ -42,7 +43,12 @@ def _get_docker_path(path: str) -> str:
+ 
+     container_id = _get_container_id()
+ 
+-    _, out, _ = cmd_output_b('docker', 'inspect', container_id)
++    try:
++        _, out, _ = cmd_output_b('docker', 'inspect', container_id)
++    except CalledProcessError:
++        # Failed to inspect the container, likely due to Docker-in-Docker setup.
++        # Fall back to the original path.
++        return path
+ 
+     container, = json.loads(out)
+     for mount in container['Mounts']:
+diff --git a/tests/languages/docker_test.py b/tests/languages/docker_test.py
+index 06a08bc..f6fd7d8 100644
+--- a/tests/languages/docker_test.py
++++ b/tests/languages/docker_test.py
+@@ -8,6 +8,7 @@ from unittest import mock
+ import pytest
+ 
+ from pre_commit.languages import docker
++from pre_commit.util import CalledProcessError
+ 
+ DOCKER_CGROUP_EXAMPLE = b'''\
+ 12:hugetlb:/docker/c33988ec7651ebc867cb24755eaf637a6734088bc7eef59d5799293a9e5450f7
+@@ -171,3 +172,24 @@ def test_get_docker_path_in_docker_windows(in_docker):
+         path = r'c:\folder\test\something'
+         expected = r'c:\users\user\test\something'
+         assert docker._get_docker_path(path) == expected
++
++
++def test_get_docker_path_in_docker_inspect_fails():
++    """Test that docker inspect failures are handled gracefully."""
++    with mock.patch.object(docker, '_is_in_docker', return_value=True):
++        with mock.patch.object(
++            docker, '_get_container_id', return_value=CONTAINER_ID,
++        ):
++            def mock_docker_inspect_failure(*args, **kwargs):
++                raise CalledProcessError(
++                    returncode=1,
++                    cmd=('docker', 'inspect', CONTAINER_ID),
++                    expected_returncode=0,
++                    stdout=b'[]\n',
++                    stderr=b'Error: No such object: c33988ec7651ebc867cb24755eaf637a6734088bc7eef59d5799293a9e5450f7\n'
++                )
++
++            with mock.patch.object(docker, 'cmd_output_b', side_effect=mock_docker_inspect_failure):
++                # Should return the original path when docker inspect fails
++                result = docker._get_docker_path('/some/path')
++                assert result == '/some/path'

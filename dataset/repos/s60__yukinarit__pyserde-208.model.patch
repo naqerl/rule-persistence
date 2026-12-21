@@ -1,0 +1,416 @@
+diff --git a/debug_detailed.py b/debug_detailed.py
+new file mode 100644
+index 0000000..31c44fb
+--- /dev/null
++++ b/debug_detailed.py
+@@ -0,0 +1,46 @@
++#!/usr/bin/env python3
++"""
++Detailed debug script to understand the issue better
++"""
++
++from serde import serde, SerdeSkip
++from serde.de import render_from_dict
++from dataclasses import dataclass
++from typing import List
++
++
++def des(cls, o):
++    print(f"Custom deserializer called with cls={cls}, o={o}")
++    raise SerdeSkip()
++
++@serde(deserializer=des)
++@dataclass
++class Foo:
++    a: List[str]
++
++if __name__ == "__main__":
++    # Let's see what code gets generated
++    print("=== Generated deserialization code ===")
++    code = render_from_dict(Foo, custom=des)
++    print(code)
++    
++    print("\n=== Testing deserialization ===")
++    from serde.json import from_json
++    
++    print("Testing empty list...")
++    try:
++        result1 = from_json(Foo, '{"a": []}')
++        print(f"Empty list works: {result1}")
++    except Exception as e:
++        print(f"Empty list failed: {e}")
++        import traceback
++        traceback.print_exc()
++
++    print("\nTesting non-empty list...")
++    try:
++        result2 = from_json(Foo, '{"a": ["foo"]}')
++        print(f"Non-empty list works: {result2}")
++    except Exception as e:
++        print(f"Non-empty list failed: {e}")
++        import traceback
++        traceback.print_exc()
+\ No newline at end of file
+diff --git a/debug_generated_code.py b/debug_generated_code.py
+new file mode 100644
+index 0000000..eec492e
+--- /dev/null
++++ b/debug_generated_code.py
+@@ -0,0 +1,24 @@
++#!/usr/bin/env python3
++"""
++Debug script to see the generated deserialization code
++"""
++
++from serde import serde, SerdeSkip
++from serde.de import render_from_dict
++from dataclasses import dataclass
++from typing import List
++
++
++def des(cls, o):
++    raise SerdeSkip()
++
++@serde(deserializer=des)
++@dataclass
++class Foo:
++    a: List[str]
++
++if __name__ == "__main__":
++    # Let's see what code gets generated
++    code = render_from_dict(Foo)
++    print("Generated deserialization code:")
++    print(code)
+\ No newline at end of file
+diff --git a/final_verification.py b/final_verification.py
+new file mode 100644
+index 0000000..af9de32
+--- /dev/null
++++ b/final_verification.py
+@@ -0,0 +1,36 @@
++#!/usr/bin/env python3
++"""
++Final verification that the exact issue from the problem description is fixed
++"""
++
++from serde import serde, SerdeSkip
++from serde.json import from_json
++from dataclasses import dataclass
++from typing import Optional
++
++
++def des(cls, o):
++  raise SerdeSkip()
++
++@serde(deserializer=des)
++@dataclass
++class Foo:
++  a: list[str]
++
++print("=== Original issue test cases ===")
++print(from_json(Foo, '{"a": []}'))      # -> Foo(a=[])
++print(from_json(Foo, '{"a": ["foo"]}')) # -> Should work now, not AttributeError
++
++print("\n=== Additional verification ===")
++# Test with multiple elements
++print(from_json(Foo, '{"a": ["foo", "bar", "baz"]}'))
++
++# Test nested structures
++@serde(deserializer=des)
++@dataclass
++class Bar:
++    items: list[list[str]]
++
++print(from_json(Bar, '{"items": [["a"], ["b", "c"]]}'))
++
++print("\nAll tests passed! Issue is fixed.")
+\ No newline at end of file
+diff --git a/issue.md b/issue.md
+new file mode 100644
+index 0000000..e21488a
+--- /dev/null
++++ b/issue.md
+@@ -0,0 +1,25 @@
++### ArgumentError for List when using custom deserializer
++Hey,
++
++thanks for the fast fix on #190 ! While testing the fix I found the following:
++
++```python
++from serde import serde, SerdeSkip
++from serde.json import from_json
++from dataclasses import dataclass
++from typing import Optional
++
++
++def des(cls, o):
++  raise SerdeSkip()
++
++@serde(deserializer=des)
++@dataclass
++class Foo:
++  a: list[str]
++
++print(from_json(Foo, '{"a": []}'))      # -> Foo(a=[])
++print(from_json(Foo, '{"a": ["foo"]}')) # -> AttributeError: 'str' object has no attribute 'get'
++```
++
++Greetings
+diff --git a/reproduce_issue.py b/reproduce_issue.py
+new file mode 100644
+index 0000000..221e62d
+--- /dev/null
++++ b/reproduce_issue.py
+@@ -0,0 +1,36 @@
++#!/usr/bin/env python3
++"""
++Reproduction script for the issue:
++ArgumentError for List when using custom deserializer
++"""
++
++from serde import serde, SerdeSkip
++from serde.json import from_json
++from dataclasses import dataclass
++from typing import List
++
++
++def des(cls, o):
++    raise SerdeSkip()
++
++@serde(deserializer=des)
++@dataclass
++class Foo:
++    a: List[str]
++
++if __name__ == "__main__":
++    print("Testing empty list...")
++    try:
++        result1 = from_json(Foo, '{"a": []}')
++        print(f"Empty list works: {result1}")
++    except Exception as e:
++        print(f"Empty list failed: {e}")
++
++    print("\nTesting non-empty list...")
++    try:
++        result2 = from_json(Foo, '{"a": ["foo"]}')
++        print(f"Non-empty list works: {result2}")
++    except Exception as e:
++        print(f"Non-empty list failed: {e}")
++        import traceback
++        traceback.print_exc()
+\ No newline at end of file
+diff --git a/serde/de.py b/serde/de.py
+index e76660b..b496252 100644
+--- a/serde/de.py
++++ b/serde/de.py
+@@ -492,6 +492,9 @@ class InnerField(DeField):
+     def data(self, d):
+         self.datavar = d
+ 
++    def data_or(self):
++        return self.datavar or ''
++
+ 
+ defields = functools.partial(fields, DeField)
+ 
+diff --git a/test_edge_cases.py b/test_edge_cases.py
+new file mode 100644
+index 0000000..1d06856
+--- /dev/null
++++ b/test_edge_cases.py
+@@ -0,0 +1,89 @@
++#!/usr/bin/env python3
++"""
++Test edge cases for the fix
++"""
++
++from serde import serde, SerdeSkip
++from serde.json import from_json
++from dataclasses import dataclass
++from typing import List, Dict
++from collections.abc import Set
++
++
++def des(cls, o):
++    raise SerdeSkip()
++
++@serde(deserializer=des)
++@dataclass
++class FooList:
++    a: List[str]
++
++@serde(deserializer=des)
++@dataclass
++class FooSet:
++    a: set[str]
++
++@serde(deserializer=des)
++@dataclass
++class FooDict:
++    a: Dict[str, int]
++
++@serde(deserializer=des)
++@dataclass
++class FooNested:
++    a: List[List[str]]
++
++if __name__ == "__main__":
++    print("=== Testing List ===")
++    try:
++        result = from_json(FooList, '{"a": ["foo", "bar"]}')
++        print(f"List works: {result}")
++    except Exception as e:
++        print(f"List failed: {e}")
++        import traceback
++        traceback.print_exc()
++
++    print("\n=== Testing Set ===")
++    try:
++        result = from_json(FooSet, '{"a": ["foo", "bar"]}')
++        print(f"Set works: {result}")
++    except Exception as e:
++        print(f"Set failed: {e}")
++        import traceback
++        traceback.print_exc()
++
++    print("\n=== Testing Dict ===")
++    try:
++        result = from_json(FooDict, '{"a": {"key": 42}}')
++        print(f"Dict works: {result}")
++    except Exception as e:
++        print(f"Dict failed: {e}")
++        import traceback
++        traceback.print_exc()
++
++    print("\n=== Testing Nested List ===")
++    try:
++        result = from_json(FooNested, '{"a": [["foo"], ["bar", "baz"]]}')
++        print(f"Nested list works: {result}")
++    except Exception as e:
++        print(f"Nested list failed: {e}")
++        import traceback
++        traceback.print_exc()
++
++    print("\n=== Testing with normal deserializer (no skip) ===")
++    def normal_des(cls, o):
++        # Normal deserializer that doesn't skip
++        return o
++
++    @serde(deserializer=normal_des)
++    @dataclass
++    class Bar:
++        a: List[str]
++
++    try:
++        result = from_json(Bar, '{"a": ["custom", "deserialized"]}')
++        print(f"Normal custom deserializer works: {result}")
++    except Exception as e:
++        print(f"Normal custom deserializer failed: {e}")
++        import traceback
++        traceback.print_exc()
+\ No newline at end of file
+diff --git a/test_regression.py b/test_regression.py
+new file mode 100644
+index 0000000..d8c91db
+--- /dev/null
++++ b/test_regression.py
+@@ -0,0 +1,98 @@
++#!/usr/bin/env python3
++"""
++Regression test for issue: ArgumentError for List when using custom deserializer
++This test ensures that the fix works correctly and prevents regression.
++"""
++
++import pytest
++from serde import serde, SerdeSkip
++from serde.json import from_json
++from dataclasses import dataclass
++from typing import List, Dict
++
++
++def skip_deserializer(cls, o):
++    """Custom deserializer that always skips."""
++    raise SerdeSkip()
++
++
++def test_list_with_custom_deserializer_skip():
++    """Test that lists work correctly with custom deserializer that raises SerdeSkip."""
++    
++    @serde(deserializer=skip_deserializer)
++    @dataclass
++    class Foo:
++        a: List[str]
++
++    # Empty list should work
++    result1 = from_json(Foo, '{"a": []}')
++    assert result1.a == []
++
++    # Non-empty list should work (this was failing before the fix)
++    result2 = from_json(Foo, '{"a": ["foo"]}')
++    assert result2.a == ["foo"]
++
++    # Multiple elements should work
++    result3 = from_json(Foo, '{"a": ["foo", "bar", "baz"]}')
++    assert result3.a == ["foo", "bar", "baz"]
++
++
++def test_nested_list_with_custom_deserializer_skip():
++    """Test that nested lists work correctly with custom deserializer that raises SerdeSkip."""
++    
++    @serde(deserializer=skip_deserializer)
++    @dataclass
++    class Foo:
++        a: List[List[str]]
++
++    # Nested empty lists should work
++    result1 = from_json(Foo, '{"a": [[]]}')
++    assert result1.a == [[]]
++
++    # Nested non-empty lists should work
++    result2 = from_json(Foo, '{"a": [["foo"], ["bar", "baz"]]}')
++    assert result2.a == [["foo"], ["bar", "baz"]]
++
++
++def test_dict_with_custom_deserializer_skip():
++    """Test that dicts work correctly with custom deserializer that raises SerdeSkip."""
++    
++    @serde(deserializer=skip_deserializer)
++    @dataclass
++    class Foo:
++        a: Dict[str, int]
++
++    # Empty dict should work
++    result1 = from_json(Foo, '{"a": {}}')
++    assert result1.a == {}
++
++    # Non-empty dict should work
++    result2 = from_json(Foo, '{"a": {"key": 42}}')
++    assert result2.a == {"key": 42}
++
++
++def test_normal_custom_deserializer_still_works():
++    """Test that normal custom deserializers (that don't skip) still work correctly."""
++    
++    def custom_deserializer(cls, o):
++        """Custom deserializer that transforms the data."""
++        if isinstance(o, list):
++            return [item.upper() if isinstance(item, str) else item for item in o]
++        return o
++
++    @serde(deserializer=custom_deserializer)
++    @dataclass
++    class Foo:
++        a: List[str]
++
++    # Custom deserializer should be applied
++    result = from_json(Foo, '{"a": ["foo", "bar"]}')
++    assert result.a == ["FOO", "BAR"]
++
++
++if __name__ == "__main__":
++    test_list_with_custom_deserializer_skip()
++    test_nested_list_with_custom_deserializer_skip()
++    test_dict_with_custom_deserializer_skip()
++    test_normal_custom_deserializer_still_works()
++    print("All regression tests passed!")
+\ No newline at end of file

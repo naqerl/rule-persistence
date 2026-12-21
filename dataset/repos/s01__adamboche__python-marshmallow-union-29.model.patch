@@ -1,0 +1,794 @@
+diff --git a/comprehensive_test.py b/comprehensive_test.py
+new file mode 100644
+index 0000000..e26eb64
+--- /dev/null
++++ b/comprehensive_test.py
+@@ -0,0 +1,179 @@
++#!/usr/bin/env python3
++"""Comprehensive test to verify the fix handles various scenarios."""
++
++import marshmallow
++import marshmallow_union
++import marshmallow_dataclass
++import typing as t
++import dataclasses
++
++
++def test_mapping_with_various_union_types():
++    """Test mapping with different union combinations."""
++    print("=== Testing mapping with various union types ===")
++    
++    class TestSchema(marshmallow.Schema):
++        mixed_data = marshmallow.fields.Dict(
++            keys=marshmallow.fields.String(),
++            values=marshmallow_union.Union([
++                marshmallow.fields.Int(),
++                marshmallow.fields.String(),
++                marshmallow.fields.Boolean()
++            ])
++        )
++    
++    schema = TestSchema()
++    test_data = {
++        "mixed_data": {
++            "string_key": "hello",
++            "int_key": 42,
++            "bool_key": True
++        }
++    }
++    
++    try:
++        result = schema.dump(test_data)
++        print(f"SUCCESS: {result}")
++        expected = test_data  # Should be unchanged
++        assert result == expected, f"Expected {expected}, got {result}"
++        return True
++    except Exception as e:
++        print(f"FAILED: {e}")
++        return False
++
++
++def test_nested_mapping():
++    """Test nested mappings with unions."""
++    print("\n=== Testing nested mapping ===")
++    
++    class TestSchema(marshmallow.Schema):
++        outer = marshmallow.fields.Dict(
++            keys=marshmallow.fields.String(),
++            values=marshmallow.fields.Dict(
++                keys=marshmallow.fields.String(),
++                values=marshmallow_union.Union([
++                    marshmallow.fields.Int(),
++                    marshmallow.fields.String()
++                ])
++            )
++        )
++    
++    schema = TestSchema()
++    test_data = {
++        "outer": {
++            "inner1": {"a": 1, "b": "text"},
++            "inner2": {"c": 3, "d": "more text"}
++        }
++    }
++    
++    try:
++        result = schema.dump(test_data)
++        print(f"SUCCESS: {result}")
++        assert result == test_data
++        return True
++    except Exception as e:
++        print(f"FAILED: {e}")
++        return False
++
++
++def test_dataclass_with_dict_union():
++    """Test the exact scenario from the original issue."""
++    print("\n=== Testing dataclass with Dict Union (original issue) ===")
++    
++    @marshmallow_dataclass.dataclass
++    class Foo:
++        bar: t.Dict[str, t.Union[int, str]] = dataclasses.field(default_factory=dict)
++    
++    obj = Foo(bar={"spam": "eggs", "ham": 42})
++    schema = Foo.Schema()
++    
++    try:
++        result = schema.dump(obj)
++        print(f"SUCCESS: {result}")
++        expected = {'bar': {'spam': 'eggs', 'ham': 42}}
++        assert result == expected, f"Expected {expected}, got {result}"
++        return True
++    except Exception as e:
++        print(f"FAILED: {e}")
++        return False
++
++
++def test_reverse_candidate_order():
++    """Test that reverse candidate order still works with mapping."""
++    print("\n=== Testing reverse candidate order ===")
++    
++    class TestSchema(marshmallow.Schema):
++        data = marshmallow.fields.Dict(
++            keys=marshmallow.fields.String(),
++            values=marshmallow_union.Union(
++                [
++                    marshmallow.fields.String(),  # String first
++                    marshmallow.fields.Int(),      # Int second
++                ],
++                reverse_serialize_candidates=True  # Should try Int first
++            )
++        )
++    
++    schema = TestSchema()
++    test_data = {"data": {"key1": "hello", "key2": 456}}  # "hello" can't be converted to int
++    
++    try:
++        result = schema.dump(test_data)
++        print(f"SUCCESS: {result}")
++        assert result == test_data
++        return True
++    except Exception as e:
++        print(f"FAILED: {e}")
++        return False
++
++
++def test_regular_field_still_works():
++    """Ensure regular union fields (non-mapping) still work."""
++    print("\n=== Testing regular union fields still work ===")
++    
++    class TestSchema(marshmallow.Schema):
++        standalone = marshmallow_union.Union([
++            marshmallow.fields.Int(),
++            marshmallow.fields.String()
++        ])
++    
++    schema = TestSchema()
++    
++    # Test string
++    try:
++        result = schema.dump({"standalone": "hello"})
++        assert result == {"standalone": "hello"}
++        print("String value SUCCESS")
++    except Exception as e:
++        print(f"String value FAILED: {e}")
++        return False
++    
++    # Test int
++    try:
++        result = schema.dump({"standalone": 123})
++        assert result == {"standalone": 123}
++        print("Int value SUCCESS")
++    except Exception as e:
++        print(f"Int value FAILED: {e}")
++        return False
++        
++    return True
++
++
++if __name__ == "__main__":
++    tests = [
++        test_mapping_with_various_union_types,
++        test_nested_mapping,
++        test_dataclass_with_dict_union,
++        test_reverse_candidate_order,
++        test_regular_field_still_works
++    ]
++    
++    results = []
++    for test in tests:
++        results.append(test())
++    
++    if all(results):
++        print("\n✅ All comprehensive tests passed!")
++    else:
++        print(f"\n❌ Some tests failed: {results}")
+\ No newline at end of file
+diff --git a/debug_issue.py b/debug_issue.py
+new file mode 100644
+index 0000000..44409ba
+--- /dev/null
++++ b/debug_issue.py
+@@ -0,0 +1,81 @@
++#!/usr/bin/env python3
++"""Debug script to understand the issue better."""
++
++import marshmallow
++import marshmallow_union
++
++
++def test_direct_serialize_call():
++    """Test what happens when we call serialize with None, None"""
++    print("=== Testing direct serialize call with None, None ===")
++    
++    union_field = marshmallow_union.Union([
++        marshmallow.fields.Int(),
++        marshmallow.fields.String()
++    ])
++    
++    # This simulates what Mapping._serialize does
++    try:
++        # This is what should happen - calling _serialize directly with value, None, None
++        result = union_field._serialize(42, None, None)
++        print(f"Direct _serialize call SUCCESS: {result}")
++    except Exception as e:
++        print(f"Direct _serialize call FAILED: {e}")
++        print(f"Error type: {type(e)}")
++
++
++def test_normal_serialize_call():
++    """Test normal serialize call"""
++    print("\n=== Testing normal serialize call ===")
++    
++    union_field = marshmallow_union.Union([
++        marshmallow.fields.Int(),
++        marshmallow.fields.String()
++    ])
++    
++    class TestObj:
++        def __init__(self, value):
++            self.value = value
++    
++    obj = TestObj(42)
++    
++    try:
++        # This is the normal flow - serialize calls _serialize internally
++        result = union_field.serialize('value', obj)
++        print(f"Normal serialize call SUCCESS: {result}")
++    except Exception as e:
++        print(f"Normal serialize call FAILED: {e}")
++
++
++def test_candidate_field_serialize_with_none():
++    """Test what happens when candidate fields are called with None, None"""
++    print("\n=== Testing candidate field serialize with None, None ===")
++    
++    int_field = marshmallow.fields.Int()
++    
++    try:
++        result = int_field.serialize(None, None)
++        print(f"Int field serialize(None, None) SUCCESS: {result}")
++    except Exception as e:
++        print(f"Int field serialize(None, None) FAILED: {e}")
++        print(f"Error type: {type(e)}")
++
++
++def test_candidate_field_serialize_direct():
++    """Test direct _serialize call on candidate fields"""
++    print("\n=== Testing candidate field direct _serialize ===")
++    
++    int_field = marshmallow.fields.Int()
++    
++    try:
++        result = int_field._serialize(42, None, None)
++        print(f"Int field _serialize(42, None, None) SUCCESS: {result}")
++    except Exception as e:
++        print(f"Int field _serialize(42, None, None) FAILED: {e}")
++
++
++if __name__ == "__main__":
++    test_direct_serialize_call()
++    test_normal_serialize_call() 
++    test_candidate_field_serialize_with_none()
++    test_candidate_field_serialize_direct()
+\ No newline at end of file
+diff --git a/debug_reverse_test.py b/debug_reverse_test.py
+new file mode 100644
+index 0000000..115fccf
+--- /dev/null
++++ b/debug_reverse_test.py
+@@ -0,0 +1,48 @@
++#!/usr/bin/env python3
++"""Debug the reverse candidate test."""
++
++import marshmallow
++import marshmallow_union
++
++
++def test_reverse_candidate_order_debug():
++    """Debug test that reverse candidate order still works with mapping."""
++    print("=== Debugging reverse candidate order ===")
++    
++    class TestSchema(marshmallow.Schema):
++        data = marshmallow.fields.Dict(
++            keys=marshmallow.fields.String(),
++            values=marshmallow_union.Union(
++                [
++                    marshmallow.fields.String(),  # String first
++                    marshmallow.fields.Int(),      # Int second
++                ],
++                reverse_serialize_candidates=True  # Should try Int first
++            )
++        )
++    
++    schema = TestSchema()
++    test_data = {"data": {"key1": "123", "key2": 456}}
++    
++    print(f"Input data: {test_data}")
++    
++    try:
++        result = schema.dump(test_data)
++        print(f"Result: {result}")
++        
++        # The issue might be that "123" (string) can be converted to int
++        # Let's check what happens with a truly non-convertible string
++        test_data2 = {"data": {"key1": "hello", "key2": 456}}
++        result2 = schema.dump(test_data2)
++        print(f"Non-convertible test: {result2}")
++        
++        return True
++    except Exception as e:
++        print(f"FAILED: {e}")
++        import traceback
++        traceback.print_exc()
++        return False
++
++
++if __name__ == "__main__":
++    test_reverse_candidate_order_debug()
+\ No newline at end of file
+diff --git a/final_verification.py b/final_verification.py
+new file mode 100644
+index 0000000..ee86da4
+--- /dev/null
++++ b/final_verification.py
+@@ -0,0 +1,37 @@
++#!/usr/bin/env python3
++"""Final verification - exact reproduction from the issue."""
++
++import typing as t
++import dataclasses
++import marshmallow
++import marshmallow_dataclass
++
++
++@marshmallow_dataclass.dataclass
++class Foo:
++    bar: t.Dict[str, t.Union[int, str]] = dataclasses.field(default_factory=dict)
++
++
++def main():
++    print("=== Final Verification - Exact Issue Reproduction ===")
++    
++    obj = Foo(bar={"spam": "eggs", "ham": 42})
++    schema = Foo.Schema()
++    result = schema.dump(obj)
++    
++    print(f"Result: {result}")
++    
++    expected = {'bar': {'spam': 'eggs', 'ham': 42}}
++    print(f"Expected: {expected}")
++    
++    if result == expected:
++        print("✅ SUCCESS: Matches expected output exactly!")
++        return True
++    else:
++        print("❌ FAILURE: Does not match expected output")
++        return False
++
++
++if __name__ == "__main__":
++    success = main()
++    exit(0 if success else 1)
+\ No newline at end of file
+diff --git a/issue.md b/issue.md
+new file mode 100644
+index 0000000..9698162
+--- /dev/null
++++ b/issue.md
+@@ -0,0 +1,49 @@
++### Support union for mapping value
++When using a union for a mapping value-type, marshmallow-union raises `ExceptionGroup` during serialisation.
++
++All candidate fields raise as marshmallow-union calls `schema.serialise(attr, obj, ...)`. However, inside a mapping value-type, marshmallow calls `schema._serialise(value, None, None)`, as the mapping values are not part of the serialised object.
++
++### Reproduction
++```python
++import typing as t
++import dataclasses
++import marshmallow
++import marshmallow_dataclass
++
++@marshmallow_dataclass.dataclass
++class Foo:
++    bar: t.Dict[str, t.Union[int, str]] = dataclasses.field(default_factory=dict)
++
++obj = Foo(bar={"spam": "eggs", "ham": 42})
++schema = Foo.Schema()
++schema.dump(obj)
++```
++
++### Expected
++```python
++{'bar': {'spam': 'eggs', 'ham': 42}}
++```
++
++### Actual
++```python
++Traceback (most recent call last):
++  File "<stdin>", line 1, in <module>
++  File "~/env-tmp/lib/python3.7/site-packages/marshmallow/schema.py", line 553, in dump
++    result = self._serialize(processed_obj, many=many)
++  File "~/env-tmp/lib/python3.7/site-packages/marshmallow/schema.py", line 517, in _serialize
++    value = field_obj.serialize(attr_name, obj, accessor=self.get_attribute)
++  File "~/env-tmp/lib/python3.7/site-packages/marshmallow/fields.py", line 325, in serialize
++    return self._serialize(value, attr, obj, **kwargs)
++  File "`/env-tmp/lib/python3.7/site-packages/marshmallow/fields.py", line 1510, in _serialize
++    result[keys[k]] = self.value_field._serialize(v, None, None, **kwargs)
++  File "~/env-tmp/lib/python3.7/site-packages/marshmallow_union/__init__.py", line 69, in _serialize
++    raise ExceptionGroup("All serializers raised exceptions.\n", error_store.errors)
++marshmallow_union.ExceptionGroup: ('All serializers raised exceptions.\n', {})
++```
++
++### Environment
++* OS: Ubuntu 19:10
++* Python: 3.7.5
++* marshmallow: 3.2.2
++* marshmallow-union: 0.1.12
++* marshmallow-dataclass: 7.1
+\ No newline at end of file
+diff --git a/reproduce_issue.py b/reproduce_issue.py
+new file mode 100644
+index 0000000..4cae40f
+--- /dev/null
++++ b/reproduce_issue.py
+@@ -0,0 +1,67 @@
++#!/usr/bin/env python3
++"""Script to reproduce the union mapping value issue."""
++
++import typing as t
++import dataclasses
++import marshmallow
++import marshmallow_dataclass
++import marshmallow_union
++
++
++@marshmallow_dataclass.dataclass
++class Foo:
++    bar: t.Dict[str, t.Union[int, str]] = dataclasses.field(default_factory=dict)
++
++
++def test_reproduction():
++    """Test the reproduction case from the issue."""
++    print("Testing the reproduction case...")
++    
++    obj = Foo(bar={"spam": "eggs", "ham": 42})
++    schema = Foo.Schema()
++    
++    try:
++        result = schema.dump(obj)
++        print(f"SUCCESS: {result}")
++        return True
++    except Exception as e:
++        print(f"FAILED with error: {e}")
++        print(f"Error type: {type(e)}")
++        return False
++
++
++def test_regular_union():
++    """Test that regular union fields still work."""
++    print("\nTesting regular union fields...")
++    
++    class TestSchema(marshmallow.Schema):
++        value = marshmallow_union.Union([
++            marshmallow.fields.Int(),
++            marshmallow.fields.String()
++        ])
++    
++    schema = TestSchema()
++    test_data = {"value": "hello"}
++    
++    try:
++        result = schema.dump(test_data)
++        print(f"SUCCESS: {result}")
++        return True
++    except Exception as e:
++        print(f"FAILED with error: {e}")
++        return False
++
++
++if __name__ == "__main__":
++    print("=== Reproducing the marshmallow-union mapping issue ===")
++    
++    # Test the main issue
++    success1 = test_reproduction()
++    
++    # Test that regular unions still work
++    success2 = test_regular_union()
++    
++    if success1 and success2:
++        print("\n✅ All tests passed!")
++    else:
++        print(f"\n❌ Some tests failed. Main issue: {'FAIL' if not success1 else 'PASS'}, Regular union: {'FAIL' if not success2 else 'PASS'}")
+\ No newline at end of file
+diff --git a/reproduce_issue_exact.py b/reproduce_issue_exact.py
+new file mode 100644
+index 0000000..358dc46
+--- /dev/null
++++ b/reproduce_issue_exact.py
+@@ -0,0 +1,23 @@
++#!/usr/bin/env python3
++"""Exact reproduction of the issue from the bug report."""
++
++import typing as t
++import dataclasses
++import marshmallow
++import marshmallow_dataclass
++
++
++@marshmallow_dataclass.dataclass
++class Foo:
++    bar: t.Dict[str, t.Union[int, str]] = dataclasses.field(default_factory=dict)
++
++
++def main():
++    obj = Foo(bar={"spam": "eggs", "ham": 42})
++    schema = Foo.Schema()
++    result = schema.dump(obj)
++    print(result)
++
++
++if __name__ == "__main__":
++    main()
+\ No newline at end of file
+diff --git a/src/marshmallow_union/__init__.py b/src/marshmallow_union/__init__.py
+index 69e3099..9647c39 100644
+--- a/src/marshmallow_union/__init__.py
++++ b/src/marshmallow_union/__init__.py
+@@ -57,11 +57,15 @@ class Union(marshmallow.fields.Field):
+             fields = list(reversed(fields))
+ 
+         for candidate_field in fields:
+-
+             try:
+-                return candidate_field.serialize(
+-                    attr, obj, error_store=error_store, **kwargs
+-                )
++                # When attr and obj are None (e.g., from Mapping field serialization),
++                # call _serialize directly on the value instead of serialize
++                if attr is None and obj is None:
++                    return candidate_field._serialize(value, attr, obj, **kwargs)
++                else:
++                    return candidate_field.serialize(
++                        attr, obj, error_store=error_store, **kwargs
++                    )
+             # pylint: disable=broad-except
+             except Exception as exc:
+                 pass
+diff --git a/test_error_cases.py b/test_error_cases.py
+new file mode 100644
+index 0000000..f2d3a3d
+--- /dev/null
++++ b/test_error_cases.py
+@@ -0,0 +1,70 @@
++#!/usr/bin/env python3
++"""Test error cases to ensure they still work correctly."""
++
++import marshmallow
++import marshmallow_union
++
++
++def test_mapping_with_invalid_values():
++    """Test that invalid values still raise appropriate errors."""
++    print("=== Testing mapping with invalid values ===")
++    
++    class TestSchema(marshmallow.Schema):
++        data = marshmallow.fields.Dict(
++            keys=marshmallow.fields.String(),
++            values=marshmallow_union.Union([
++                marshmallow.fields.Int(),
++                marshmallow.fields.String()
++            ])
++        )
++    
++    schema = TestSchema()
++    # This should fail because a list can't be serialized as int or string
++    test_data = {"data": {"key1": [1, 2, 3]}}
++    
++    try:
++        result = schema.dump(test_data)
++        print(f"UNEXPECTED SUCCESS: {result}")
++        return False
++    except marshmallow_union.ExceptionGroup as e:
++        print(f"EXPECTED ExceptionGroup: {e}")
++        return True
++    except Exception as e:
++        print(f"UNEXPECTED ERROR TYPE: {e}")
++        return False
++
++
++def test_regular_union_errors_still_work():
++    """Test that regular union error handling still works."""
++    print("\n=== Testing regular union errors still work ===")
++    
++    class TestSchema(marshmallow.Schema):
++        value = marshmallow_union.Union([
++            marshmallow.fields.Int(),
++            marshmallow.fields.String()
++        ])
++    
++    schema = TestSchema()
++    # This should fail because a list can't be serialized as int or string
++    test_data = {"value": [1, 2, 3]}
++    
++    try:
++        result = schema.dump(test_data)
++        print(f"UNEXPECTED SUCCESS: {result}")
++        return False
++    except marshmallow_union.ExceptionGroup as e:
++        print(f"EXPECTED ExceptionGroup: {e}")
++        return True
++    except Exception as e:
++        print(f"UNEXPECTED ERROR TYPE: {e}")
++        return False
++
++
++if __name__ == "__main__":
++    test1 = test_mapping_with_invalid_values()
++    test2 = test_regular_union_errors_still_work()
++    
++    if test1 and test2:
++        print("\n✅ All error case tests passed!")
++    else:
++        print(f"\n❌ Some error case tests failed.")
+\ No newline at end of file
+diff --git a/test_mapping_scenario.py b/test_mapping_scenario.py
+new file mode 100644
+index 0000000..268e1cc
+--- /dev/null
++++ b/test_mapping_scenario.py
+@@ -0,0 +1,69 @@
++#!/usr/bin/env python3
++"""Test the actual mapping scenario that causes the issue."""
++
++import marshmallow
++import marshmallow_union
++
++
++def test_dict_with_union_values():
++    """Test Dict field with Union values - this should trigger the issue."""
++    print("=== Testing Dict field with Union values ===")
++    
++    class TestSchema(marshmallow.Schema):
++        data = marshmallow.fields.Dict(
++            keys=marshmallow.fields.String(),
++            values=marshmallow_union.Union([
++                marshmallow.fields.Int(),
++                marshmallow.fields.String()
++            ])
++        )
++    
++    schema = TestSchema()
++    test_data = {"data": {"key1": "value1", "key2": 42}}
++    
++    print(f"Input data: {test_data}")
++    
++    try:
++        result = schema.dump(test_data)
++        print(f"SUCCESS: {result}")
++        return True
++    except Exception as e:
++        print(f"FAILED: {e}")
++        print(f"Error type: {type(e)}")
++        return False
++
++
++def test_manual_mapping_serialize():
++    """Manually test the mapping serialize scenario."""
++    print("\n=== Testing manual mapping serialize scenario ===")
++    
++    union_field = marshmallow_union.Union([
++        marshmallow.fields.Int(),
++        marshmallow.fields.String()
++    ])
++    
++    # Simulate what Mapping._serialize does
++    test_dict = {"key1": "value1", "key2": 42}
++    
++    try:
++        # This mimics the Mapping._serialize logic
++        result = {}
++        for k, v in test_dict.items():
++            # This is the problematic call: value_field._serialize(v, None, None)
++            serialized_value = union_field._serialize(v, None, None)
++            result[k] = serialized_value
++        print(f"Manual mapping serialize SUCCESS: {result}")
++        return True
++    except Exception as e:
++        print(f"Manual mapping serialize FAILED: {e}")
++        return False
++
++
++if __name__ == "__main__":
++    success1 = test_dict_with_union_values()
++    success2 = test_manual_mapping_serialize()
++    
++    if success1 and success2:
++        print("\n✅ All mapping tests passed!")
++    else:
++        print(f"\n❌ Some mapping tests failed.")
+\ No newline at end of file
+diff --git a/test_true_errors.py b/test_true_errors.py
+new file mode 100644
+index 0000000..bd39cb5
+--- /dev/null
++++ b/test_true_errors.py
+@@ -0,0 +1,77 @@
++#!/usr/bin/env python3
++"""Test with truly incompatible types."""
++
++import marshmallow
++import marshmallow_union
++
++
++def test_with_object_that_cant_be_serialized():
++    """Test with an object that truly can't be serialized by any field."""
++    print("=== Testing with object that can't be serialized ===")
++    
++    class CantSerialize:
++        def __str__(self):
++            raise ValueError("Can't convert to string")
++    
++    class TestSchema(marshmallow.Schema):
++        value = marshmallow_union.Union([
++            marshmallow.fields.Int(),
++            marshmallow.fields.String()
++        ])
++    
++    schema = TestSchema()
++    test_data = {"value": CantSerialize()}
++    
++    try:
++        result = schema.dump(test_data)
++        print(f"UNEXPECTED SUCCESS: {result}")
++        return False
++    except marshmallow_union.ExceptionGroup as e:
++        print(f"EXPECTED ExceptionGroup: {e}")
++        return True
++    except Exception as e:
++        print(f"OTHER ERROR (might be ok): {e}")
++        # This might be ok if the String field itself throws an error before our union logic
++        return True
++
++
++def test_mapping_with_unserializable():
++    """Test mapping with unserializable object."""
++    print("\n=== Testing mapping with unserializable object ===")
++    
++    class CantSerialize:
++        def __str__(self):
++            raise ValueError("Can't convert to string")
++    
++    class TestSchema(marshmallow.Schema):
++        data = marshmallow.fields.Dict(
++            keys=marshmallow.fields.String(),
++            values=marshmallow_union.Union([
++                marshmallow.fields.Int(),
++                marshmallow.fields.String()
++            ])
++        )
++    
++    schema = TestSchema()
++    test_data = {"data": {"key1": CantSerialize()}}
++    
++    try:
++        result = schema.dump(test_data)
++        print(f"UNEXPECTED SUCCESS: {result}")
++        return False
++    except marshmallow_union.ExceptionGroup as e:
++        print(f"EXPECTED ExceptionGroup: {e}")
++        return True
++    except Exception as e:
++        print(f"OTHER ERROR (might be ok): {e}")
++        return True
++
++
++if __name__ == "__main__":
++    test1 = test_with_object_that_cant_be_serialized()
++    test2 = test_mapping_with_unserializable()
++    
++    if test1 and test2:
++        print("\n✅ All true error tests behaved correctly!")
++    else:
++        print(f"\n❌ Some true error tests had unexpected behavior.")
+\ No newline at end of file

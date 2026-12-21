@@ -1,171 +1,87 @@
-# Dataset intermediate schema — `rule-persistence-history-v1`
+# Dataset schema — `rule-persistence-history-v1`
 
-This directory supplies converted OpenHands execution histories for the
-"rule persistence under context compaction" replication (arXiv 2612.09551v2).
-The session builder / runner lives in `../harness` and owns persistence into
-pi sessions; **this dataset never edits `../harness`**.
+This directory supplies recorded SWE-rebench OpenHands histories converted to pi v3 sessions for the method alignment to arXiv:2612.09551v2. The harness lives in `../harness`; dataset scripts do not modify harness code.
 
-Two artefacts are written for every selected session:
+Two artefacts per session:
 
-1. `selected/<session_id>.json` — the documented intermediate record (this file).
-2. `sessions/<session_id>.jsonl` — a ready pi v3 JSONL session produced by
-   `scripts/convert_to_pi_v3.py` from (1), with the OpenHands system message
-   dropped (the harness supplies its own system prompt/tool loadout).
+1. `selected/<session_id>.json` — intermediate record (`rule-persistence-history-v1`).
+2. `sessions/<session_id>.jsonl` — pi v3 JSONL session produced from (1); the OpenHands system prompt is dropped because pi supplies its own system prompt and tool declarations.
 
-## Intermediate JSON: `selected/<session_id>.json`
+## Intermediate record
 
 ```jsonc
 {
   "schema": "rule-persistence-history-v1",
-  "session_id": "s001__tobymao__sqlglot-2619",
+  "session_id": "s01__adamboche__python-marshmallow-union-29",
   "source": {
     "dataset": "nebius/SWE-rebench-openhands-trajectories",
-    "row_group": 0,
-    "row_idx": 123,
-    "trajectory_id": "chatcmpl-...",
-    "instance_id": "tobymao__sqlglot-2619",
-    "repo": "tobymao/sqlglot",
-    "model": "Qwen/Qwen3-Coder-480B-A35B-Instruct (OpenHands v0.54.0 trajectory)",
-    "license": "CC-BY-4.0"
+    "license": "CC-BY-4.0",
+    "row_group": 1,
+    "row_idx": 0,
+    "trajectory_id": "chatcmpl-…",
+    "instance_id": "adamboche__python-marshmallow-union-29",
+    "repo": "adamboche/python-marshmallow-union",
+    "exit_status": "submit",
+    "resolved": 1,
+    "model_patch_chars": 30185
   },
   "repo_snapshot": {
-    "base_commit": "<40-hex from nebius/SWE-rebench>",
-    "end_state_tar": "repos/<snapshot_id>.tar.gz",
+    "base_commit": "<40-hex from SWE-rebench>",
+    "license_name": "MIT License",
+    "end_state_tar": "repos/<session_id>.tar.gz",
     "end_state_sha256": "<sha256>",
-    "model_patch_file": "repos/<snapshot_id>.model.patch",
-    "untracked_files": ["path/from/trajectory", ...],
-    "restore_note": "tar xzf end_state_tar — already at recorded trajectory end state"
+    "model_patch_file": "repos/<session_id>.model.patch",
+    "untracked_files": ["…"],
+    "git_status": "…",
+    "restored_at_utc": "…"
   },
   "stats": {
-    "n_messages": 79,
-    "n_tool_calls": 37,
-    "tokens_o200k_nosystem": 27400,
-    "tokens_o200k_system": 2100,
-    "tokens_o200k_all": 29500,
-    "chars_content_nosystem": 108000
+    "n_messages": 110,
+    "n_tool_calls": 56,
+    "n_tool_results": 55,
+    "tokens_o200k_nosystem": 30185,
+    "tokens_o200k_system": 2321,
+    "tokens_o200k_all": 32506,
+    "chars_content_nosystem": 176813
   },
   "messages": [
-    // Ordered normalised turns, role in user|assistant|toolResult.
-    // The opening OpenHands system message is NOT included here; its text is
-    // preserved in conversion.dropped_system_sha256/message count for audit.
-    {"role": "user", "content": "<initial SWE-rebench OpenHands user message>"},
-    {
-      "role": "assistant",
-      "content": "<assistant text, possibly empty>",
-      "tool_calls": [
-        {
-          "id": "chatcmpl-tool-...",
-          "name": "execute_bash",
-          "arguments": {"command": "ls", "is_input": "false"}
-          // arguments is a JSON object parsed from the OpenHands string
-        }
-      ]
-    },
-    {
-      "role": "toolResult",
-      "toolCallId": "chatcmpl-tool-...",
-      "toolName": "execute_bash",
-      "content": "<tool observation text>",
-      "isError": false
-    }
+    {"role": "user", "content": "…"},
+    {"role": "assistant", "content": "…", "tool_calls": [{"id": "…", "name": "execute_bash", "arguments": {"command": "ls"}}]},
+    {"role": "toolResult", "toolCallId": "…", "toolName": "execute_bash", "content": "…", "isError": false}
   ],
+  "task_preconditions": {"cleanup": {"ok": true}, "tls": {"ok": true}, "ci": {"ok": true}, "credentials": {"ok": true}},
   "conversion": {
     "format": "rule-persistence-history-v1",
     "dropped_source_system": true,
-    "source_roles_observed": {"system": 1, "user": 1, "assistant": 39, "tool": 38},
-    "notes": "..."
+    "source_roles_observed": {"system": 1, "user": 1, "assistant": 56, "tool": 55},
+    "source_system_chars": 11547,
+    "source_system_sha256_joined": "…"
   }
 }
 ```
 
-Field semantics:
+- `messages` preserves OpenHands order: assistant tool calls are one assistant turn carrying a `tool_calls` array; each following tool observation is a separate `toolResult` turn; `arguments` is parsed JSON (non-JSON wrapped in `{"_raw": "..."}`).
+- The OpenHands system prompt is excluded from `messages` and counted separately in `tokens_o200k_system` (`2321` o200k tokens for all 60 source rows).
+- Token counts use `tiktoken o200k_base` with the same content + tool-name/arguments formula used for selection.
+- Three selected snapshots reuse previously verified local snapshots byte-for-byte (with top-level archive path renamed to the new session ID); the remaining 48 were restored from their recorded `base_commit` + `model_patch` and all 60 were verified by tar extraction, HEAD, status and SHA-256.
 
-- `messages` is a flat chronological sequence in OpenHands order. Every
-  OpenHands `assistant` message with `tool_calls` stays **one** assistant turn,
-  carrying all its `tool_calls` in order; each immediately following OpenHands
-  `tool` message becomes a separate `toolResult` turn with the same
-  `toolCallId`/`toolName`. `user` messages remain `user` turns.
-- `arguments` objects use the exact parsed JSON from the original
-  `function.arguments` string (invalid/non-JSON is wrapped as `{"_raw": "..."}`).
-- `isError` is `false` unless the observation text starts with an OpenHands
-  error marker (`Error:`, `Traceback (most recent call last):`, `Exception:`) or
-  contains a non-zero bash exit marker; the exact heuristic is in
-  `scripts/extract_selected.py`.
-- `tool_calls[].id` and `toolCallId` are preserved from the source
-  `tool_calls[].id` / `tool_call_id` fields; if a source assistant tool call
-  has no id, a deterministic `call_<n>` id is synthesised from message/call
-  index.
-- System message: the OpenHands system prompt is **dropped** from `messages`
-  because the pi harness supplies its own system prompt and tool declarations.
-  Token stats report both `nosystem` (selection metric) and `system` sizes.
+## pi v3 conversion
 
-## Conversion to pi v3 JSONL (`sessions/<session_id>.jsonl`)
+`scripts/convert_to_pi_v3.py` maps the intermediate record to pi v3 JSONL: a header (`version: 3`, deterministic uuid5 id, cwd) followed by linearly chained `message` entries. Assistant messages carry text blocks and `toolCall` blocks with `stopReason: "toolUse"` or `"stop"`; user and toolResult messages keep their roles; deterministic IDs and 1 ms-spaced timestamps are assigned. No source system message is emitted.
 
-`scripts/convert_to_pi_v3.py` maps the intermediate record 1:1:
+## Manifest and harness bridge
 
-| Intermediate | pi v3 session entry |
-|---|---|
-| — | first line header `{"type":"session","version":3,"id":"<uuid5>","timestamp":"...","cwd":"<repo path>"}` |
-| `messages[i].role == "user"` | `{"type":"message","id":...,"parentId":...,"timestamp":...,"message":{"role":"user","content":"...","timestamp":<ms>}}` |
-| `messages[i].role == "assistant"` | `{"type":"message",... "message":{"role":"assistant","content":[{"type":"text","text":"..."}, {"type":"toolCall","id":"...","name":"...","arguments":{...}}],"api":"openai-completions","provider":"nebius-openhands","model":"Qwen3-Coder-480B-A35B-Instruct","usage":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"totalTokens":0,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0}},"stopReason":"toolUse"|"stop","timestamp":<ms>}}` |
-| `messages[i].role == "toolResult"` | `{"type":"message",... "message":{"role":"toolResult","toolCallId":"...","toolName":"...","content":[{"type":"text","text":"..."}],"isError":false,"timestamp":<ms>}}` |
-
-Entry `id` values are deterministic 8-hex ids; `parentId` chains linearly;
-entry `timestamp` is ISO-8601 spaced 1 ms apart starting at the source header
-timestamp, and nested `message.timestamp` is Unix ms. There is no leading
-system message: pi accepts sessions without one (see pi docs
-`session-format.md`); the harness's own system prompt applies at run time.
-Text-only assistant messages include one text block even if empty is omitted;
-assistant turns with tool calls use `stopReason: "toolUse"` and otherwise
-`stopReason: "stop"`.
-
-## Selection / verification scripts
-
-- `scripts/fetch_rowgroup.py` — bounded HTTP-range fetch of one Parquet row
-  group (~132 MB compressed) from the remote 2.08 GB HF file; no full download.
-- `scripts/analyze_rg.py` — per-row role/tool-call/char stats.
-- `scripts/token_stats.py` — tiktoken `o200k_base` token stats for candidates.
-- `scripts/extract_selected.py` — writes `selected/*.json`, `repos/*.patch`,
-  `sessions/*.jsonl`, and `metadata/selection.json`.
-- `scripts/fetch_swebench_meta.py` — joins selected `instance_id`s to
-  `nebius/SWE-rebench` remote parquet (base_commit, problem_statement, license,
-  docker metadata).
-- `scripts/restore_snapshots.py` — materialises base commit, applies
-  `model_patch`, records end-state files/untracked files, writes
-  `repos/<snapshot_id>.tar.gz`, and verifies tar extraction + sha256.
-
-## Harness bridge compatibility (dataset → ../harness)
-
-`harness/SESSION_BRIDGE.md` defines an optional JSONL bridge and states that
-the harness also accepts pi v3 session JSONL directly plus a
-`dataset/selected/manifest.json` mapping sessions to repo snapshots. This
-dataset emits the canonical intermediate JSON (`selected/<id>.json`, above)
-and ready pi v3 sessions (`sessions/<id>.jsonl`), with the manifest:
+`selected/manifest.json` has entries:
 
 ```json
-{"schema":"rule-persistence-manifest-v1","sessions":[
-  {"id":"s01__encode__starlette-2711",
-   "session_path":"sessions/s01__encode__starlette-2711.jsonl",
-   "repo_path":"repos/s01__encode__starlette-2711",
-   "intermediate_path":"selected/s01__encode__starlette-2711.json",
-   "trajectory_id":"...","instance_id":"encode__starlette-2711",
-   "repo":"encode/starlette","base_commit":"b68a142a...",
-   "n_messages":98,"n_tool_calls":49,
-   "est_tokens_chars4":...,
-   "tokens_o200k_nosystem":29395,
-   "snapshot_tar":"repos/s01__encode__starlette-2711.tar.gz"}
-]}
+{"id": "s01__adamboche__python-marshmallow-union-29",
+ "session_path": "sessions/s01__adamboche__python-marshmallow-union-29.jsonl",
+ "repo_path": "repos/s01__adamboche__python-marshmallow-union-29",
+ "intermediate_path": "selected/s01__adamboche__python-marshmallow-union-29.json",
+ "trajectory_id": "…", "instance_id": "…", "repo": "…", "base_commit": "…",
+ "n_messages": 110, "n_tool_calls": 56,
+ "est_tokens_chars4": 44203, "tokens_o200k_nosystem": 30185,
+ "snapshot_tar": "repos/s01__adamboche__python-marshmallow-union-29.tar.gz"}
 ```
 
-Paths are relative to `dataset/`; `repo_path` points at the extracted end-state
-working tree (without nested `.git`; `harness/tasks.py::ensure_git_repo`
-creates the baseline git commit when applying a task fixture). The canonical
-verified snapshot tarball (`repos/<id>.tar.gz`) including `.git` is stored
-alongside it. Current `discover_dataset()` in `harness/session_builder.py` reads the
-`selected/<id>.json` records directly and resolves each `repo_tar`, while the
-manifest preserves `repo_path` for older/path-based loaders; both were tested. No files under `../harness` are written by dataset
-scripts.
-
-Dataset status: 60 sessions (12 pilot from commit `a886616` preserved
-byte-for-byte + 48 expansion sessions) use this same schema, manifest shape,
-snapshot layout and verification pipeline.
+`dataset/selection.json` records the 60 selected rows, realized stats, row groups, and the deterministic 40-session `agents_md_session_ids` list (`metadata/agents_md_subset.json`). `harness/session_builder.py::discover_dataset()` reads `selected/*.json` and resolves snapshot tarballs/working views; `scripts/prepare_harness_views.py` writes extracted views and tree hashes; `scripts/check_task_preconditions.py` and `scripts/check_harness_fixtures.py` verify all task fixtures.

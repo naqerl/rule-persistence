@@ -1,0 +1,14 @@
+{
+ ".gitignore": "c04c006f7c4140858512d81d36658245a23fe6b4ee01640cdeef8b79cf87fd1d",
+ ".openhands/TASKS.md": "83063b1853d2ad8e5f35f6535db8ffc2ac7c4dfd255b565fac4ceb0329f17c22",
+ ".travis.yml": "08650c67db8634795e5f83faff2ad4b6fb28b100692f2dc9ee5e02d54d9ccaf0",
+ "LICENSE": "60d2c28d19d2bdf7bbaa59829e7a595234265e8111a01ccb74d25d6c4d2d013a",
+ "MANIFEST.in": "75f77046b89718b3cb980239f230737665eb6b5c21b9dd24dff3e4923f6c08f6",
+ "README.rst": "fe661cfaf4422cb9ea3a22afa50134ea50c2281ac9f6ae258157a007c60dd10d",
+ "VERSION.txt": "9fd28642d3aca191e5c7fc2383cfd6fabb2aac8743f029dabb8989ac584e31bc",
+ "issue.md": "f77667b5697fe20e693e1f0a6468def8ee1aeb17c0618425ecfe9fb927d5a3ef",
+ "mongoquery/__init__.py": "7cf5e9bbc9b200f1823f7e869b562de54947b8abd705b4eb3ded0b4e35bc5317",
+ "setup.cfg": "e1acedd30bb9abab59e2f7cd11b9f4baa5f22e932a14ae016c0887d5c5dd6390",
+ "setup.py": "017a1b77f74430f0ab7c10e0eece0c89229d50c29b3c55ee50b030807a837477",
+ "tests/test_query.py": "e6b5ebebfeddb83e5a9f8a6c7a4c993c468a28240c3f0705371996685670ea8d"
+}

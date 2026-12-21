@@ -1,0 +1,225 @@
+diff --git a/flask_minify/decorators.py b/flask_minify/decorators.py
+index e86ae78..0d1ef55 100644
+--- a/flask_minify/decorators.py
++++ b/flask_minify/decorators.py
+@@ -44,8 +44,8 @@ def minify(html=False, js=False, cssless=False, cache=True, fail_safe=True):
+                         function.__dict__['minify'] = (hashing(response_text)
+                                                        .hexdigest(), text)
+ 
+-            return cache if all([cache_key == key,
+-                                 cache,
+-                                 should_minify]) else text
++            return cached if all([cache_key == key,
++                                  cache,
++                                  should_minify]) else text
+         return decorator
+     return wrapper
+diff --git a/test_comprehensive_cache.py b/test_comprehensive_cache.py
+new file mode 100644
+index 0000000..a8cf94b
+--- /dev/null
++++ b/test_comprehensive_cache.py
+@@ -0,0 +1,70 @@
++#!/usr/bin/env python3
++"""
++Comprehensive test to verify the decorator cache fix works correctly.
++"""
++
++from flask import Flask
++from flask_minify import decorators
++
++# Create a simple Flask app for testing
++app = Flask(__name__)
++
++@app.route('/test_cached')
++@decorators.minify(html=True, cache=True)
++def test_cached_route():
++    """Test route with caching enabled."""
++    print("Function called - not from cache")  # This should only print on cache miss
++    return '<html><head><title>Test</title></head><body><p>Hello World!</p></body></html>'
++
++@app.route('/test_no_cache')
++@decorators.minify(html=True, cache=False)
++def test_no_cache_route():
++    """Test route with caching disabled."""
++    print("Function called - no cache")  # This should print every time
++    return '<html><head><title>Test</title></head><body><p>Hello World!</p></body></html>'
++
++def test_cache_functionality():
++    """Test that caching works correctly."""
++    print("=== Testing Cache Enabled ===")
++    with app.test_client() as client:
++        # First request - should call function and create cache
++        print("First request (cache miss):")
++        response1 = client.get('/test_cached')
++        print(f"Status: {response1.status_code}")
++        print(f"Content: {response1.data}")
++        
++        # Second request - should use cache (no function call print)
++        print("\nSecond request (should use cache):")
++        response2 = client.get('/test_cached')
++        print(f"Status: {response2.status_code}")
++        print(f"Content: {response2.data}")
++        
++        # Verify both responses are identical
++        assert response1.status_code == 200
++        assert response2.status_code == 200
++        assert response1.data == response2.data
++        print("✓ Cache enabled test passed")
++
++    print("\n=== Testing Cache Disabled ===")
++    with app.test_client() as client:
++        # First request - should call function
++        print("First request (no cache):")
++        response1 = client.get('/test_no_cache')
++        print(f"Status: {response1.status_code}")
++        print(f"Content: {response1.data}")
++        
++        # Second request - should call function again
++        print("\nSecond request (no cache):")
++        response2 = client.get('/test_no_cache')
++        print(f"Status: {response2.status_code}")
++        print(f"Content: {response2.data}")
++        
++        # Verify both responses are identical
++        assert response1.status_code == 200
++        assert response2.status_code == 200
++        assert response1.data == response2.data
++        print("✓ Cache disabled test passed")
++
++if __name__ == '__main__':
++    test_cache_functionality()
++    print("\n🎉 All tests passed!")
+\ No newline at end of file
+diff --git a/test_edge_cases.py b/test_edge_cases.py
+new file mode 100644
+index 0000000..5edcaec
+--- /dev/null
++++ b/test_edge_cases.py
+@@ -0,0 +1,64 @@
++#!/usr/bin/env python3
++"""
++Test edge cases for the decorator fix.
++"""
++
++from flask import Flask
++from flask_minify import decorators
++
++# Create a simple Flask app for testing
++app = Flask(__name__)
++
++@app.route('/test_string')
++@decorators.minify(html=True, cache=True)
++def test_string_route():
++    """Test route returning a string."""
++    return '<html><head><title>Test</title></head><body><p>Hello World!</p></body></html>'
++
++@app.route('/test_non_string')
++@decorators.minify(html=True, cache=True)
++def test_non_string_route():
++    """Test route returning non-string (should not be minified/cached)."""
++    return {'message': 'Hello World!'}
++
++@app.route('/test_no_minify')
++@decorators.minify(html=False, cache=True)
++def test_no_minify_route():
++    """Test route with minify disabled."""
++    return '<html><head><title>Test</title></head><body><p>Hello World!</p></body></html>'
++
++def test_edge_cases():
++    """Test edge cases."""
++    print("=== Testing String Content with Cache ===")
++    with app.test_client() as client:
++        # Should work normally
++        resp1 = client.get('/test_string')
++        resp2 = client.get('/test_string')
++        assert resp1.status_code == 200
++        assert resp2.status_code == 200
++        assert resp1.data == resp2.data
++        print("✓ String content with cache works")
++
++    print("\n=== Testing Non-String Content ===")
++    with app.test_client() as client:
++        # Should not trigger minify/cache logic
++        resp1 = client.get('/test_non_string')
++        resp2 = client.get('/test_non_string')
++        assert resp1.status_code == 200
++        assert resp2.status_code == 200
++        assert resp1.data == resp2.data
++        print("✓ Non-string content works")
++
++    print("\n=== Testing No Minify Flag ===")
++    with app.test_client() as client:
++        # Should not trigger minify logic but cache might still work
++        resp1 = client.get('/test_no_minify')
++        resp2 = client.get('/test_no_minify')
++        assert resp1.status_code == 200
++        assert resp2.status_code == 200
++        assert resp1.data == resp2.data
++        print("✓ No minify flag works")
++
++if __name__ == '__main__':
++    test_edge_cases()
++    print("\n🎉 All edge case tests passed!")
+\ No newline at end of file
+diff --git a/test_reproduce_issue.py b/test_reproduce_issue.py
+new file mode 100644
+index 0000000..2c34b92
+--- /dev/null
++++ b/test_reproduce_issue.py
+@@ -0,0 +1,54 @@
++#!/usr/bin/env python3
++"""
++Script to reproduce the decorator cache issue.
++When cache is enabled in the decorator, it returns a boolean instead of the cached content.
++"""
++
++from flask import Flask
++from flask_minify import decorators
++
++# Create a simple Flask app for testing
++app = Flask(__name__)
++
++@app.route('/test_cached')
++@decorators.minify(html=True, cache=True)
++def test_cached_route():
++    """Test route with caching enabled."""
++    return '<html><head><title>Test</title></head><body><p>Hello World!</p></body></html>'
++
++def test_decorator_cache_issue():
++    """Test that demonstrates the cache issue."""
++    with app.test_client() as client:
++        # First request - should work (cache miss, creates cache)
++        print("Making first request...")
++        response1 = client.get('/test_cached')
++        print(f"First response status: {response1.status_code}")
++        print(f"First response data type: {type(response1.data)}")
++        print(f"First response data: {response1.data}")
++        
++        # Second request - should return cached content but currently returns boolean
++        print("\nMaking second request (should use cache)...")
++        response2 = client.get('/test_cached')
++        print(f"Second response status: {response2.status_code}")
++        print(f"Second response data type: {type(response2.data)}")
++        print(f"Second response data: {response2.data}")
++        
++        # Check if the responses are valid
++        if response1.status_code != 200:
++            print("ERROR: First request failed!")
++            return False
++            
++        if response2.status_code != 200:
++            print("ERROR: Second request failed!")
++            return False
++            
++        # The issue: second response should be bytes/string, not boolean
++        if isinstance(response2.data, bool):
++            print("BUG CONFIRMED: Second response data is boolean instead of actual content!")
++            return False
++        else:
++            print("No bug detected - responses look good")
++            return True
++
++if __name__ == '__main__':
++    test_decorator_cache_issue()
+\ No newline at end of file

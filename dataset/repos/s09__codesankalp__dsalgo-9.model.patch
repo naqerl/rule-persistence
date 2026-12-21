@@ -1,0 +1,236 @@
+diff --git a/dsalgo/sort.py b/dsalgo/sort.py
+index 0804112..8339e9a 100644
+--- a/dsalgo/sort.py
++++ b/dsalgo/sort.py
+@@ -9,6 +9,11 @@ class Sort:
+           :algo: (str): sorting algorithm type
+                             values supported are:
+                             1. bubble
++                            2. selection
++                            3. insertion
++                            4. merge
++                            5. quick
++                            6. heap
+           :reverse: (bool) : default = False
+                             if True order is reversed.
+         return:
+@@ -20,6 +25,16 @@ class Sort:
+ 
+         if self.algo == 'bubble':
+             return bubble(self.array, self.reverse)
++        elif self.algo == 'selection':
++            return selection(self.array, self.reverse)
++        elif self.algo == 'insertion':
++            return insertion(self.array, self.reverse)
++        elif self.algo == 'merge':
++            return merge_sort(self.array, self.reverse)
++        elif self.algo == 'quick':
++            return quick_sort(self.array, self.reverse)
++        elif self.algo == 'heap':
++            return heap_sort(self.array, self.reverse)
+         else:
+             sys.stderr.write("Error: unsupported sorting algorithm passed!")
+ 
+@@ -50,3 +65,202 @@ def bubble(array, reverse=False):
+     if reverse==True:
+         return array[::-1]
+     return array
++
++
++def selection(array, reverse=False):
++    '''
++    A selection sort algorithm is an algorithm
++    that finds the minimum element in the unsorted part
++    and places it at the beginning.
++
++    args:
++      :array:(list) -> list to be sorted
++      :reverse:(boolean) -> default = False,
++                            can be True for sort 
++                            in reverse order
++    '''
++    n = len(array)
++    for i in range(n):
++        # Find the minimum element in remaining unsorted array
++        min_idx = i
++        for j in range(i+1, n):
++            if array[j] < array[min_idx]:
++                min_idx = j
++        # Swap the found minimum element with the first element
++        array[i], array[min_idx] = array[min_idx], array[i]
++    
++    if reverse:
++        return array[::-1]
++    return array
++
++
++def insertion(array, reverse=False):
++    '''
++    An insertion sort algorithm is an algorithm
++    that builds the final sorted array one item at a time.
++    It is much less efficient on large lists than more advanced 
++    algorithms such as quicksort, heapsort, or merge sort.
++
++    args:
++      :array:(list) -> list to be sorted
++      :reverse:(boolean) -> default = False,
++                            can be True for sort 
++                            in reverse order
++    '''
++    for i in range(1, len(array)):
++        key = array[i]
++        j = i - 1
++        # Move elements of array[0..i-1], that are greater than key,
++        # to one position ahead of their current position
++        while j >= 0 and array[j] > key:
++            array[j + 1] = array[j]
++            j -= 1
++        array[j + 1] = key
++    
++    if reverse:
++        return array[::-1]
++    return array
++
++
++def merge_sort(array, reverse=False):
++    '''
++    A merge sort algorithm is an algorithm
++    that divides the input array into two halves,
++    calls itself for the two halves, and then merges the two sorted halves.
++
++    args:
++      :array:(list) -> list to be sorted
++      :reverse:(boolean) -> default = False,
++                            can be True for sort 
++                            in reverse order
++    '''
++    def merge(left, right):
++        result = []
++        i = j = 0
++        
++        # Merge the two sorted arrays
++        while i < len(left) and j < len(right):
++            if left[i] <= right[j]:
++                result.append(left[i])
++                i += 1
++            else:
++                result.append(right[j])
++                j += 1
++        
++        # Add remaining elements
++        result.extend(left[i:])
++        result.extend(right[j:])
++        return result
++    
++    if len(array) <= 1:
++        return array
++    
++    mid = len(array) // 2
++    left = merge_sort(array[:mid], False)  # Don't reverse intermediate steps
++    right = merge_sort(array[mid:], False)
++    
++    merged = merge(left, right)
++    
++    if reverse:
++        return merged[::-1]
++    return merged
++
++
++def quick_sort(array, reverse=False):
++    '''
++    A quick sort algorithm is an algorithm
++    that picks an element as pivot and partitions the given array
++    around the picked pivot.
++
++    args:
++      :array:(list) -> list to be sorted
++      :reverse:(boolean) -> default = False,
++                            can be True for sort 
++                            in reverse order
++    '''
++    def partition(arr, low, high):
++        # Choose the rightmost element as pivot
++        pivot = arr[high]
++        i = low - 1  # Index of smaller element
++        
++        for j in range(low, high):
++            # If current element is smaller than or equal to pivot
++            if arr[j] <= pivot:
++                i += 1
++                arr[i], arr[j] = arr[j], arr[i]
++        
++        arr[i + 1], arr[high] = arr[high], arr[i + 1]
++        return i + 1
++    
++    def quick_sort_helper(arr, low, high):
++        if low < high:
++            # pi is partitioning index
++            pi = partition(arr, low, high)
++            
++            # Separately sort elements before and after partition
++            quick_sort_helper(arr, low, pi - 1)
++            quick_sort_helper(arr, pi + 1, high)
++    
++    # Work with a copy to avoid modifying the original
++    arr_copy = array.copy()
++    if len(arr_copy) <= 1:
++        result = arr_copy
++    else:
++        quick_sort_helper(arr_copy, 0, len(arr_copy) - 1)
++        result = arr_copy
++    
++    if reverse:
++        return result[::-1]
++    return result
++
++
++def heap_sort(array, reverse=False):
++    '''
++    A heap sort algorithm is an algorithm
++    that creates a heap from the input data,
++    then repeatedly extracts the maximum element from the heap
++    and reconstructs the heap until all elements are sorted.
++
++    args:
++      :array:(list) -> list to be sorted
++      :reverse:(boolean) -> default = False,
++                            can be True for sort 
++                            in reverse order
++    '''
++    def heapify(arr, n, i):
++        largest = i  # Initialize largest as root
++        left = 2 * i + 1
++        right = 2 * i + 2
++        
++        # If left child exists and is greater than root
++        if left < n and arr[left] > arr[largest]:
++            largest = left
++        
++        # If right child exists and is greater than largest so far
++        if right < n and arr[right] > arr[largest]:
++            largest = right
++        
++        # If largest is not root
++        if largest != i:
++            arr[i], arr[largest] = arr[largest], arr[i]
++            # Recursively heapify the affected sub-tree
++            heapify(arr, n, largest)
++    
++    # Work with a copy to avoid modifying the original
++    arr_copy = array.copy()
++    n = len(arr_copy)
++    
++    # Build a max heap
++    for i in range(n // 2 - 1, -1, -1):
++        heapify(arr_copy, n, i)
++    
++    # Extract elements from heap one by one
++    for i in range(n - 1, 0, -1):
++        # Move current root to end
++        arr_copy[0], arr_copy[i] = arr_copy[i], arr_copy[0]
++        # Call heapify on the reduced heap
++        heapify(arr_copy, i, 0)
++    
++    if reverse:
++        return arr_copy[::-1]
++    return arr_copy

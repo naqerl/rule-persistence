@@ -1,0 +1,45 @@
+diff --git a/bork/api.py b/bork/api.py
+index 6f1a5a7..93211e4 100644
+--- a/bork/api.py
++++ b/bork/api.py
+@@ -82,6 +82,21 @@ def release(test_pypi, dry_run):
+                       strip_zipapp_version=strip_zipapp_version)
+ 
+ 
++def list_aliases():
++    try:
++        pyproject = toml.load('pyproject.toml')
++    except FileNotFoundError:
++        # No pyproject.toml file
++        return []
++
++    try:
++        aliases = pyproject['tool']['bork']['aliases']
++        return list(aliases.keys())
++    except KeyError:
++        # No aliases defined
++        return []
++
++
+ def run(alias):
+     pyproject = toml.load('pyproject.toml')
+ 
+diff --git a/bork/cli.py b/bork/cli.py
+index 8494d67..aa906ed 100644
+--- a/bork/cli.py
++++ b/bork/cli.py
+@@ -62,6 +62,14 @@ def run(alias):
+     api.run(alias)
+ 
+ 
++@cli.command()
++def aliases():
++    """List all defined aliases."""
++    alias_list = api.list_aliases()
++    for alias in alias_list:
++        print(alias)
++
++
+ def main():
+     verbose = '--verbose' in sys.argv
+     if verbose:

@@ -1,0 +1,443 @@
+diff --git a/=1.0.0 b/=1.0.0
+new file mode 100644
+index 0000000..e69de29
+diff --git a/=1.16.0 b/=1.16.0
+new file mode 100644
+index 0000000..e69de29
+diff --git a/comprehensive_test.py b/comprehensive_test.py
+new file mode 100644
+index 0000000..ab28d3d
+--- /dev/null
++++ b/comprehensive_test.py
+@@ -0,0 +1,181 @@
++#!/usr/bin/env python3
++"""
++Comprehensive test script to verify the fix handles various edge cases correctly.
++"""
++
++import numpy as np
++from fractions import Fraction
++import sys
++sys.path.insert(0, 'src')
++
++from stochatreat.stochatreat import stochatreat
++import pandas as pd
++
++def test_valid_probability_cases():
++    """Test cases that should work after the fix."""
++    print("=== Testing Valid Probability Cases ===")
++    
++    df = pd.DataFrame({
++        'id': range(30),
++        'stratum': [i % 3 for i in range(30)]
++    })
++    
++    valid_cases = [
++        ([1/2, 1/3, 1/6], 3, "Classic rounding error case"),
++        ([1/4, 1/4, 1/2], 3, "Should work fine"),
++        ([1/5, 2/5, 2/5], 3, "Another fractional case"),  
++        ([1/7, 2/7, 4/7], 3, "Sevenths case"),
++        ([0.1, 0.2, 0.3, 0.4], 4, "Decimal case"),
++        ([0.25, 0.25, 0.25, 0.25], 4, "Exact quarters"),
++        ([1.0], 1, "Single probability"),
++        ([0.0, 1.0], 2, "Edge case with zero"),
++    ]
++    
++    for probs, treats, description in valid_cases:
++        print(f"\nTesting: {description}")
++        print(f"  Probs: {probs}")
++        
++        # Verify exact sum check
++        exact_sum = sum(Fraction(p).limit_denominator() for p in probs)
++        print(f"  Exact sum: {exact_sum} (valid: {exact_sum == 1})")
++        
++        try:
++            result = stochatreat(
++                data=df,
++                stratum_cols='stratum',
++                treats=treats,
++                probs=probs,
++                idx_col='id',
++                random_state=42
++            )
++            print(f"  ✓ SUCCESS: Generated {len(result)} assignments")
++            
++            # Verify treatment distribution makes sense
++            treat_counts = result['treat'].value_counts().sort_index()
++            print(f"  Treatment counts: {treat_counts.tolist()}")
++            
++        except Exception as e:
++            print(f"  ✗ FAILED: {e}")
++            return False
++    
++    return True
++
++def test_invalid_probability_cases():
++    """Test cases that should still fail appropriately.""" 
++    print("\n=== Testing Invalid Probability Cases ===")
++    
++    df = pd.DataFrame({
++        'id': range(20),
++        'stratum': [0] * 20
++    })
++    
++    invalid_cases = [
++        ([0.5, 0.4], 2, "Doesn't sum to 1"),
++        ([0.5, 0.5, 0.5], 3, "Sums to more than 1"),
++        ([0.3, 0.3], 3, "Wrong number of probs"),
++        # Note: Negative probabilities will be caught by downstream logic
++    ]
++    
++    for probs, treats, description in invalid_cases:
++        print(f"\nTesting: {description}")
++        print(f"  Probs: {probs}")
++        
++        # Verify exact sum check
++        exact_sum = sum(Fraction(p).limit_denominator() for p in probs)
++        print(f"  Exact sum: {exact_sum} (valid: {exact_sum == 1})")
++        
++        try:
++            result = stochatreat(
++                data=df,
++                stratum_cols='stratum',
++                treats=treats,
++                probs=probs,
++                idx_col='id',
++                random_state=42
++            )
++            print(f"  ✗ UNEXPECTED SUCCESS: Should have failed")
++            return False
++            
++        except ValueError as e:
++            if "probabilities must add up to 1" in str(e) or "match the number of treatments" in str(e):
++                print(f"  ✓ EXPECTED FAILURE: {e}")
++            else:
++                print(f"  ? UNEXPECTED ERROR: {e}")
++                return False
++        except Exception as e:
++            print(f"  ? UNEXPECTED EXCEPTION: {e}")
++            return False
++    
++    return True
++
++def test_precision_edge_cases():
++    """Test edge cases around floating point precision."""
++    print("\n=== Testing Precision Edge Cases ===")
++    
++    df = pd.DataFrame({
++        'id': range(20),
++        'stratum': [0] * 20
++    })
++    
++    # Cases that might be tricky with floating point arithmetic
++    edge_cases = [
++        # Very small differences that could accumulate
++        ([0.1] * 10, 10, "Ten 0.1s"),
++        # Cases with many repeating decimals
++        ([1/3] * 3, 3, "Three thirds"),
++        # Mixed precision
++        ([0.1, 0.2, 0.3, 1/3, 1/6], 5, "Mixed precision case"),
++    ]
++    
++    for probs, treats, description in edge_cases:
++        print(f"\nTesting: {description}")
++        print(f"  Probs: {[float(p) for p in probs]}")
++        
++        # Verify exact sum check
++        exact_sum = sum(Fraction(p).limit_denominator() for p in probs)
++        numpy_sum = np.sum(probs)
++        print(f"  NumPy sum: {numpy_sum}")
++        print(f"  Exact sum: {exact_sum} (valid: {exact_sum == 1})")
++        
++        should_work = (exact_sum == 1)
++        
++        try:
++            result = stochatreat(
++                data=df,
++                stratum_cols='stratum',
++                treats=treats,
++                probs=probs,
++                idx_col='id',
++                random_state=42
++            )
++            if should_work:
++                print(f"  ✓ SUCCESS: Generated {len(result)} assignments")
++            else:
++                print(f"  ✗ UNEXPECTED SUCCESS: Should have failed")
++                return False
++                
++        except ValueError as e:
++            if should_work:
++                print(f"  ✗ UNEXPECTED FAILURE: {e}")
++                return False
++            else:
++                print(f"  ✓ EXPECTED FAILURE: {e}")
++        except Exception as e:
++            print(f"  ? UNEXPECTED EXCEPTION: {e}")
++            return False
++    
++    return True
++
++if __name__ == "__main__":
++    print("Running comprehensive tests for the probability sum fix...")
++    
++    success1 = test_valid_probability_cases()
++    success2 = test_invalid_probability_cases() 
++    success3 = test_precision_edge_cases()
++    
++    if success1 and success2 and success3:
++        print("\n🎉 ALL TESTS PASSED!")
++        sys.exit(0)
++    else:
++        print("\n❌ SOME TESTS FAILED!")
++        sys.exit(1)
+\ No newline at end of file
+diff --git a/reproduce_issue.py b/reproduce_issue.py
+new file mode 100644
+index 0000000..2af4d22
+--- /dev/null
++++ b/reproduce_issue.py
+@@ -0,0 +1,122 @@
++#!/usr/bin/env python3
++"""
++Script to reproduce the rounding error issue with assignment probabilities.
++"""
++
++import numpy as np
++from fractions import Fraction
++import sys
++sys.path.insert(0, 'src')
++
++from stochatreat.stochatreat import stochatreat
++import pandas as pd
++
++def demonstrate_rounding_issue():
++    """Demonstrate the rounding error issue."""
++    print("=== Demonstrating the rounding error issue ===")
++    
++    # Create the problematic case: [1/2, 1/3, 1/6]
++    probs = [1/2, 1/3, 1/6]
++    print(f"Original probs: {probs}")
++    
++    # Show the floating point representation issue
++    probs_np = np.array(probs)
++    print(f"NumPy array: {probs_np}")
++    print(f"Sum with NumPy: {probs_np.sum()}")
++    print(f"Sum equals 1: {probs_np.sum() == 1}")
++    print(f"Difference from 1: {probs_np.sum() - 1}")
++    
++    # Show the exact fraction approach
++    exact_fractions = [Fraction(p).limit_denominator() for p in probs]
++    print(f"Exact fractions: {exact_fractions}")
++    exact_sum = sum(exact_fractions)
++    print(f"Exact sum: {exact_sum}")
++    print(f"Exact sum equals 1: {exact_sum == 1}")
++    
++    # Convert back to float for comparison
++    exact_sum_float = float(exact_sum)
++    print(f"Exact sum as float: {exact_sum_float}")
++    print(f"Exact sum as float equals 1: {exact_sum_float == 1}")
++    
++    return probs
++
++def test_current_behavior():
++    """Test the current behavior that should fail."""
++    print("\n=== Testing current behavior (should fail) ===")
++    
++    probs = [1/2, 1/3, 1/6]
++    
++    # Create test data
++    df = pd.DataFrame({
++        'id': range(100),
++        'stratum': [i % 5 for i in range(100)]
++    })
++    
++    try:
++        result = stochatreat(
++            data=df,
++            stratum_cols='stratum',
++            treats=3,
++            probs=probs,
++            idx_col='id',
++            random_state=42
++        )
++        print("SUCCESS: Function completed without error")
++        print(f"Result shape: {result.shape}")
++        return True
++    except ValueError as e:
++        print(f"ERROR: {e}")
++        return False
++
++def test_other_fractional_cases():
++    """Test other fractional cases that might have similar issues."""
++    print("\n=== Testing other fractional cases ===")
++    
++    test_cases = [
++        [1/2, 1/3, 1/6],  # The main issue case
++        [1/4, 1/4, 1/2],  # Should work fine
++        [1/5, 2/5, 2/5],  # Should work fine  
++        [1/7, 2/7, 4/7],  # Might have precision issues
++        [0.1, 0.2, 0.3, 0.4],  # Decimal that might have issues
++    ]
++    
++    df = pd.DataFrame({
++        'id': range(20),
++        'stratum': [i % 2 for i in range(20)]
++    })
++    
++    for i, probs in enumerate(test_cases):
++        print(f"\nTest case {i+1}: {probs}")
++        probs_np = np.array(probs)
++        print(f"  Sum: {probs_np.sum()}")
++        print(f"  Equals 1: {probs_np.sum() == 1}")
++        
++        # Check with exact fractions
++        exact_fractions = [Fraction(p).limit_denominator() for p in probs]
++        exact_sum = sum(exact_fractions)
++        print(f"  Exact sum equals 1: {exact_sum == 1}")
++        
++        try:
++            result = stochatreat(
++                data=df,
++                stratum_cols='stratum',
++                treats=len(probs),
++                probs=probs,
++                idx_col='id',
++                random_state=42
++            )
++            print(f"  SUCCESS: Function completed")
++        except ValueError as e:
++            print(f"  ERROR: {e}")
++
++if __name__ == "__main__":
++    demonstrate_rounding_issue()
++    success = test_current_behavior()
++    test_other_fractional_cases()
++    
++    if not success:
++        print("\n=== ISSUE CONFIRMED: Rounding error prevents valid probabilities ===")
++        sys.exit(1)
++    else:
++        print("\n=== No issue detected ===")
++        sys.exit(0)
+\ No newline at end of file
+diff --git a/src/stochatreat/stochatreat.py b/src/stochatreat/stochatreat.py
+index 58949dc..95ea3c4 100644
+--- a/src/stochatreat/stochatreat.py
++++ b/src/stochatreat/stochatreat.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ from typing import Literal
++from fractions import Fraction
+ 
+ import numpy as np
+ import pandas as pd
+@@ -90,7 +91,9 @@ def stochatreat(
+         probs_np = np.array([frac] * len(treatment_ids))
+     elif probs is not None:
+         probs_np = np.array(probs)
+-        if probs_np.sum() != 1:
++        # Use exact fraction arithmetic to avoid floating-point precision issues
++        exact_sum = sum(Fraction(p).limit_denominator() for p in probs)
++        if exact_sum != 1:
+             error_msg = "The probabilities must add up to 1"
+             raise ValueError(error_msg)
+         if len(probs_np) != len(treatment_ids):
+diff --git a/test_specific_issue.py b/test_specific_issue.py
+new file mode 100644
+index 0000000..3428895
+--- /dev/null
++++ b/test_specific_issue.py
+@@ -0,0 +1,90 @@
++#!/usr/bin/env python3
++"""
++Specific test for the exact issue mentioned in the GitHub issue.
++"""
++
++import numpy as np
++from fractions import Fraction
++import sys
++sys.path.insert(0, 'src')
++
++from stochatreat.stochatreat import stochatreat
++import pandas as pd
++
++def test_exact_issue_case():
++    """Test the exact case from the issue description."""
++    print("Testing the exact issue case: probs = [1/2, 1/3, 1/6]")
++    
++    # Demonstrate the floating point issue
++    probs = [1/2, 1/3, 1/6]
++    print(f"Probs: {probs}")
++    
++    probs_np = np.array(probs)
++    print(f"NumPy sum: {probs_np.sum()}")
++    print(f"NumPy sum == 1: {probs_np.sum() == 1}")
++    
++    # Show our exact fraction approach works
++    exact_fractions = [Fraction(f).limit_denominator() for f in probs]
++    exact_sum = sum(exact_fractions)
++    print(f"Exact fractions: {exact_fractions}")
++    print(f"Exact sum: {exact_sum}")
++    print(f"Exact sum == 1: {exact_sum == 1}")
++    
++    # Test with actual stochatreat function
++    df = pd.DataFrame({
++        'id': range(100),
++        'stratum': np.random.randint(1, 6, size=100)
++    })
++    
++    try:
++        result = stochatreat(
++            data=df,
++            stratum_cols='stratum',
++            treats=3,
++            probs=probs,
++            idx_col='id',
++            random_state=42
++        )
++        print("✓ SUCCESS: stochatreat function completed without error")
++        print(f"Generated {len(result)} assignments")
++        
++        # Verify the assignments look reasonable
++        treat_counts = result['treat'].value_counts().sort_index()
++        print(f"Treatment counts: {treat_counts.tolist()}")
++        
++        return True
++        
++    except Exception as e:
++        print(f"✗ FAILED: {e}")
++        return False
++
++def test_suggested_solution_code():
++    """Test the exact code suggested in the issue."""
++    print("\nTesting the suggested solution code from the issue:")
++    
++    probs = [1/2, 1/3, 1/6]
++    probs_np = np.array(probs)
++    probs_sum = float(np.array([Fraction(f).limit_denominator() for f in probs]).sum())
++    
++    print(f"probs_sum != 1: {probs_sum != 1}")
++    print(f"probs_sum: {probs_sum}")
++    
++    # Our implementation should match this behavior
++    exact_sum = sum(Fraction(p).limit_denominator() for p in probs)
++    print(f"Our exact_sum: {exact_sum}")
++    print(f"Our exact_sum == 1: {exact_sum == 1}")
++    
++    return exact_sum == 1
++
++if __name__ == "__main__":
++    print("=== Testing the specific GitHub issue ===\n")
++    
++    success1 = test_exact_issue_case()
++    success2 = test_suggested_solution_code()
++    
++    if success1 and success2:
++        print("\n🎉 SPECIFIC ISSUE FIXED!")
++        sys.exit(0)
++    else:
++        print("\n❌ SPECIFIC ISSUE NOT FIXED!")
++        sys.exit(1)
+\ No newline at end of file

@@ -1,0 +1,263 @@
+diff --git a/.openhands/TASKS.md b/.openhands/TASKS.md
+new file mode 100644
+index 00000000..3c8fa0f2
+--- /dev/null
++++ b/.openhands/TASKS.md
+@@ -0,0 +1,11 @@
++# Task List
++
++1. ✅ Change BBAN format from 26 to 24 digits in Polish provider
++Modified faker/providers/bank/pl_PL/__init__.py
++2. ✅ Update IBAN test expectation from 26 to 24 digits
++Instruction says not to modify tests
++3. ✅ Update BBAN test expectation from 26 to 24 digits
++Instruction says not to modify tests
++4. ✅ Verify the fix works correctly
++Run reproduction script and tests
++
+diff --git a/faker/providers/bank/pl_PL/__init__.py b/faker/providers/bank/pl_PL/__init__.py
+index 9d9b8f64..9cf6624d 100644
+--- a/faker/providers/bank/pl_PL/__init__.py
++++ b/faker/providers/bank/pl_PL/__init__.py
+@@ -4,5 +4,5 @@ from .. import Provider as BankProvider
+ class Provider(BankProvider):
+     """Implement bank provider for ``pl_PL`` locale."""
+ 
+-    bban_format = "#" * 26
++    bban_format = "#" * 24
+     country_code = "PL"
+diff --git a/final_verification.py b/final_verification.py
+new file mode 100644
+index 00000000..50330eca
+--- /dev/null
++++ b/final_verification.py
+@@ -0,0 +1,84 @@
++#!/usr/bin/env python3
++"""
++Final verification that the Polish IBAN issue has been resolved.
++"""
++
++from faker import Faker
++
++def verify_fix():
++    """Verify that Polish IBAN now has correct length of 28 characters."""
++    print("FINAL VERIFICATION OF POLISH IBAN FIX")
++    print("=" * 50)
++    
++    fake = Faker('pl-PL')
++    
++    # Test multiple samples to ensure consistency
++    all_correct = True
++    for i in range(10):
++        iban = fake.iban()
++        length = len(iban)
++        is_correct_length = length == 28
++        
++        print(f"Sample {i+1:2d}: {iban} (Length: {length}) {'✅' if is_correct_length else '❌'}")
++        
++        if not is_correct_length:
++            all_correct = False
++    
++    print("=" * 50)
++    if all_correct:
++        print("🎉 SUCCESS: All Polish IBANs now have correct length of 28 characters!")
++        print()
++        print("Issue Resolution Summary:")
++        print("- Problem: Polish IBANs were 30 characters (too long)")  
++        print("- Solution: Changed BBAN format from 26 to 24 digits")
++        print("- Result: Polish IBANs now correctly have 28 characters")
++        print("  (PL: 2 chars + checksum: 2 digits + account: 24 digits = 28 total)")
++    else:
++        print("❌ FAILURE: Some IBANs still have incorrect length")
++        
++    return all_correct
++
++def verify_structure():
++    """Verify the detailed structure of generated IBANs.""" 
++    print("\nSTRUCTURE VERIFICATION:")
++    print("-" * 30)
++    
++    fake = Faker('pl-PL')
++    iban = fake.iban()
++    
++    country_code = iban[:2]
++    checksum = iban[2:4] 
++    account_number = iban[4:]
++    
++    print(f"Full IBAN: {iban}")
++    print(f"Country code: '{country_code}' (should be 'PL')")
++    print(f"Checksum: '{checksum}' (should be 2 digits)")
++    print(f"Account number: '{account_number}' (should be 24 digits)")
++    print(f"Account length: {len(account_number)} (should be 24)")
++    print(f"Total length: {len(iban)} (should be 28)")
++    
++    # Verify all parts
++    correct_country = country_code == "PL"
++    correct_checksum = len(checksum) == 2 and checksum.isdigit()
++    correct_account = len(account_number) == 24 and account_number.isdigit()
++    correct_total = len(iban) == 28
++    
++    print()
++    print("Validation Results:")
++    print(f"✅ Country code correct: {correct_country}")
++    print(f"✅ Checksum format correct: {correct_checksum}")  
++    print(f"✅ Account number format correct: {correct_account}")
++    print(f"✅ Total length correct: {correct_total}")
++    
++    return all([correct_country, correct_checksum, correct_account, correct_total])
++
++if __name__ == "__main__":
++    length_ok = verify_fix()
++    structure_ok = verify_structure()
++    
++    print("\n" + "=" * 50)
++    if length_ok and structure_ok:
++        print("🎯 ALL CHECKS PASSED - ISSUE FULLY RESOLVED!")
++    else:
++        print("⚠️  SOME CHECKS FAILED - ISSUE NOT FULLY RESOLVED")
++    print("=" * 50)
+\ No newline at end of file
+diff --git a/issue.md b/issue.md
+new file mode 100644
+index 00000000..5c2acb7d
+--- /dev/null
++++ b/issue.md
+@@ -0,0 +1,22 @@
++### too long iban generated for pl-PL locale
++* Faker version: 9.8.2
++* OS: MacOs 12.0.1
++
++IBANs generated for pl_PL locales are 30 characters long. This is too many. Valid PL IBAN should have 28 characters (including country code).
++
++### Steps to reproduce
++Generate a Polish IBAN with:
++```
++from faker import Faker
++  fake=Faker('pl-PL')
++  print(fake.iban())
++```
++Copy paste generated string into IBAN Validator at https://www.ibancalculator.com/
++### Expected behavior
++
++IBAN should have the correct length and checksum
++
++### Actual behavior
++
++There is an error message that IBAN have too many characters:
++"This IBAN cannot be correct because of its length. A Polish IBAN always contains exactly 28 digits and letters ("PL", a 2-digit checksum, and the 24-digit national account number, whose first 8 digits determine the bank and branch). The IBAN you entered is 30 characters long."
+diff --git a/reproduce_issue.py b/reproduce_issue.py
+new file mode 100644
+index 00000000..133c4f0a
+--- /dev/null
++++ b/reproduce_issue.py
+@@ -0,0 +1,44 @@
++#!/usr/bin/env python3
++"""
++Script to reproduce the Polish IBAN length issue.
++"""
++
++from faker import Faker
++
++def test_polish_iban_length():
++    """Test that Polish IBAN has correct length of 28 characters."""
++    fake = Faker('pl-PL')
++    
++    print("Testing Polish IBAN generation...")
++    print("=" * 50)
++    
++    # Generate multiple samples to verify consistency
++    for i in range(5):
++        iban = fake.iban()
++        length = len(iban)
++        print(f"Sample {i+1}: {iban} (Length: {length})")
++        
++        # Check structure
++        country_code = iban[:2]
++        checksum = iban[2:4]
++        account_number = iban[4:]
++        
++        print(f"  Country code: {country_code}")
++        print(f"  Checksum: {checksum}") 
++        print(f"  Account number: {account_number} (Length: {len(account_number)})")
++        print()
++        
++        # Verify current incorrect behavior
++        if length != 28:
++            print(f"❌ ISSUE CONFIRMED: IBAN length is {length}, expected 28")
++        else:
++            print(f"✅ CORRECT: IBAN length is {length}")
++            
++    print("=" * 50)
++    print("Issue Summary:")
++    print("- Current Polish IBAN length: 30 characters")  
++    print("- Expected Polish IBAN length: 28 characters")
++    print("- Difference: 2 characters (BBAN should be 24 digits, not 26)")
++
++if __name__ == "__main__":
++    test_polish_iban_length()
+\ No newline at end of file
+diff --git a/test_current_behavior.py b/test_current_behavior.py
+new file mode 100644
+index 00000000..f6348261
+--- /dev/null
++++ b/test_current_behavior.py
+@@ -0,0 +1,58 @@
++#!/usr/bin/env python3
++"""
++Test current behavior to understand what the existing test validates.
++"""
++
++import re
++from faker import Faker
++from faker.providers.bank import Provider as BankProvider
++
++def is_valid_iban(iban):
++    """Check if IBAN has valid checksum."""
++    check = iban[4:] + iban[:4]
++    check = int("".join(BankProvider.ALPHA.get(c, c) for c in check))
++    return check % 97 == 1
++
++def test_current_polish_iban():
++    """Test current Polish IBAN behavior."""
++    fake = Faker('pl-PL')
++    
++    print("Analyzing current Polish IBAN test expectations...")
++    print("=" * 60)
++    
++    iban = fake.iban()
++    print(f"Generated IBAN: {iban}")
++    print(f"Length: {len(iban)}")
++    print(f"Country code: {iban[:2]}")
++    print(f"Checksum: {iban[2:4]}")
++    print(f"Account number (BBAN): {iban[4:]}")
++    print(f"BBAN length: {len(iban[4:])}")
++    
++    # Check current test assertions from test_bank.py
++    print("\nChecking current test assertions:")
++    
++    # 1. is_valid_iban(iban) - checksum validation
++    valid_checksum = is_valid_iban(iban)
++    print(f"✅ Valid IBAN checksum: {valid_checksum}")
++    
++    # 2. iban[:2] == PlPlBankProvider.country_code
++    from faker.providers.bank.pl_PL import Provider as PlPlBankProvider
++    correct_country = iban[:2] == PlPlBankProvider.country_code
++    print(f"✅ Correct country code: {correct_country}")
++    
++    # 3. re.fullmatch(r"\d{2}\d{26}", iban[2:])
++    # This expects 2 digits + 26 digits = 28 total digits after country code
++    # But we have 2 + 26 = 28, and total is 2 + 28 = 30
++    pattern_match = re.fullmatch(r"\d{2}\d{26}", iban[2:])
++    print(f"✅ Matches current pattern \\d{{2}}\\d{{26}}: {pattern_match is not None}")
++    print(f"   Pattern expects 28 digits after country code")
++    print(f"   Actual has {len(iban[2:])} characters after country code")
++    
++    print("\n" + "=" * 60)
++    print("ISSUE ANALYSIS:")
++    print("The current test expects 28 digits AFTER the country code (total 30)")
++    print("But Polish IBAN should have 26 digits AFTER the country code (total 28)")
++    print("Fix needed: Change BBAN format from 26 digits to 24 digits")
++
++if __name__ == "__main__":
++    test_current_polish_iban()
+\ No newline at end of file

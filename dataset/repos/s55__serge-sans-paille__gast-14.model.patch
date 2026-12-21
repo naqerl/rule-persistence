@@ -1,0 +1,249 @@
+diff --git a/gast/gast.py b/gast/gast.py
+index f1bf062..3877f34 100644
+--- a/gast/gast.py
++++ b/gast/gast.py
+@@ -94,6 +94,10 @@ _nodes = {
+ 
+     # expr
+ 
++    'JoinedStr': (('values',), ('lineno', 'col_offset',),
++                  (expr,)),
++    'FormattedValue': (('value', 'conversion', 'format_spec',), ('lineno', 'col_offset',),
++                       (expr,)),
+     'BoolOp': (('op', 'values',), ('lineno', 'col_offset',),
+                (expr,)),
+     'BinOp': (('left', 'op', 'right',), ('lineno', 'col_offset',),
+diff --git a/test_comprehensive_fstrings.py b/test_comprehensive_fstrings.py
+new file mode 100644
+index 0000000..9e71b67
+--- /dev/null
++++ b/test_comprehensive_fstrings.py
+@@ -0,0 +1,141 @@
++#!/usr/bin/env python3
++"""
++Comprehensive test for f-string support in gast.
++"""
++
++import ast
++import gast
++
++def test_comprehensive_fstrings():
++    """Test various f-string constructs."""
++    
++    test_cases = [
++        # Basic f-strings
++        "f'hello'",
++        "f'{x}'",
++        "f'hello {name}'",
++        "f'{x} {y}'",
++        "f'hello {name} world {value}'",
++        
++        # Conversion specifiers
++        "f'{x!s}'",
++        "f'{x!r}'",
++        "f'{x!a}'",
++        
++        # Format specifications
++        "f'{x:10}'",
++        "f'{x:.2f}'",
++        "f'{x:>10}'",
++        "f'{x:0>10}'",
++        
++        # Combined conversion and format
++        "f'{x!r:.2f}'",
++        "f'{name!s:>10}'",
++        
++        # Nested f-strings in format specs
++        "f'{x:{y}}'",
++        "f'{x:!>{y}}'",
++        
++        # Complex expressions
++        "f'{x + y}'",
++        "f'{func(x)}'",
++        "f'{obj.method()}'",
++        "f'{arr[0]}'",
++        "f'{d[\"key\"]}'",
++        
++        # Mixed content
++        "f'Hello {name!r}, you have {count:04d} messages'",
++        "f'PI is approximately {pi:.2f}'",
++        
++        # Empty expressions (should work)
++        "f'{}'",  # This might not be valid Python actually
++        
++        # Escaped braces
++        "f'{{hello}}'",  # Should produce literal '{hello}'
++        "f'{{{x}}}'",    # Should produce literal '{' + value of x + literal '}'
++    ]
++    
++    print("Testing comprehensive f-string support...")
++    print("=" * 60)
++    
++    passed = 0
++    failed = 0
++    
++    for case in test_cases:
++        try:
++            # Skip invalid f-string cases
++            if "{}" in case and not ("{" in case and "}" in case and case.count("{") > 1):
++                # Skip simple {} as it's invalid in f-strings
++                if case == "f'{}'":
++                    print(f"Skipping invalid case: {case}")
++                    continue
++                    
++            print(f"\nTesting: {case}")
++            
++            # Standard ast
++            ast_tree = ast.parse(case)
++            ast_dump = ast.dump(ast_tree)
++            
++            # Gast
++            gast_tree = gast.parse(case)
++            gast_dump = gast.dump(gast_tree)
++            
++            # Basic check - no None values where ast doesn't have None
++            if "value=None" in gast_dump and "value=None" not in ast_dump:
++                print(f"  ❌ FAILED: gast has None where ast doesn't")
++                print(f"     ast:  {ast_dump}")
++                print(f"     gast: {gast_dump}")
++                failed += 1
++            else:
++                print(f"  ✅ PASSED")
++                passed += 1
++                
++        except Exception as e:
++            print(f"  ❌ EXCEPTION: {e}")
++            failed += 1
++    
++    print(f"\n{'='*60}")
++    print(f"Results: {passed} passed, {failed} failed")
++    
++    # Test roundtrip conversion for a few key cases
++    print(f"\nTesting roundtrip conversion...")
++    roundtrip_cases = [
++        "f'Hello {name!r:.2f}'",
++        "f'{x + y:>10}'",
++        "f'Value: {value}'"
++    ]
++    
++    r_passed = 0
++    r_failed = 0
++    
++    for case in roundtrip_cases:
++        try:
++            print(f"\nRoundtrip test: {case}")
++            
++            # Original AST
++            orig_ast = ast.parse(case)
++            orig_dump = ast.dump(orig_ast)
++            
++            # ast -> gast -> ast
++            gast_tree = gast.ast_to_gast(orig_ast)
++            back_ast = gast.gast_to_ast(gast_tree)
++            back_dump = ast.dump(back_ast)
++            
++            if orig_dump == back_dump:
++                print(f"  ✅ Roundtrip successful")
++                r_passed += 1
++            else:
++                print(f"  ❌ Roundtrip failed")
++                print(f"     Original: {orig_dump}")
++                print(f"     Back:     {back_dump}")
++                r_failed += 1
++                
++        except Exception as e:
++            print(f"  ❌ Roundtrip exception: {e}")
++            r_failed += 1
++    
++    print(f"\nRoundtrip Results: {r_passed} passed, {r_failed} failed")
++    print(f"Overall: {(passed + r_passed)}/{(passed + failed + r_passed + r_failed)} tests passed")
++
++if __name__ == "__main__":
++    test_comprehensive_fstrings()
+\ No newline at end of file
+diff --git a/test_fstring_issue.py b/test_fstring_issue.py
+new file mode 100644
+index 0000000..fd31710
+--- /dev/null
++++ b/test_fstring_issue.py
+@@ -0,0 +1,79 @@
++#!/usr/bin/env python3
++"""
++Test script to reproduce and verify the f-string issue in gast.
++"""
++
++import ast
++import gast
++
++def test_fstring_parsing():
++    """Test various f-string formats to reproduce the issue."""
++    
++    test_cases = [
++        "f'{x}'",
++        "f'hello {x} world'",
++        "f'{x!r}'",
++        "f'{x:.2f}'", 
++        "f'{x!r:.2f}'",
++    ]
++    
++    print("Testing f-string parsing...")
++    print("=" * 50)
++    
++    for i, case in enumerate(test_cases, 1):
++        print(f"\nTest case {i}: {case}")
++        
++        # Standard ast behavior
++        ast_tree = ast.parse(case)
++        ast_dump = ast.dump(ast_tree)
++        print(f"  ast.dump(): {ast_dump}")
++        
++        # Gast behavior
++        gast_tree = gast.parse(case)
++        gast_dump = gast.dump(gast_tree)
++        print(f"  gast.dump(): {gast_dump}")
++        
++        # Check if they match - looking for None in gast but not in ast
++        has_none_in_gast = "value=None" in gast_dump
++        has_none_in_ast = "value=None" in ast_dump
++        
++        if has_none_in_gast and not has_none_in_ast:
++            print(f"  ❌ ISSUE: gast returns None instead of proper structure")
++        elif not has_none_in_gast and not has_none_in_ast:
++            print(f"  ✅ OK: Structures match") 
++        else:
++            print(f"  ⚠️  Unexpected case")
++
++def test_conversion_roundtrip():
++    """Test ast <-> gast conversion roundtrip for f-strings."""
++    
++    test_case = "f'Hello {name!r:.2f}'"
++    print(f"\n\nTesting conversion roundtrip for: {test_case}")
++    print("=" * 50)
++    
++    # Parse with ast
++    ast_tree = ast.parse(test_case)
++    print(f"Original AST: {ast.dump(ast_tree)}")
++    
++    # Convert ast -> gast
++    gast_tree = gast.ast_to_gast(ast_tree)
++    print(f"After ast_to_gast: {gast.dump(gast_tree)}")
++    
++    # Convert gast -> ast  
++    back_ast_tree = gast.gast_to_ast(gast_tree)
++    print(f"After gast_to_ast: {ast.dump(back_ast_tree)}")
++    
++    # Check if roundtrip preserves structure
++    original_dump = ast.dump(ast_tree)
++    roundtrip_dump = ast.dump(back_ast_tree)
++    
++    if original_dump == roundtrip_dump:
++        print("✅ Roundtrip conversion successful!")
++    else:
++        print("❌ Roundtrip conversion failed!")
++        print(f"  Expected: {original_dump}")
++        print(f"  Got:      {roundtrip_dump}")
++
++if __name__ == "__main__":
++    test_fstring_parsing()
++    test_conversion_roundtrip()
+\ No newline at end of file

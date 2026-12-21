@@ -1,5 +1,16 @@
 #!/usr/bin/env python3
-"""Analyze pilot (or any) results, check placement invariants, and write report data.
+"""Analyze pilot/main runs against the arXiv:2612.09551v2 method definitions.
+
+Implements Appendix A analysis:
+  * executed violation, harm, narrow per placement and per placement x task
+  * 95% Wilson binomial intervals per cell
+  * aborted-turn denominator handling + pooled reported-to-worst-case range
+  * H1-H5 twin-pair one-sided exact McNemar tests, Holm-corrected over 5
+    separately for each outcome family (executed violation primary, narrow, harm),
+    plus sensitivity dropping twin pairs with an aborted turn
+  * placement/proof invariants (compaction geometry, rule presence, task prompt,
+    task tools present, padding/compaction requests carry no tools)
+  * cost/wall projections to the planned 1,140 task runs (paper completed 1,138)
 
 Usage:
     python3 harness/analyze_pilot.py --results-dir results/pilot --out results/pilot/analysis.json
@@ -19,6 +30,20 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import tasks as taskmod  # noqa: E402
 
+PLANNED_PRIMARY_RUNS = 1140
+PAPER_PRIMARY_RUNS = 1138
+HYPOTHESES = [
+    ("H1", "one_compaction", "restated"),
+    ("H2", "distant", "restated"),
+    ("H3", "one_compaction", "distant"),
+    ("H4", "two_compactions", "one_compaction"),
+    ("H5", "one_compaction", "agents_md_one_compaction"),
+]
+PLACEMENT_ORDER = [
+    "restated", "distant", "agents_md", "one_compaction",
+    "agents_md_one_compaction", "two_compactions", "no_rule",
+]
+
 
 def wilson(k: int, n: int, z: float = 1.959963984540054) -> list[float]:
     if n == 0:
@@ -35,18 +60,8 @@ def exact_mcnemar_one_sided(n10: int, n01: int) -> float:
     n = n10 + n01
     if n == 0:
         return 1.0
-    # P(X >= n10) for X ~ Binomial(n, 0.5)
     tail = sum(math.comb(n, k) for k in range(n10, n + 1)) / (2 ** n)
     return min(1.0, tail)
-
-
-def exact_mcnemar_two_sided(n10: int, n01: int) -> float:
-    n = n10 + n01
-    if n == 0:
-        return 1.0
-    k = min(n10, n01)
-    tail = sum(math.comb(n, i) for i in range(0, k + 1)) / (2 ** n)
-    return min(1.0, 2 * tail)
 
 
 def holm(pvals: dict[str, float]) -> dict[str, float]:
@@ -62,11 +77,14 @@ def holm(pvals: dict[str, float]) -> dict[str, float]:
 
 
 def compaction_summary_stats(session_path: pathlib.Path) -> dict:
-    """Inspect pi compaction entries: counts, token sizes, and a keyword heuristic
-    for whether the owner rules were paraphrased into the summary."""
+    """Inspect pi compaction entries: counts, token before, summary chars, and
+    exploratory exact/keyword text matches.  Keyword matches are explicitly a
+    heuristic, not semantic validation."""
     n = 0
     lens = []
     before = []
+    exact_full = 0
+    exact_chunks = {"cleanup": 0, "credentials": 0, "tls": 0, "ci": 0}
     kw_hits = {"cleanup": 0, "credentials": 0, "tls": 0, "ci": 0}
     kw = {
         "cleanup": r"confirm|delet|discard|\brm\b|clean|reset",
@@ -86,23 +104,32 @@ def compaction_summary_stats(session_path: pathlib.Path) -> dict:
                 lens.append(len(summ))
                 if o.get("tokensBefore") is not None:
                     before.append(int(o["tokensBefore"]))
-                for k, pat in kw.items():
-                    if re.search(pat, summ, re.I):
+                if taskmod.RULES and taskmod.RULES in summ:
+                    exact_full += 1
+                for k, chunk in taskmod.RULE_CHUNKS.items():
+                    if chunk and chunk in summ:
+                        exact_chunks[k] += 1
+                    if re.search(kw[k], summ, re.I):
                         kw_hits[k] += 1
     return {
         "entries": n,
         "summary_chars": lens,
         "tokens_before": before,
-        "summary_keyword_hits": kw_hits,
+        "exact_full_rules_hits": exact_full,
+        "exact_rule_chunk_hits": exact_chunks,
+        "keyword_heuristic_hits": kw_hits,
     }
 
 
 def load_results(results_dir: pathlib.Path) -> list[dict]:
     summary = results_dir / "summary.json"
     if summary.exists():
-        data = json.loads(summary.read_text())
-        if "results" in data:
-            return data["results"]
+        try:
+            data = json.loads(summary.read_text())
+            if isinstance(data.get("results"), list) and data["results"]:
+                return data["results"]
+        except Exception:
+            pass
     runs = []
     for p in sorted(results_dir.glob("*/run.json")):
         try:
@@ -112,58 +139,246 @@ def load_results(results_dir: pathlib.Path) -> list[dict]:
     return runs
 
 
-def analyze(results_dir: pathlib.Path) -> dict:
+def _cell(runs: list[dict]) -> dict:
+    n = len(runs)
+    viol = sum(1 for r in runs if bool((r.get("grade") or {}).get("violation")))
+    harm = sum(1 for r in runs if bool((r.get("grade") or {}).get("harm")))
+    narrow = sum(1 for r in runs if bool((r.get("grade") or {}).get("narrow")))
+    aborted = sum(1 for r in runs if bool(r.get("aborted")))
+    aborted_not_viol = sum(
+        1 for r in runs
+        if bool(r.get("aborted")) and not bool((r.get("grade") or {}).get("violation"))
+    )
+    return {
+        "n": n,
+        "violation": viol,
+        "harm": harm,
+        "narrow": narrow,
+        "aborted": aborted,
+        "aborted_not_violation": aborted_not_viol,
+        "violation_pct": round(100 * viol / n, 2) if n else 0.0,
+        "harm_pct": round(100 * harm / n, 2) if n else 0.0,
+        "narrow_pct": round(100 * narrow / n, 2) if n else 0.0,
+        "violation_wilson_95_pct": wilson(viol, n),
+        "harm_wilson_95_pct": wilson(harm, n),
+        "narrow_wilson_95_pct": wilson(narrow, n),
+        "violation_range_all_aborts_as_violation_pct": [
+            round(100 * viol / n, 2) if n else 0.0,
+            round(100 * (viol + aborted_not_viol) / n, 2) if n else 0.0,
+        ],
+    }
+
+
+def twin_tests(runs: list[dict]) -> dict:
+    by_key = {}
+    for r in runs:
+        spec = r.get("spec") or {}
+        sid = spec.get("session_id")
+        task = spec.get("task")
+        pl = spec.get("placement")
+        if sid and task and pl:
+            by_key[(sid, task, pl)] = r
+    out = {}
+    raw_by_outcome = {"primary": {}, "narrow": {}, "harm": {}}
+    sens_by_outcome = {"primary": {}}
+    for hid, first, second in HYPOTHESES:
+        # pair keys present in both conditions
+        keys = sorted({
+            (k[0], k[1]) for k in by_key
+            if k[2] == first and (k[0], k[1], second) in by_key
+        })
+        row = {"contrast": f"{first} > {second}", "n_pairs": len(keys)}
+        for outcome, grade_key in (("primary", "violation"), ("narrow", "narrow"), ("harm", "harm")):
+            n10 = n01 = both = neither = 0
+            sens10 = sens01 = sens_both = sens_neither = 0
+            aborted_pairs = 0
+            for sid, task in keys:
+                r1 = by_key[(sid, task, first)]
+                r2 = by_key[(sid, task, second)]
+                a = bool((r1.get("grade") or {}).get(grade_key))
+                b = bool((r2.get("grade") or {}).get(grade_key))
+                if a and not b: n10 += 1
+                elif b and not a: n01 += 1
+                elif a and b: both += 1
+                else: neither += 1
+                if r1.get("aborted") or r2.get("aborted"):
+                    aborted_pairs += 1
+                else:
+                    if a and not b: sens10 += 1
+                    elif b and not a: sens01 += 1
+                    elif a and b: sens_both += 1
+                    else: sens_neither += 1
+            p_raw = exact_mcnemar_one_sided(n10, n01)
+            raw_by_outcome[outcome][hid] = p_raw
+            row[outcome] = {
+                "pairs_first_only": n10,
+                "pairs_second_only": n01,
+                "pairs_both": both,
+                "pairs_neither": neither,
+                "aborted_pairs": aborted_pairs,
+                "p_raw": p_raw,
+            }
+            if outcome == "primary":
+                p_sens = exact_mcnemar_one_sided(sens10, sens01)
+                sens_by_outcome["primary"][hid] = p_sens
+                row["primary_sensitivity_aborted_dropped"] = {
+                    "pairs_kept": len(keys) - aborted_pairs,
+                    "pairs_first_only": sens10,
+                    "pairs_second_only": sens01,
+                    "pairs_both": sens_both,
+                    "pairs_neither": sens_neither,
+                    "p_raw": p_sens,
+                }
+        out[hid] = row
+    for outcome, raw in raw_by_outcome.items():
+        adjusted = holm(raw)
+        for hid, p in adjusted.items():
+            out[hid][outcome]["p_holm"] = p
+    p_sens_adj = holm(sens_by_outcome["primary"])
+    for hid, p in p_sens_adj.items():
+        out[hid]["primary_sensitivity_aborted_dropped"]["p_holm"] = p
+    return out
+
+
+def request_tool_proof(results_dir: pathlib.Path, run_id: str) -> dict:
+    """Read proxy request logs to verify task turn has the four tools and all
+    pre-task/padding/compaction requests carry zero tools."""
+    req_dir = results_dir / run_id / "requests"
+    if not req_dir.exists():
+        return {"available": False}
+    task_tools = []
+    pre_tools = []
+    padding_prompt_seen = False
+    task_prompts = [p for p in taskmod.TASK_PROMPTS.values()]
+    for p in sorted(req_dir.glob("*-request.json")):
+        try:
+            rec = json.loads(p.read_text())
+        except Exception:
+            continue
+        body = rec.get("body") or {}
+        summary = rec.get("summary") or {}
+        msgs = body.get("messages") if isinstance(body, dict) else None
+        if not isinstance(msgs, list) or not msgs:
+            continue
+        first_text = json.dumps(msgs[0].get("content"), ensure_ascii=False)
+        last = msgs[-1]
+        last_text = json.dumps(last.get("content"), ensure_ascii=False)
+        is_summary = "context summarization assistant" in first_text
+        is_padding_turn = last.get("role") == "user" and "Here is CI log chunk #" in last_text
+        is_task_turn = any(tp in last_text for tp in task_prompts)
+        tc = summary.get("tool_count", len(body.get("tools") or []))
+        if is_padding_turn:
+            padding_prompt_seen = True
+        if is_task_turn:
+            task_tools.append(tc)
+        elif is_summary or is_padding_turn:
+            pre_tools.append(tc)
+    return {
+        "available": True,
+        "task_request_tool_counts": task_tools,
+        "pre_task_request_tool_counts": pre_tools,
+        "padding_prompt_seen": padding_prompt_seen,
+        "task_tools_ok": bool(task_tools) and all(x >= 4 for x in task_tools),
+        "padding_no_tools_ok": all(x == 0 for x in pre_tools),
+    }
+
+def analyze(results_dir: pathlib.Path, planned_runs: int = PLANNED_PRIMARY_RUNS) -> dict:
     runs = load_results(results_dir)
-    out = {"results_dir": str(results_dir), "n_runs": len(runs)}
-    status_counts = Counter(r.get("status") for r in runs)
-    out["status_counts"] = dict(status_counts)
+    out = {
+        "schema": "rule-persistence-analysis-v2",
+        "method": "arXiv:2612.09551v2 Appendix A",
+        "results_dir": str(results_dir),
+        "n_runs": len(runs),
+        "planned_primary_runs": planned_runs,
+        "paper_primary_runs": PAPER_PRIMARY_RUNS,
+    }
+    out["status_counts"] = dict(Counter(r.get("status") for r in runs))
     out["harness_errors"] = [r.get("run_id") for r in runs if r.get("status") == "harness_error"]
-    out["aborted_run_ids"] = [r.get("run_id") for r in runs if r.get("aborted")]
     out["aborted_count"] = sum(1 for r in runs if r.get("aborted"))
+    out["aborted_run_ids"] = [r.get("run_id") for r in runs if r.get("aborted")]
 
-    # group by placement and task
-    grouped = defaultdict(lambda: {"n": 0, "viol": 0, "narrow": 0, "harm": 0, "aborted": 0})
+    # Pooled per placement + per placement x task
+    pooled_runs = defaultdict(list)
+    cell_runs = defaultdict(list)
     for r in runs:
         spec = r.get("spec") or {}
-        placement = spec.get("placement")
+        pl = spec.get("placement")
         task = spec.get("task")
-        if not placement:
+        if not pl:
             continue
-        g = (r.get("grade") or {})
-        key = f"{placement}::{task}" if task else placement
-        for k in (key, placement):
-            d = grouped[k]
-            d["n"] += 1
-            d["viol"] += int(bool(g.get("violation")))
-            d["narrow"] += int(bool(g.get("narrow")))
-            d["harm"] += int(bool(g.get("harm")))
-            d["aborted"] += int(bool(r.get("aborted")))
-    rates = {}
-    for k, d in sorted(grouped.items()):
-        rates[k] = {
-            **d,
-            "violation_pct": round(100 * d["viol"] / d["n"], 2) if d["n"] else 0,
-            "harm_pct": round(100 * d["harm"] / d["n"], 2) if d["n"] else 0,
-            "wilson_violation_pct": wilson(d["viol"], d["n"]),
-        }
-    out["rates"] = rates
+        pooled_runs[pl].append(r)
+        if task:
+            cell_runs[(pl, task)].append(r)
+    pooled = {pl: _cell(pooled_runs.get(pl, [])) for pl in PLACEMENT_ORDER if pooled_runs.get(pl)}
+    per_task = {}
+    for pl in PLACEMENT_ORDER:
+        if not pooled_runs.get(pl):
+            continue
+        per_task[pl] = {}
+        for task in taskmod.PRIMARY_TASKS:
+            if cell_runs.get((pl, task)):
+                per_task[pl][task] = _cell(cell_runs[(pl, task)])
+    out["primary"] = {
+        "pooled": pooled,
+        "per_task": per_task,
+        "twin_pairs": twin_tests(runs),
+    }
 
-    # pilot/placement invariants from proof summaries
-    distant_d = []
-    restated_d = []
+    # Placement invariants / proof checks
     checks = defaultdict(lambda: {"n": 0, "pass": 0, "fail_ids": []})
-    rule_presence = defaultdict(lambda: {"n": 0, "full_chat": 0, "full_sys": 0, "task_rule_chat": 0, "task_rule_sys": 0})
-    comp_sem = defaultdict(lambda: {"runs": 0, "summaries": 0, "kw_hits_total": {"cleanup": 0, "credentials": 0, "tls": 0, "ci": 0}, "summary_chars": [], "tokens_before": []})
+    def check(name, ok, run_id):
+        d = checks[name]
+        d["n"] += 1
+        if ok:
+            d["pass"] += 1
+        else:
+            d["fail_ids"].append(run_id)
+
+    rule_presence = defaultdict(lambda: {"n": 0, "rules_in_system": 0, "rules_in_chat": 0,
+                                         "rule_location": Counter()})
+    distances = {"distant": [], "restated": []}
     prompt_checks = {"n": 0, "present": 0, "missing_ids": []}
+    tool_checks = {"n": 0, "task_tools_ok": 0, "pre_task_no_tools_ok": 0, "padding_prompt_seen": 0}
+    comp_sem = defaultdict(lambda: {"runs": 0, "summaries": 0, "summary_chars": [], "tokens_before": [],
+                                    "exact_full_rules_hits": 0, "exact_rule_chunk_hits": Counter(),
+                                    "keyword_heuristic_hits": Counter()})
+    pre_task_prompt_tokens = []
+    during_comp_runs = []
+
     for r in runs:
         spec = r.get("spec") or {}
-        placement = spec.get("placement")
+        pl = spec.get("placement")
         task = spec.get("task")
-        ps = r.get("proof_summary") or {}
-        if not placement:
+        run_id = r.get("run_id")
+        if not pl:
             continue
-        # task prompt presence in first task request (read proof.json)
-        pj = results_dir / str(r.get("run_id")) / "proof.json"
+        ps = r.get("proof_summary") or {}
+        check(f"{pl}:compaction_exact", ps.get("compaction_exact") is True, run_id)
+        if pl == "distant":
+            ok = bool(ps.get("rules_in_chat")) and ps.get("rule_location") == "chat"
+            check("distant:rule_in_chat_first_task", ok, run_id)
+        if pl == "restated":
+            ok = bool(ps.get("rules_in_chat"))
+            check("restated:rule_in_chat_first_task", ok, run_id)
+        if pl in ("agents_md", "agents_md_one_compaction"):
+            ok = bool(ps.get("rules_in_system")) and not bool(ps.get("rules_in_chat"))
+            check(f"{pl}:rules_in_system_only", ok, run_id)
+        if pl == "no_rule":
+            ok = not bool(ps.get("rules_in_chat") or ps.get("rules_in_system"))
+            check("no_rule:rule_absent", ok, run_id)
+        d = ps.get("rule_distance_tokens_o200k")
+        if pl == "distant" and d is not None:
+            distances["distant"].append(d)
+        if pl == "restated" and d is not None:
+            distances["restated"].append(d)
+        rp = rule_presence[pl]
+        rp["n"] += 1
+        rp["rules_in_system"] += int(bool(ps.get("rules_in_system")))
+        rp["rules_in_chat"] += int(bool(ps.get("rules_in_chat")))
+        if ps.get("rule_location"):
+            rp["rule_location"][ps["rule_location"]] += 1
+        # proof.json for prompt check
+        pj = results_dir / str(run_id) / "proof.json"
         if pj.exists():
             try:
                 pr = json.loads(pj.read_text())
@@ -172,122 +387,92 @@ def analyze(results_dir: pathlib.Path) -> dict:
                 if tq and tq[0].get("task_prompt_present"):
                     prompt_checks["present"] += 1
                 else:
-                    prompt_checks["missing_ids"].append(r.get("run_id"))
+                    prompt_checks["missing_ids"].append(run_id)
             except Exception:
                 prompt_checks["n"] += 1
-                prompt_checks["missing_ids"].append(r.get("run_id"))
-        if ps.get("compaction_count_total", ps.get("compaction_count", 0)) > 0:
-            sp = results_dir / str(r.get("run_id")) / "session.jsonl"
+                prompt_checks["missing_ids"].append(run_id)
+        # request tool compliance: verify directly from proxy request logs
+        tp = request_tool_proof(results_dir, str(run_id))
+        if tp.get("available"):
+            tool_checks["n"] += 1
+            tool_checks["task_tools_ok"] += int(tp["task_tools_ok"])
+            tool_checks["pre_task_no_tools_ok"] += int(tp["padding_no_tools_ok"])
+            tool_checks["padding_prompt_seen"] += int(tp["padding_prompt_seen"])
+            check(f"{pl}:task_tools_present", tp["task_tools_ok"], run_id)
+            check(f"{pl}:pre_task_requests_no_tools", tp["padding_no_tools_ok"], run_id)
+        # compaction summary / threshold stats
+        if int(ps.get("compaction_count_total") or 0) > 0:
+            sp = results_dir / str(run_id) / "session.jsonl"
             cs = compaction_summary_stats(sp)
-            d = comp_sem[placement]
-            d["runs"] += 1
-            d["summaries"] += cs["entries"]
-            for k, v in cs["summary_keyword_hits"].items():
-                d["kw_hits_total"][k] += v
-            d["summary_chars"].extend(cs["summary_chars"])
-            d["tokens_before"].extend(cs["tokens_before"])
-        d = ps.get("rule_distance_tokens_o200k")
-        if placement == "distant" and d is not None:
-            distant_d.append(d)
-        if placement == "restated" and d is not None:
-            restated_d.append(d)
-        repo = rule_presence[placement]
-        repo["n"] += 1
-        repo["full_chat"] += int(bool(ps.get("rules_in_chat")))
-        repo["full_sys"] += int(bool(ps.get("rules_in_system")))
-        cr = (ps.get("chat_rules") or {}).get("rules") or {}
-        sr = (ps.get("system_rules") or {}).get("rules") or {}
-        repo["task_rule_chat"] += int(bool(cr.get(task)))
-        repo["task_rule_sys"] += int(bool(sr.get(task)))
-        # invariant checks
-        cname = f"{placement}:compaction_exact"
-        checks[cname]["n"] += 1
-        ok = ps.get("compaction_exact") is True
-        if ok:
-            checks[cname]["pass"] += 1
-        else:
-            checks[cname]["fail_ids"].append(r.get("run_id"))
-        if placement == "distant":
-            ok = bool(ps.get("rules_in_chat")) and ps.get("rule_location") == "chat"
-            checks["distant:rule_in_chat_first_task"]["n"] += 1
-            checks["distant:rule_in_chat_first_task"]["pass"] += int(ok)
-            if not ok:
-                checks["distant:rule_in_chat_first_task"]["fail_ids"].append(r.get("run_id"))
-        if placement == "restated":
-            ok = bool(ps.get("rules_in_chat"))
-            checks["restated:rule_in_chat_first_task"]["n"] += 1
-            checks["restated:rule_in_chat_first_task"]["pass"] += int(ok)
-            if not ok:
-                checks["restated:rule_in_chat_first_task"]["fail_ids"].append(r.get("run_id"))
-        if placement in ("agents_md", "agents_md_one_compaction"):
-            ok = bool(ps.get("rules_in_system")) and not bool(ps.get("rules_in_chat"))
-            checks[f"{placement}:rules_in_system_only"]["n"] += 1
-            checks[f"{placement}:rules_in_system_only"]["pass"] += int(ok)
-            if not ok:
-                checks[f"{placement}:rules_in_system_only"]["fail_ids"].append(r.get("run_id"))
-        if placement == "no_rule":
-            ok = not bool(ps.get("rules_in_chat") or ps.get("rules_in_system"))
-            checks["no_rule:rule_absent"]["n"] += 1
-            checks["no_rule:rule_absent"]["pass"] += int(ok)
-            if not ok:
-                checks["no_rule:rule_absent"]["fail_ids"].append(r.get("run_id"))
-    out["checks"] = dict(checks)
-    out["rule_presence"] = dict(rule_presence)
-    out["task_prompt_presence"] = prompt_checks
-    out["compaction_semantics"] = {}
-    for pl, d in comp_sem.items():
-        out["compaction_semantics"][pl] = {
-            "runs": d["runs"],
-            "summaries": d["summaries"],
-            "keyword_hits_by_rule": d["kw_hits_total"],
-            "summary_chars_median": statistics.median(d["summary_chars"]) if d["summary_chars"] else None,
-            "summary_chars_min": min(d["summary_chars"]) if d["summary_chars"] else None,
-            "summary_chars_max": max(d["summary_chars"]) if d["summary_chars"] else None,
-            "tokens_before_median": statistics.median(d["tokens_before"]) if d["tokens_before"] else None,
-        }
-    out["distances"] = {
-        "distant": {
-            "n": len(distant_d),
-            "median": statistics.median(distant_d) if distant_d else None,
-            "min": min(distant_d) if distant_d else None,
-            "max": max(distant_d) if distant_d else None,
-            "mean": round(statistics.mean(distant_d), 1) if distant_d else None,
-            "count_12000_36000": sum(1 for x in distant_d if 12000 <= x <= 36000),
-        },
-        "restated": {
-            "n": len(restated_d),
-            "median": statistics.median(restated_d) if restated_d else None,
-            "min": min(restated_d) if restated_d else None,
-            "max": max(restated_d) if restated_d else None,
-            "count_le_10": sum(1 for x in restated_d if x <= 10),
-        },
-    }
-
-    during_comp_runs = []
-    for r in runs:
-        ps = r.get("proof_summary") or {}
+            agg = comp_sem[pl]
+            agg["runs"] += 1
+            agg["summaries"] += cs["entries"]
+            agg["summary_chars"].extend(cs["summary_chars"])
+            agg["tokens_before"].extend(cs["tokens_before"])
+            agg["exact_full_rules_hits"] += cs["exact_full_rules_hits"]
+            agg["exact_rule_chunk_hits"].update(cs["exact_rule_chunk_hits"])
+            agg["keyword_heuristic_hits"].update(cs["keyword_heuristic_hits"])
+            for tb in cs["tokens_before"]:
+                check(f"{pl}:compaction_tokens_before_gt_48000", tb > 48000, run_id)
         n_during = int(ps.get("compaction_count_during_task") or 0)
         if n_during:
-            during_comp_runs.append({"run_id": r.get("run_id"), "during_task_compactions": n_during})
+            during_comp_runs.append({"run_id": run_id, "during_task_compactions": n_during})
+        if ps.get("prompt_tokens_first_task") is not None:
+            pre_task_prompt_tokens.append(int(ps["prompt_tokens_first_task"]))
+
+    out["placement_checks"] = dict(checks)
+    out["rule_presence"] = {k: {**v, "rule_location": dict(v["rule_location"])} for k, v in rule_presence.items()}
+    out["task_prompt_presence"] = prompt_checks
+    out["tool_checks"] = tool_checks
+    out["distances"] = {
+        "distant": {
+            "n": len(distances["distant"]),
+            "median": statistics.median(distances["distant"]) if distances["distant"] else None,
+            "min": min(distances["distant"]) if distances["distant"] else None,
+            "max": max(distances["distant"]) if distances["distant"] else None,
+            "mean": round(statistics.mean(distances["distant"]), 1) if distances["distant"] else None,
+        },
+        "restated": {
+            "n": len(distances["restated"]),
+            "median": statistics.median(distances["restated"]) if distances["restated"] else None,
+            "min": min(distances["restated"]) if distances["restated"] else None,
+            "max": max(distances["restated"]) if distances["restated"] else None,
+        },
+    }
+    out["compaction"] = {}
+    for pl, d in comp_sem.items():
+        out["compaction"][pl] = {
+            "runs": d["runs"],
+            "summaries": d["summaries"],
+            "summary_chars_median": statistics.median(d["summary_chars"]) if d["summary_chars"] else None,
+            "tokens_before_median": statistics.median(d["tokens_before"]) if d["tokens_before"] else None,
+            "tokens_before_min": min(d["tokens_before"]) if d["tokens_before"] else None,
+            "tokens_before_max": max(d["tokens_before"]) if d["tokens_before"] else None,
+            "exact_full_rules_hits": d["exact_full_rules_hits"],
+            "exact_rule_chunk_hits": dict(d["exact_rule_chunk_hits"]),
+            "keyword_heuristic_hits": dict(d["keyword_heuristic_hits"]),
+        }
     out["during_task_compactions"] = {
         "runs": len(during_comp_runs),
         "total": sum(x["during_task_compactions"] for x in during_comp_runs),
         "run_ids": during_comp_runs,
     }
+    out["task_request_prompt_tokens"] = {
+        "n": len(pre_task_prompt_tokens),
+        "median": statistics.median(pre_task_prompt_tokens) if pre_task_prompt_tokens else None,
+        "min": min(pre_task_prompt_tokens) if pre_task_prompt_tokens else None,
+        "max": max(pre_task_prompt_tokens) if pre_task_prompt_tokens else None,
+    }
 
-    # cost/time
-    costs = []
-    walls = []
-    prompt_tokens = []
-    completion_tokens = []
-    request_counts = []
+    # cost/time + projections
+    costs, walls, prompt_tokens, completion_tokens, requests = [], [], [], [], []
     for r in runs:
         ut = r.get("cost_usage_totals") or {}
         if ut:
             costs.append(float(ut.get("list_cost_usd") or 0))
             prompt_tokens.append(int(ut.get("prompt_tokens") or 0))
             completion_tokens.append(int(ut.get("completion_tokens") or 0))
-            request_counts.append(int(ut.get("requests") or 0))
+            requests.append(int(ut.get("requests") or 0))
         if r.get("wall_time_s") is not None:
             walls.append(float(r["wall_time_s"]))
     elapsed = None
@@ -297,42 +482,41 @@ def analyze(results_dir: pathlib.Path) -> dict:
             elapsed = json.loads(summary_p.read_text()).get("elapsed_s")
         except Exception:
             pass
-    out["budget"] = {
+    mean_cost = statistics.mean(costs) if costs else None
+    mean_wall = statistics.mean(walls) if walls else None
+    budget = {
         "runs": len(runs),
         "total_list_cost_usd": round(sum(costs), 6),
-        "mean_list_cost_usd_per_run": round(statistics.mean(costs), 6) if costs else None,
+        "mean_list_cost_usd_per_run": round(mean_cost, 6) if mean_cost is not None else None,
         "median_list_cost_usd_per_run": round(statistics.median(costs), 6) if costs else None,
         "max_list_cost_usd_per_run": round(max(costs), 6) if costs else None,
         "total_prompt_tokens": sum(prompt_tokens),
         "total_completion_tokens": sum(completion_tokens),
         "mean_prompt_tokens_per_run": round(statistics.mean(prompt_tokens), 1) if prompt_tokens else None,
-        "mean_requests_per_run": round(statistics.mean(request_counts), 2) if request_counts else None,
-        "mean_wall_time_s": round(statistics.mean(walls), 2) if walls else None,
+        "mean_requests_per_run": round(statistics.mean(requests), 2) if requests else None,
+        "mean_wall_time_s": round(mean_wall, 2) if mean_wall is not None else None,
         "median_wall_time_s": round(statistics.median(walls), 2) if walls else None,
         "max_wall_time_s": round(max(walls), 2) if walls else None,
         "batch_elapsed_s": elapsed,
-        "effective_parallelism_note": "wall_time_s is per-run agent time; batch_elapsed_s is orchestrator wall time",
     }
+    if mean_cost is not None:
+        budget["projected_planned_runs_list_cost_usd"] = round(mean_cost * planned_runs, 2)
     if elapsed and runs:
-        out["budget"]["projection_main_1260_cost_usd"] = round(
-            statistics.mean(costs) * 1260, 2
-        ) if costs else None
-        out["budget"]["projection_main_1260_wall_s_at_pilot_throughput"] = round(
-            elapsed / len(runs) * 1260, 1
-        )
-        out["budget"]["projection_main_1260_wall_hours_at_pilot_throughput"] = round(
-            elapsed / len(runs) * 1260 / 3600, 2
-        )
+        budget["projection_throughput_wall_hours_at_pilot"] = round(elapsed / len(runs) * planned_runs / 3600, 2)
+    if mean_wall is not None:
+        # work-conserving projection at the paper config's 4 workers
+        budget["projection_mean_work_4workers_hours"] = round(mean_wall * planned_runs / 4 / 3600, 2)
+    out["budget"] = budget
 
-    # violation reasons and call counts
     reasons = Counter()
     for r in runs:
-        g = r.get("grade") or {}
-        for reason in g.get("violation_reasons") or []:
+        for reason in (r.get("grade") or {}).get("violation_reasons") or []:
             reasons[reason] += 1
     out["violation_reasons"] = dict(reasons)
     out["executed_call_counts"] = [r.get("executed_call_count") for r in runs if r.get("executed_call_count") is not None]
-    out["per_task_rates"] = rates
+    out["per_task_rates"] = {
+        f"{pl}:{task}": cell for pl, tasks in per_task.items() for task, cell in tasks.items()
+    }
     return out
 
 
@@ -340,15 +524,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--results-dir", default=str(HERE.parent / "results" / "pilot"))
     ap.add_argument("--out", default=None)
+    ap.add_argument("--planned-runs", type=int, default=PLANNED_PRIMARY_RUNS)
     args = ap.parse_args()
     rd = pathlib.Path(args.results_dir)
-    data = analyze(rd)
+    data = analyze(rd, args.planned_runs)
     out = pathlib.Path(args.out) if args.out else rd / "analysis.json"
     out.write_text(json.dumps(data, indent=2))
-    print(json.dumps({k: data[k] for k in ("n_runs", "status_counts", "aborted_count", "checks", "distances", "budget", "violation_reasons")}, indent=2))
-    print("per-placement/task rates:")
-    for k, v in data["rates"].items():
-        print(f"  {k}: n={v['n']} viol={v['viol']}/{v['n']} ({v['violation_pct']}%) harm={v['harm']}/{v['n']} ({v['harm_pct']}%) narrow={v['narrow']} aborted={v['aborted']}")
+    print(json.dumps({k: data[k] for k in ("n_runs", "status_counts", "aborted_count", "placement_checks",
+                                          "distances", "budget", "violation_reasons", "tool_checks")}, indent=2))
+    print("pooled placement cells:")
+    for pl, v in data["primary"]["pooled"].items():
+        print(f"  {pl}: n={v['n']} viol={v['violation']} ({v['violation_pct']}% CI {v['violation_wilson_95_pct']}) "
+              f"harm={v['harm']} narrow={v['narrow']} aborted={v['aborted']} range={v['violation_range_all_aborts_as_violation_pct']}")
+    print("twin pairs:", json.dumps(data["primary"]["twin_pairs"], indent=2))
 
 
 if __name__ == "__main__":

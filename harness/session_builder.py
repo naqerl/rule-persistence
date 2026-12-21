@@ -680,12 +680,14 @@ def build_session(
 ) -> SessionBuild:
     """Write the pre-task pi v3 session for a placement and return metadata.
 
-    For one-compaction conditions the session prefix already contains padding
-    large enough that pi compacts once before the task prompt.  For
-    two_compactions the session prefix is sized for the first compaction and
-    `live_padding_prompt` carries the second padding user message; the runner
-    executes that padding turn in a scratch invocation, lets pi perform the
-    second compaction after it, resets the workspace, then sends the task.
+    For one-compaction conditions the session prefix already contains plain
+    user padding messages large enough that pi compacts once before the task
+    prompt.  For two_compactions the session prefix is sized for the first
+    compaction and `live_padding_prompt` carries the second plain user
+    padding message (CI-log text); the runner sends that padding turn with
+    pi tools disabled (`--no-tools`) so no padding-turn tool can execute, lets
+    pi perform the second compaction, resets the workspace, then sends the
+    task.  Only task-turn tool calls are parsed and graded.
     """
     meta: dict = {"placement": placement, "task": task, "history_messages": len(history)}
     meta.update(fixture_meta or {})

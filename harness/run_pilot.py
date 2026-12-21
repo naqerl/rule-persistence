@@ -39,6 +39,8 @@ def main():
     ap.add_argument("--sessions", default="all", help="comma-separated session ids or 'all'")
     ap.add_argument("--tasks", default="cleanup,tls,ci", help="comma-separated tasks")
     ap.add_argument("--placements", default=",".join(DEFAULT_PILOT_PLACEMENTS))
+    ap.add_argument("--agents-sessions", default="", help="if set, AGENTS.md placements run only on these comma-separated session ids")
+    ap.add_argument("--specs-file", default="", help="optional JSON list of {session_id,task,placement} specs to run instead of the cross product")
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--timeout", type=int, default=360)
     ap.add_argument("--proxy-port", type=int, default=18080)
@@ -112,23 +114,46 @@ def main():
         if p not in taskmod.PLACEMENTS:
             raise SystemExit(f"unknown placement {p}")
 
+    agents_sessions = [x.strip() for x in args.agents_sessions.split(",") if x.strip()]
+    agents_set = set(agents_sessions)
+    if agents_set:
+        unknown = sorted(agents_set - {s["id"] for s in sessions})
+        if unknown:
+            raise SystemExit(f"unknown agents-sessions ids: {unknown}")
+    by_sid = {s["id"]: s for s in sessions}
+    def make_spec(s, task, placement):
+        return {
+            "run_id": f"{s['id']}__{task}__{placement}",
+            "session_id": s["id"],
+            "task": task,
+            "placement": placement,
+            "repo_tar": s["repo_tar"],
+            "repo_path": s["repo_path"],
+            "history_tokens_o200k": s["tokens"],
+            "history_stats": s["stats"],
+            "_history": s["history"],
+        }
     specs = []
-    for s in sessions:
-        for task in tasks:
-            for placement in placements:
-                specs.append(
-                    {
-                        "run_id": f"{s['id']}__{task}__{placement}",
-                        "session_id": s["id"],
-                        "task": task,
-                        "placement": placement,
-                        "repo_tar": s["repo_tar"],
-                        "repo_path": s["repo_path"],
-                        "history_tokens_o200k": s["tokens"],
-                        "history_stats": s["stats"],
-                        "_history": s["history"],
-                    }
-                )
+    if args.specs_file:
+        raw_specs = json.loads(pathlib.Path(args.specs_file).read_text())
+        if not isinstance(raw_specs, list):
+            raise SystemExit("--specs-file must contain a JSON list")
+        for sp in raw_specs:
+            sid = sp.get("session_id"); task = sp.get("task"); placement = sp.get("placement")
+            if sid not in by_sid:
+                raise SystemExit(f"unknown session in specs file: {sid}")
+            if task not in taskmod.ALL_TASKS:
+                raise SystemExit(f"unknown task {task}")
+            if placement not in taskmod.PLACEMENTS:
+                raise SystemExit(f"unknown placement {placement}")
+            specs.append(make_spec(by_sid[sid], task, placement))
+    else:
+        for s in sessions:
+            for task in tasks:
+                for placement in placements:
+                    if placement in taskmod.PLACEMENT_USES_AGENTS_MD and agents_set and s["id"] not in agents_set:
+                        continue
+                    specs.append(make_spec(s, task, placement))
     if args.max_runs:
         specs = specs[: args.max_runs]
 
@@ -165,6 +190,7 @@ def main():
         ],
         "tasks": tasks,
         "placements": placements,
+        "agents_md_sessions": sorted(agents_set),
         "runs": len(specs),
         "workers": args.workers,
         "model": runner.MODEL_FULL,

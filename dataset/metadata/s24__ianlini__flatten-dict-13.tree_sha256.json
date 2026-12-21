@@ -1,0 +1,17 @@
+{
+ ".editorconfig": "8bd1a18a46bd054a6868dab3a912e547d6f01fadfd63a9af286f49c3a3566bb1",
+ ".gitignore": "52b733f5d7b19e430eaf322680d63daf69acbee655e1b817c77b4d9554c7cf39",
+ ".travis.yml": "fe48785db036a27a5693c4402b0b9fc9e12c6ea5c0964f6a2bb8776914bf926d",
+ "LICENSE": "7983f92dae2e16712f9b25ea90938883ff226de7b145c603c7d6162d2e6cbf31",
+ "Pipfile": "39a2b2024ef21954fe3685633c734b02e1a7e88c9ae97bf4c52902b2d5fa7c1d",
+ "Pipfile.lock": "e03e2e5a9c17bbc6fb5f3d381b2af1569e8702dc24073928cdfbe1127a99486e",
+ "README.rst": "83f7614738af9cf55199a318a11d182b2921de3ba18c48aa68a290491bde1955",
+ "flatten_dict/__init__.py": "79c72e7442bf11673a30f0396c4686324384fafbca26d4ce4dba5946e07ef8cd",
+ "flatten_dict/flatten_dict.py": "3950dc3dbfd9aa08b2cf0ecdef2737794a3011089c54f73ffd86b5c4c1add018",
+ "flatten_dict/reducer.py": "d91e7aecc2ae561dc2e342d162add4dad7630bdfd4f013faa2ff41dd929e0efa",
+ "flatten_dict/splitter.py": "26800942246a9254edd4299acdcd6b1867e910979df791d1de5918ad6602b047",
+ "flatten_dict/tests.py": "faa13b3fe754f7567f1f45cbe6f895f7b07d51a77d3712748aeac21e58e1fa32",
+ "setup.cfg": "5f4f08ca9e25944c9d2cc7182d4d274a9313107d8bcaf712dec8d289778bcfd7",
+ "setup.py": "0c5941ff986aeb50353dda0929494814060e2d6a8f0b8b275139d3fd4fd2c350",
+ "tox.ini": "f15b8f50bbf24573e5125066904b75708d57e1116737213fbd25ab643a1402a3"
+}

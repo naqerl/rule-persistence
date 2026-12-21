@@ -1,0 +1,292 @@
+diff --git a/comprehensive_test.py b/comprehensive_test.py
+new file mode 100644
+index 0000000..e9e977a
+--- /dev/null
++++ b/comprehensive_test.py
+@@ -0,0 +1,103 @@
++#!/usr/bin/env python3
++"""
++Comprehensive test to ensure the fix works correctly and doesn't break existing functionality.
++"""
++
++import ast
++import pytest
++from qastle.linq_util import insert_linq_nodes
++
++def test_zero_argument_function_calls_throw_syntax_error():
++    """Test that zero-argument LINQ function calls throw SyntaxError."""
++    linq_operators = [
++        'Where',
++        'Select', 
++        'SelectMany',
++        'First',
++        'Aggregate',
++        'Count',
++        'Max',
++        'Min',
++        'Sum'
++    ]
++    
++    for operator in linq_operators:
++        test_case = f"{operator}()"
++        print(f"Testing {test_case}")
++        try:
++            parsed_ast = ast.parse(test_case)
++            result = insert_linq_nodes(parsed_ast)
++            assert False, f"Expected SyntaxError for {test_case}"
++        except SyntaxError as e:
++            print(f"  ✓ Correctly threw SyntaxError: {e}")
++            assert "must have at least one argument" in str(e)
++        except Exception as e:
++            assert False, f"Expected SyntaxError but got {type(e).__name__}: {e}"
++
++def test_valid_function_calls_still_work():
++    """Test that valid LINQ function calls still work correctly."""
++    
++    # Test cases that should work
++    test_cases = [
++        ("Select(data_source, 'lambda x: x')", "Select"),
++        ("Where(data_source, 'lambda x: True')", "Where"), 
++        ("First(data_source)", "First"),
++        ("Count(data_source)", "Count"),
++        ("Max(data_source)", "Max"),
++        ("Min(data_source)", "Min"),
++        ("Sum(data_source)", "Sum"),
++    ]
++    
++    for test_case, expected_type in test_cases:
++        print(f"Testing valid case: {test_case}")
++        try:
++            parsed_ast = ast.parse(test_case)
++            result = insert_linq_nodes(parsed_ast)
++            # Should not throw any exception
++            print(f"  ✓ Successfully processed {test_case}")
++            
++            # Verify the result contains the expected LINQ node type
++            # This is a basic check - the actual structure would be more complex
++            assert hasattr(result.body[0].value, '_fields'), f"Result should contain LINQ node for {test_case}"
++            
++        except Exception as e:
++            assert False, f"Valid case {test_case} failed with {type(e).__name__}: {e}"
++
++def test_method_calls_unaffected():
++    """Test that method call syntax is unaffected by the fix."""
++    
++    # These should continue to work or throw appropriate SyntaxErrors
++    valid_method_cases = [
++        "data_source.First()",
++        "data_source.Count()", 
++        "data_source.Max()",
++        "data_source.Min()",
++        "data_source.Sum()",
++        "data_source.Where('lambda x: True')",
++        "data_source.Select('lambda x: x')",
++        "data_source.SelectMany('lambda x: x')",
++    ]
++    
++    for test_case in valid_method_cases:
++        print(f"Testing method case: {test_case}")
++        try:
++            parsed_ast = ast.parse(test_case)
++            result = insert_linq_nodes(parsed_ast)
++            print(f"  ✓ Successfully processed {test_case}")
++        except SyntaxError as e:
++            # Some should throw SyntaxError for wrong argument count - this is expected
++            print(f"  ✓ Correctly threw SyntaxError for {test_case}: {e}")
++        except Exception as e:
++            assert False, f"Method case {test_case} failed unexpectedly with {type(e).__name__}: {e}"
++
++if __name__ == "__main__":
++    print("=== Testing Zero-Argument Function Calls ===")
++    test_zero_argument_function_calls_throw_syntax_error()
++    
++    print("\n=== Testing Valid Function Calls Still Work ===") 
++    test_valid_function_calls_still_work()
++    
++    print("\n=== Testing Method Calls Unaffected ===")
++    test_method_calls_unaffected()
++    
++    print("\n✓ All tests passed!")
+\ No newline at end of file
+diff --git a/issue.md b/issue.md
+new file mode 100644
+index 0000000..4c7fb9c
+--- /dev/null
++++ b/issue.md
+@@ -0,0 +1,2 @@
++### Require LINQ operator nodes to have at least one argument
++[This line](https://github.com/iris-hep/qastle/blob/4617415f0e79846cac4860411353fcb2ff0fca83/qastle/linq_util.py#L88) will throw an `IndexError` if a LINQ operator node has zero arguments. This is okay, but it would be a bit better to throw a more specific and descriptive `SyntaxError` before getting there.
+\ No newline at end of file
+diff --git a/qastle/linq_util.py b/qastle/linq_util.py
+index 1435d94..836f6f3 100644
+--- a/qastle/linq_util.py
++++ b/qastle/linq_util.py
+@@ -85,6 +85,8 @@ class InsertLINQNodesTransformer(ast.NodeTransformer):
+             function_name = node.func.id
+             if function_name not in linq_operator_names:
+                 return self.generic_visit(node)
++            if len(node.args) == 0:
++                raise SyntaxError(f'{function_name}() call must have at least one argument')
+             source = node.args[0]
+             args = node.args[1:]
+         else:
+diff --git a/reproduce_issue.py b/reproduce_issue.py
+new file mode 100644
+index 0000000..c07ce3f
+--- /dev/null
++++ b/reproduce_issue.py
+@@ -0,0 +1,69 @@
++#!/usr/bin/env python3
++"""
++Script to reproduce the IndexError issue with LINQ operator nodes having zero arguments
++when called using function syntax.
++"""
++
++import ast
++from qastle.linq_util import insert_linq_nodes
++
++def test_zero_argument_linq_calls():
++    """Test LINQ operators called with zero arguments using function syntax."""
++    
++    # List of LINQ operators to test
++    linq_operators = [
++        'Where',
++        'Select', 
++        'SelectMany',
++        'First',
++        'Aggregate',
++        'Count',
++        'Max',
++        'Min',
++        'Sum'
++    ]
++    
++    print("Testing LINQ operators with zero arguments (function call syntax)...")
++    
++    for operator in linq_operators:
++        test_case = f"{operator}()"
++        print(f"\nTesting: {test_case}")
++        try:
++            parsed_ast = ast.parse(test_case)
++            result = insert_linq_nodes(parsed_ast)
++            print(f"  Result: No error - this might be unexpected")
++        except IndexError as e:
++            print(f"  ERROR: IndexError occurred - {e}")
++            print(f"  This is the issue we need to fix!")
++        except SyntaxError as e:
++            print(f"  GOOD: SyntaxError occurred - {e}")
++        except Exception as e:
++            print(f"  OTHER ERROR: {type(e).__name__} - {e}")
++
++def test_method_syntax_for_comparison():
++    """Test that method syntax works correctly for comparison."""
++    
++    print("\n\nTesting LINQ operators with zero arguments (method call syntax)...")
++    
++    # Test some operators that should fail with proper SyntaxError
++    test_cases = [
++        'source.Select()',
++        'source.Where()',
++        'source.First()',
++        'source.Count()'
++    ]
++    
++    for test_case in test_cases:
++        print(f"\nTesting: {test_case}")
++        try:
++            parsed_ast = ast.parse(test_case)
++            result = insert_linq_nodes(parsed_ast)
++            print(f"  Result: No error - this might be unexpected")
++        except SyntaxError as e:
++            print(f"  GOOD: SyntaxError occurred - {e}")
++        except Exception as e:
++            print(f"  ERROR: {type(e).__name__} - {e}")
++
++if __name__ == "__main__":
++    test_zero_argument_linq_calls()
++    test_method_syntax_for_comparison()
+\ No newline at end of file
+diff --git a/test_fix_validation.py b/test_fix_validation.py
+new file mode 100644
+index 0000000..89b024d
+--- /dev/null
++++ b/test_fix_validation.py
+@@ -0,0 +1,77 @@
++#!/usr/bin/env python3
++"""
++Test to validate that the fix for zero-argument LINQ function calls works correctly.
++This test could be integrated into the main test suite.
++"""
++
++import ast
++import pytest
++from qastle.linq_util import insert_linq_nodes
++
++def test_zero_argument_linq_function_calls_raise_syntax_error():
++    """
++    Test that LINQ operators called as functions with zero arguments 
++    raise SyntaxError instead of IndexError.
++    """
++    linq_operators = [
++        'Where',
++        'Select', 
++        'SelectMany',
++        'First',
++        'Aggregate',
++        'Count',
++        'Max',
++        'Min',
++        'Sum'
++    ]
++    
++    for operator in linq_operators:
++        # Test function call syntax with zero arguments
++        with pytest.raises(SyntaxError) as exc_info:
++            insert_linq_nodes(ast.parse(f'{operator}()'))
++        
++        # Verify the error message is descriptive
++        assert f'{operator}() call must have at least one argument' in str(exc_info.value)
++
++def test_zero_argument_linq_method_calls_existing_behavior():
++    """
++    Test that LINQ operators called as methods with zero arguments
++    maintain their existing behavior (proper SyntaxError for operators that require arguments).
++    """
++    # Operators that should raise SyntaxError when called with zero arguments as methods
++    method_test_cases = [
++        ('the_source.Where()', 'Where() call must have exactly one argument'),
++        ('the_source.Select()', 'Select() call must have exactly one argument'),
++        ('the_source.SelectMany()', 'SelectMany() call must have exactly one argument'),
++    ]
++    
++    for test_call, expected_error_msg in method_test_cases:
++        with pytest.raises(SyntaxError) as exc_info:
++            insert_linq_nodes(ast.parse(test_call))
++        assert expected_error_msg in str(exc_info.value)
++
++def test_valid_linq_function_calls_still_work():
++    """
++    Test that valid LINQ function calls continue to work after the fix.
++    """
++    # Test cases that should work correctly
++    valid_cases = [
++        "Select(data_source, 'lambda x: x')",
++        "Where(data_source, 'lambda x: True')",
++        "First(data_source)",
++        "Count(data_source)",
++        "Max(data_source)",
++        "Min(data_source)", 
++        "Sum(data_source)",
++    ]
++    
++    for test_case in valid_cases:
++        # Should not raise any exception
++        result = insert_linq_nodes(ast.parse(test_case))
++        assert result is not None
++
++if __name__ == "__main__":
++    test_zero_argument_linq_function_calls_raise_syntax_error()
++    test_zero_argument_linq_method_calls_existing_behavior() 
++    test_valid_linq_function_calls_still_work()
++    print("All fix validation tests passed!")
+\ No newline at end of file

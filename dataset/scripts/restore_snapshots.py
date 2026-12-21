@@ -40,7 +40,7 @@ def sha256_file(path):
 def main():
     root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "dataset")
     selection_path = sys.argv[2] if len(sys.argv) > 2 else None
-    build = pathlib.Path(".rp-build")
+    build = pathlib.Path("/tmp/rp-build")
     build.mkdir(parents=True, exist_ok=True)
     if selection_path:
         entries = json.load(open(selection_path))["selected"]

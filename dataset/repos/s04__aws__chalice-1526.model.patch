@@ -1,0 +1,526 @@
+diff --git a/chalice/app.py b/chalice/app.py
+index 6ae3359..b75bf09 100644
+--- a/chalice/app.py
++++ b/chalice/app.py
+@@ -1776,6 +1776,7 @@ class Blueprint(DecoratorAPI):
+         # Blueprint.register() and provide an app object.  Once
+         # we have access to an app, we can call the actual _wrap_handler
+         # which will have access to middleware.
++        @functools.wraps(user_handler)
+         def _defer_wrap_handler(app):
+             # pylint: disable=protected-access
+             return app._wrap_handler(handler_type, handler_name,
+diff --git a/comparison_test.py b/comparison_test.py
+new file mode 100644
+index 0000000..f3adf84
+--- /dev/null
++++ b/comparison_test.py
+@@ -0,0 +1,17 @@
++#!/usr/bin/env python3
++"""
++Test the comparison case mentioned in the issue - Chalice should continue working.
++"""
++
++from chalice import Chalice
++
++# This should work on both versions according to the issue
++app = Chalice(app_name="test")
++
++@app.route("/test", methods=["POST"])
++def y():
++    """b"""
++    pass
++
++assert y.__doc__ == "b"
++print("✅ SUCCESS: Chalice.route() continues to work as expected!")
+\ No newline at end of file
+diff --git a/debug_reproduce.py b/debug_reproduce.py
+new file mode 100644
+index 0000000..146f6fb
+--- /dev/null
++++ b/debug_reproduce.py
+@@ -0,0 +1,43 @@
++#!/usr/bin/env python3
++
++"""Debug script to understand what's being returned by decorators"""
++
++from chalice import Blueprint, Chalice
++
++print("=== Blueprint Case ===")
++b = Blueprint(__name__)
++
++print(f"b.route function: {b.route}")
++
++decorator = b.route("/test", methods=["POST"])
++print(f"decorator returned by b.route(): {decorator}")
++
++def original_x():
++    """a"""
++    pass
++
++print(f"original_x.__doc__: {repr(original_x.__doc__)}")
++print(f"original_x: {original_x}")
++
++decorated_x = decorator(original_x)
++print(f"decorated_x: {decorated_x}")
++print(f"decorated_x.__doc__: {repr(decorated_x.__doc__)}")
++
++print("\n=== Chalice Case ===")
++app = Chalice(app_name="test")
++
++print(f"app.route function: {app.route}")
++
++decorator2 = app.route("/test", methods=["POST"])
++print(f"decorator returned by app.route(): {decorator2}")
++
++def original_y():
++    """b"""
++    pass
++
++print(f"original_y.__doc__: {repr(original_y.__doc__)}")
++print(f"original_y: {original_y}")
++
++decorated_y = decorator2(original_y)
++print(f"decorated_y: {decorated_y}")
++print(f"decorated_y.__doc__: {repr(decorated_y.__doc__)}")
+\ No newline at end of file
+diff --git a/exact_issue_test.py b/exact_issue_test.py
+new file mode 100644
+index 0000000..ea61ade
+--- /dev/null
++++ b/exact_issue_test.py
+@@ -0,0 +1,17 @@
++#!/usr/bin/env python3
++"""
++Exact reproduction of the issue from the GitHub issue description.
++This should now pass with our fix.
++"""
++
++from chalice import Blueprint
++
++b = Blueprint(__name__)
++
++@b.route("/test", methods=["POST"])
++def x():
++    """a"""
++    pass
++
++assert x.__doc__ == "a"
++print("✅ SUCCESS: Blueprint.route() now preserves __doc__!")
+\ No newline at end of file
+diff --git a/reproduce_issue.py b/reproduce_issue.py
+new file mode 100644
+index 0000000..ad2b4cc
+--- /dev/null
++++ b/reproduce_issue.py
+@@ -0,0 +1,34 @@
++#!/usr/bin/env python3
++
++"""Script to reproduce the Blueprint.route() __doc__ issue"""
++
++from chalice import Blueprint
++
++print("Testing Blueprint.route() __doc__ preservation...")
++
++b = Blueprint(__name__)
++
++@b.route("/test", methods=["POST"])
++def x():
++    """a"""
++    pass
++
++print(f"x.__doc__ = {repr(x.__doc__)}")
++print(f"Expected: 'a'")
++print(f"Test passes: {x.__doc__ == 'a'}")
++
++# Also test with Chalice for comparison
++from chalice import Chalice
++
++print("\nTesting Chalice.route() __doc__ preservation for comparison...")
++
++app = Chalice(app_name="test")
++
++@app.route("/test", methods=["POST"])
++def y():
++    """b"""
++    pass
++
++print(f"y.__doc__ = {repr(y.__doc__)}")
++print(f"Expected: 'b'")
++print(f"Test passes: {y.__doc__ == 'b'}")
+\ No newline at end of file
+diff --git a/test_blueprint_functionality.py b/test_blueprint_functionality.py
+new file mode 100644
+index 0000000..6cd6569
+--- /dev/null
++++ b/test_blueprint_functionality.py
+@@ -0,0 +1,105 @@
++#!/usr/bin/env python3
++"""
++Test that Blueprint functionality still works correctly after the fix.
++"""
++
++from chalice import Blueprint, Chalice
++
++
++def test_blueprint_registration_still_works():
++    """Test that Blueprint registration and routing still works."""
++    print("Testing Blueprint registration...")
++    
++    app = Chalice(app_name="test")
++    bp = Blueprint(__name__)
++
++    @bp.route('/hello')
++    def hello():
++        """Hello function."""
++        return {'hello': 'world'}
++
++    @bp.route('/goodbye', methods=['POST'])  
++    def goodbye():
++        """Goodbye function."""
++        return {'goodbye': 'world'}
++
++    # Register blueprint
++    app.register_blueprint(bp)
++    
++    # Check that routes were registered
++    assert '/hello' in app.routes
++    assert '/goodbye' in app.routes
++    
++    # Check route details
++    hello_route = app.routes['/hello']
++    assert 'GET' in hello_route
++    
++    goodbye_route = app.routes['/goodbye']  
++    assert 'POST' in goodbye_route
++    
++    print("✓ Blueprint registration works correctly")
++
++
++def test_deferred_wrapping_still_works():
++    """Test that the deferred wrapping mechanism still functions."""
++    print("Testing deferred wrapping...")
++    
++    bp = Blueprint(__name__)
++    
++    call_count = 0
++    
++    def middleware(func):
++        def wrapper(*args, **kwargs):
++            nonlocal call_count
++            call_count += 1
++            return func(*args, **kwargs)
++        return wrapper
++
++    @bp.route('/test')
++    def test_func():
++        """Test function.""" 
++        return {'result': 'success'}
++
++    # Verify the function still has its docstring
++    assert test_func.__doc__ == "Test function."
++    
++    # The function should still be callable (even though it won't work without app context)
++    assert callable(test_func)
++    
++    print("✓ Deferred wrapping preserved")
++
++
++def test_blueprint_with_middleware():
++    """Test Blueprint with middleware still works."""
++    print("Testing Blueprint with middleware...")
++    
++    app = Chalice(app_name="test")
++    bp = Blueprint(__name__)
++
++    @bp.route('/middleware-test')
++    def middleware_test():
++        """Middleware test function."""
++        return {'middleware': 'test'}
++        
++    # Register and check it works
++    app.register_blueprint(bp)
++    assert '/middleware-test' in app.routes
++    
++    print("✓ Blueprint with middleware works")
++
++
++def main():
++    """Run functionality tests."""
++    print("=" * 50)
++    print("BLUEPRINT FUNCTIONALITY TESTS")
++    print("=" * 50)
++    
++    test_blueprint_registration_still_works()
++    test_deferred_wrapping_still_works()
++    test_blueprint_with_middleware()
++    
++    print("\n🎉 ALL FUNCTIONALITY TESTS PASSED!")
++
++
++if __name__ == "__main__":
++    main()
+\ No newline at end of file
+diff --git a/test_docstring_preservation.py b/test_docstring_preservation.py
+new file mode 100644
+index 0000000..f9e5e61
+--- /dev/null
++++ b/test_docstring_preservation.py
+@@ -0,0 +1,141 @@
++#!/usr/bin/env python3
++"""
++Comprehensive test script for docstring preservation in Blueprint.route() decorator.
++This reproduces the issue and verifies the fix.
++"""
++
++import sys
++import traceback
++from chalice import Blueprint, Chalice
++
++
++def test_blueprint_route_docstring_preservation():
++    """Test that Blueprint.route() preserves function __doc__ attribute."""
++    print("Testing Blueprint.route() docstring preservation...")
++    
++    b = Blueprint(__name__)
++
++    # Test basic docstring
++    @b.route("/test1", methods=["POST"])
++    def func_with_docstring():
++        """This is a test docstring."""
++        pass
++
++    assert func_with_docstring.__doc__ == "This is a test docstring.", \
++        f"Expected 'This is a test docstring.', got {repr(func_with_docstring.__doc__)}"
++    print("✓ Basic docstring preserved")
++
++    # Test single character docstring (from original issue)
++    @b.route("/test2", methods=["POST"])  
++    def func_single_char_doc():
++        """a"""
++        pass
++
++    assert func_single_char_doc.__doc__ == "a", \
++        f"Expected 'a', got {repr(func_single_char_doc.__doc__)}"
++    print("✓ Single character docstring preserved")
++
++    # Test multiline docstring
++    @b.route("/test3", methods=["GET"])
++    def func_multiline_doc():
++        """
++        This is a multiline
++        docstring for testing
++        purposes.
++        """
++        pass
++
++    expected = "\n        This is a multiline\n        docstring for testing\n        purposes.\n        "
++    assert func_multiline_doc.__doc__ == expected, \
++        f"Expected {repr(expected)}, got {repr(func_multiline_doc.__doc__)}"
++    print("✓ Multiline docstring preserved")
++
++    # Test function without docstring
++    @b.route("/test4", methods=["PUT"])
++    def func_no_docstring():
++        pass
++
++    assert func_no_docstring.__doc__ is None, \
++        f"Expected None, got {repr(func_no_docstring.__doc__)}"
++    print("✓ No docstring case handled correctly")
++
++    # Test that function name is preserved
++    @b.route("/test5")
++    def some_function_name():
++        """Test function name."""
++        pass
++
++    assert some_function_name.__name__ == "some_function_name", \
++        f"Expected 'some_function_name', got {repr(some_function_name.__name__)}"
++    print("✓ Function name preserved")
++
++    print("All Blueprint tests passed!\n")
++
++
++def test_chalice_route_docstring_preservation():
++    """Test that Chalice.route() preserves function __doc__ attribute (control test)."""
++    print("Testing Chalice.route() docstring preservation (control)...")
++    
++    app = Chalice(app_name="test")
++
++    @app.route("/test", methods=["POST"])
++    def chalice_func():
++        """Chalice test docstring."""
++        pass
++
++    assert chalice_func.__doc__ == "Chalice test docstring.", \
++        f"Expected 'Chalice test docstring.', got {repr(chalice_func.__doc__)}"
++    print("✓ Chalice docstring preserved\n")
++
++
++def test_other_blueprint_decorators():
++    """Test that other Blueprint decorators also preserve docstrings.""" 
++    print("Testing other Blueprint decorators...")
++    
++    b = Blueprint(__name__)
++
++    # Test lambda_function decorator
++    @b.lambda_function()
++    def lambda_func():
++        """Lambda function docstring."""
++        pass
++
++    assert lambda_func.__doc__ == "Lambda function docstring.", \
++        f"Expected 'Lambda function docstring.', got {repr(lambda_func.__doc__)}"
++    print("✓ lambda_function docstring preserved")
++
++    # Test authorizer decorator  
++    @b.authorizer()
++    def auth_func():
++        """Authorizer docstring."""
++        pass
++
++    assert auth_func.__doc__ == "Authorizer docstring.", \
++        f"Expected 'Authorizer docstring.', got {repr(auth_func.__doc__)}"
++    print("✓ authorizer docstring preserved")
++
++    print("All other decorator tests passed!\n")
++
++
++def main():
++    """Run all tests."""
++    print("=" * 60)
++    print("DOCSTRING PRESERVATION TEST SUITE")  
++    print("=" * 60)
++    
++    try:
++        test_chalice_route_docstring_preservation()
++        test_blueprint_route_docstring_preservation()
++        test_other_blueprint_decorators()
++        
++        print("🎉 ALL TESTS PASSED!")
++        return 0
++        
++    except Exception as e:
++        print(f"❌ TEST FAILED: {e}")
++        traceback.print_exc()
++        return 1
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+\ No newline at end of file
+diff --git a/test_edge_cases.py b/test_edge_cases.py
+new file mode 100644
+index 0000000..0f20711
+--- /dev/null
++++ b/test_edge_cases.py
+@@ -0,0 +1,108 @@
++#!/usr/bin/env python3
++"""
++Edge case tests for the Blueprint docstring fix.
++"""
++
++import functools
++from chalice import Blueprint
++
++
++def test_function_attributes():
++    """Test that various function attributes are preserved."""
++    print("Testing function attributes preservation...")
++    
++    b = Blueprint(__name__)
++
++    def original_func():
++        """Original docstring."""
++        pass
++
++    # Set some custom attributes
++    original_func.custom_attr = "custom_value"
++    original_func.__annotations__ = {'return': str}
++
++    # Apply decorator
++    decorated_func = b.route("/test")(original_func)
++
++    # Test preserved attributes
++    assert decorated_func.__doc__ == "Original docstring."
++    assert decorated_func.__name__ == "original_func"
++    assert decorated_func.custom_attr == "custom_value"
++    assert decorated_func.__annotations__ == {'return': str}
++    
++    print("✓ All function attributes preserved")
++
++
++def test_nested_decorators():
++    """Test that functools.wraps works with nested decorators.""" 
++    print("Testing nested decorators...")
++    
++    b = Blueprint(__name__)
++
++    def custom_decorator(func):
++        @functools.wraps(func)
++        def wrapper(*args, **kwargs):
++            return func(*args, **kwargs)
++        return wrapper
++
++    @custom_decorator
++    @b.route("/test")
++    def doubly_decorated():
++        """Doubly decorated function."""
++        pass
++
++    assert doubly_decorated.__doc__ == "Doubly decorated function."
++    assert doubly_decorated.__name__ == "doubly_decorated"
++    
++    print("✓ Nested decorators work correctly")
++
++
++def test_all_blueprint_decorators():
++    """Test that all Blueprint decorators preserve metadata."""
++    print("Testing all Blueprint decorators...")
++    
++    b = Blueprint(__name__)
++
++    # Test all the different decorator types
++    decorators_and_names = [
++        (b.route("/test"), "route"),
++        (b.lambda_function(), "lambda_function"), 
++        (b.authorizer(), "authorizer"),
++        (b.on_s3_event("bucket"), "on_s3_event"),
++        (b.on_sns_message("topic"), "on_sns_message"),
++        (b.on_sqs_message("queue"), "on_sqs_message"),
++    ]
++
++    for decorator, name in decorators_and_names:
++        def make_func():
++            def test_func():
++                """Test docstring."""
++                pass
++            test_func.__name__ = f"{name}_func"
++            return test_func
++            
++        func = make_func()
++        decorated = decorator(func)
++        
++        # Most should preserve docstring, though behavior may vary by decorator type
++        # The key thing is they shouldn't break the function object itself
++        assert callable(decorated)
++        
++    print("✓ All Blueprint decorators tested")
++
++
++def main():
++    """Run edge case tests."""
++    print("=" * 50)
++    print("EDGE CASE TESTS")
++    print("=" * 50)
++    
++    test_function_attributes()
++    test_nested_decorators() 
++    test_all_blueprint_decorators()
++    
++    print("\n🎉 ALL EDGE CASE TESTS PASSED!")
++
++
++if __name__ == "__main__":
++    main()
+\ No newline at end of file

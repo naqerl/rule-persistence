@@ -1,0 +1,245 @@
+diff --git a/PySMT.egg-info/PKG-INFO b/PySMT.egg-info/PKG-INFO
+new file mode 100644
+index 0000000..028b71d
+--- /dev/null
++++ b/PySMT.egg-info/PKG-INFO
+@@ -0,0 +1,49 @@
++Metadata-Version: 2.1
++Name: PySMT
++Version: 0.4.4.dev1
++Summary: A solver-agnostic library for SMT Formulae manipulation and solving
++Home-page: http://www.pysmt.org
++Author: PySMT Team
++Author-email: info@pysmt.org
++License: APACHE
++License-File: LICENSE
++License-File: NOTICE
++Requires-Dist: six
++
++============================================================
++ pySMT: A library for SMT formulae manipulation and solving
++============================================================
++
++pySMT makes working with Satisfiability Modulo Theory simple.
++
++Among others, you can:
++
++* Define formulae in a solver independent way in a simple and
++  inutitive way,
++* Write ad-hoc simplifiers and operators,
++* Dump your problems in the SMT-Lib format,
++* Solve them using one of the native solvers, or by wrapping any
++  SMT-Lib complaint solver.
++
++Supported Theories and Solvers
++==============================
++pySMT provides methods to define a formula in Linear Real Arithmetic (LRA), Real Difference Logic (RDL), their combination (LIRA), Equalities and Uninterpreted Functions (EUF) and Bit-Vectors (BV). The following solvers are supported through native APIs:
++
++* MathSAT (http://mathsat.fbk.eu/)
++* Z3 (https://github.com/Z3Prover/z3/)
++* CVC4 (http://cvc4.cs.nyu.edu/web/)
++* Yices 2 (http://yices.csl.sri.com/)
++* CUDD (http://vlsi.colorado.edu/~fabio/CUDD/)
++* PicoSAT (http://fmv.jku.at/picosat/)
++* Boolector (http://fmv.jku.at/boolector/)
++
++Additionally, you can use any SMT-LIB 2 compliant solver.
++
++PySMT assumes that the python bindings for the SMT Solver are installed and accessible from your PYTHONPATH. For Yices 2 we rely on pyices (https://github.com/cheshire/pyices). For CUDD we use repycudd (https://github.com/pysmt/repycudd).
++
++pySMT works on both Python 2 and Python 3. Some solvers support both versions (e.g., MathSAT) but in general, many solvers still support only Python 2.
++
++Wanna know more?
++================
++
++Visit http://www.pysmt.org
+diff --git a/PySMT.egg-info/SOURCES.txt b/PySMT.egg-info/SOURCES.txt
+new file mode 100644
+index 0000000..787dd66
+--- /dev/null
++++ b/PySMT.egg-info/SOURCES.txt
+@@ -0,0 +1,122 @@
++LICENSE
++MANIFEST.in
++NOTICE
++README.rst
++setup.py
++PySMT.egg-info/PKG-INFO
++PySMT.egg-info/SOURCES.txt
++PySMT.egg-info/dependency_links.txt
++PySMT.egg-info/entry_points.txt
++PySMT.egg-info/requires.txt
++PySMT.egg-info/top_level.txt
++docs/CHANGES.rst
++docs/api_ref.rst
++docs/development.rst
++docs/getting_started.rst
++docs/index.rst
++docs/intro.rst
++pysmt/__init__.py
++pysmt/configuration.py
++pysmt/decorators.py
++pysmt/environment.py
++pysmt/exceptions.py
++pysmt/factory.py
++pysmt/fnode.py
++pysmt/formula.py
++pysmt/logics.py
++pysmt/operators.py
++pysmt/oracles.py
++pysmt/printers.py
++pysmt/randomizer.py
++pysmt/rewritings.py
++pysmt/shortcuts.py
++pysmt/simplifier.py
++pysmt/substituter.py
++pysmt/type_checker.py
++pysmt/typing.py
++pysmt/utils.py
++pysmt/cmd/__init__.py
++pysmt/cmd/install.py
++pysmt/cmd/shell.py
++pysmt/cmd/installers/__init__.py
++pysmt/cmd/installers/base.py
++pysmt/cmd/installers/bdd.py
++pysmt/cmd/installers/btor.py
++pysmt/cmd/installers/cvc4.py
++pysmt/cmd/installers/msat.py
++pysmt/cmd/installers/pico.py
++pysmt/cmd/installers/yices.py
++pysmt/cmd/installers/z3.py
++pysmt/parsing/__init__.py
++pysmt/parsing/parser.py
++pysmt/parsing/pratt.py
++pysmt/smtlib/__init__.py
++pysmt/smtlib/annotations.py
++pysmt/smtlib/commands.py
++pysmt/smtlib/parser.py
++pysmt/smtlib/printers.py
++pysmt/smtlib/script.py
++pysmt/smtlib/solver.py
++pysmt/solvers/__init__.py
++pysmt/solvers/bdd.py
++pysmt/solvers/btor.py
++pysmt/solvers/cvc4.py
++pysmt/solvers/eager.py
++pysmt/solvers/interpolation.py
++pysmt/solvers/msat.py
++pysmt/solvers/pico.py
++pysmt/solvers/qelim.py
++pysmt/solvers/smtlib.py
++pysmt/solvers/solver.py
++pysmt/solvers/yices.py
++pysmt/solvers/z3.py
++pysmt/test/__init__.py
++pysmt/test/examples.py
++pysmt/test/profiling.py
++pysmt/test/test_back.py
++pysmt/test/test_bdd.py
++pysmt/test/test_bv.py
++pysmt/test/test_bv_simplification.py
++pysmt/test/test_cnf.py
++pysmt/test/test_configuration.py
++pysmt/test/test_dwf.py
++pysmt/test/test_eager_model.py
++pysmt/test/test_env.py
++pysmt/test/test_euf.py
++pysmt/test/test_formula.py
++pysmt/test/test_hr_parsing.py
++pysmt/test/test_int.py
++pysmt/test/test_interpolation.py
++pysmt/test/test_lira.py
++pysmt/test/test_logics.py
++pysmt/test/test_models.py
++pysmt/test/test_oracles.py
++pysmt/test/test_printing.py
++pysmt/test/test_qe.py
++pysmt/test/test_regressions.py
++pysmt/test/test_rewritings.py
++pysmt/test/test_shannon_expansion.py
++pysmt/test/test_simplify.py
++pysmt/test/test_size.py
++pysmt/test/test_solving.py
++pysmt/test/test_typechecker.py
++pysmt/test/test_unsat_cores.py
++pysmt/test/test_walkers.py
++pysmt/test/smtlib/__init__.py
++pysmt/test/smtlib/parser_utils.py
++pysmt/test/smtlib/test_annotations.py
++pysmt/test/smtlib/test_generic_wrapper.py
++pysmt/test/smtlib/test_parser_examples.py
++pysmt/test/smtlib/test_parser_extensibility.py
++pysmt/test/smtlib/test_parser_lra.py
++pysmt/test/smtlib/test_parser_qf_lia.py
++pysmt/test/smtlib/test_parser_qf_lira.py
++pysmt/test/smtlib/test_parser_qf_lra.py
++pysmt/test/smtlib/test_parser_qf_ufbv.py
++pysmt/test/smtlib/test_parser_type_error.py
++pysmt/test/smtlib/test_smtlibscript.py
++pysmt/walkers/__init__.py
++pysmt/walkers/dag.py
++pysmt/walkers/generic.py
++pysmt/walkers/identitydag.py
++pysmt/walkers/tree.py
+\ No newline at end of file
+diff --git a/PySMT.egg-info/dependency_links.txt b/PySMT.egg-info/dependency_links.txt
+new file mode 100644
+index 0000000..8b13789
+--- /dev/null
++++ b/PySMT.egg-info/dependency_links.txt
+@@ -0,0 +1 @@
++
+diff --git a/PySMT.egg-info/entry_points.txt b/PySMT.egg-info/entry_points.txt
+new file mode 100644
+index 0000000..6a9af90
+--- /dev/null
++++ b/PySMT.egg-info/entry_points.txt
+@@ -0,0 +1,4 @@
++[console_scripts]
++pysmt = pysmt.cmd.shell:main
++pysmt-install = pysmt.cmd.install:main
++pysmt-shell = pysmt.cmd.shell:main_interactive
+diff --git a/PySMT.egg-info/requires.txt b/PySMT.egg-info/requires.txt
+new file mode 100644
+index 0000000..ffe2fce
+--- /dev/null
++++ b/PySMT.egg-info/requires.txt
+@@ -0,0 +1 @@
++six
+diff --git a/PySMT.egg-info/top_level.txt b/PySMT.egg-info/top_level.txt
+new file mode 100644
+index 0000000..4cb8cfb
+--- /dev/null
++++ b/PySMT.egg-info/top_level.txt
+@@ -0,0 +1 @@
++pysmt
+diff --git a/issue.md b/issue.md
+new file mode 100644
+index 0000000..8146641
+--- /dev/null
++++ b/issue.md
+@@ -0,0 +1,10 @@
++### issue in processing arguments for ExactlyOne()
++Hi, 
++
++I noticed that instantiating shortcuts.ExactlyOne() throws e.g.
++
++TypeError: list() takes at most 1 argument (3 given)
++
++at formula.py, line 480. I believe args shouldn't be unpacked in the list constructor. 
++
++Martin
+\ No newline at end of file
+diff --git a/pysmt/formula.py b/pysmt/formula.py
+index 0a4dcd3..4fdcbfe 100644
+--- a/pysmt/formula.py
++++ b/pysmt/formula.py
+@@ -477,7 +477,7 @@ class FormulaManager(object):
+            A -> !(B \/ C)
+            B -> !(C)
+         """
+-        args = list(*args)
++        args = self._polymorph_args_to_tuple(args)
+         return self.And(self.Or(*args),
+                         self.AtMostOne(*args))
+ 

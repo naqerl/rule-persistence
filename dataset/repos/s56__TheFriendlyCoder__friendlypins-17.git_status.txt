@@ -1,0 +1,2 @@
+ M src/friendlypins/board.py
+ M src/friendlypins/pin.py

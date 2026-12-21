@@ -1,1 +1,0 @@
- M webauthn/helpers/structs.py

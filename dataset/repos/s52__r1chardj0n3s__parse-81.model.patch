@@ -1,0 +1,27 @@
+diff --git a/issue.md b/issue.md
+new file mode 100644
+index 0000000..c1d9f58
+--- /dev/null
++++ b/issue.md
+@@ -0,0 +1,7 @@
++### Unmatched brace can still result in a match
++Certain patterns can still result in a match even when there are unmatched braces. For example:
++```
++>>> parse("{who.txt", "hello")
++<Result () {'who.tx': 'hello'}>
++```
++Even though there is no closing `}`, `parse` assumes the final character is the closing brace and matches the pattern accordingly. In this case, I'd expect `parse` to return `None` since there is no direct match.
+\ No newline at end of file
+diff --git a/parse.py b/parse.py
+index b5d543f..9e1c915 100644
+--- a/parse.py
++++ b/parse.py
+@@ -885,7 +885,7 @@ class Parser(object):
+                 e.append(r'\{')
+             elif part == '}}':
+                 e.append(r'\}')
+-            elif part[0] == '{':
++            elif PARSE_RE.fullmatch(part):
+                 # this will be a braces-delimited field to handle
+                 e.append(self._handle_field(part))
+             else:

@@ -1,0 +1,406 @@
+diff --git a/comprehensive_test.py b/comprehensive_test.py
+new file mode 100644
+index 0000000..7dbc177
+--- /dev/null
++++ b/comprehensive_test.py
+@@ -0,0 +1,213 @@
++#!/usr/bin/env python3
++"""
++Comprehensive test script to verify the fix for AttributeError issue.
++"""
++
++import sys
++import os
++sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'python3'))
++
++from raygun4py import raygunmsgs
++
++def test_basic_method_chaining():
++    """Test basic method chaining works."""
++    print("1. Testing basic method chaining...")
++    
++    http_request = {
++        'hostName': 'testserver',
++        'httpMethod': 'GET',
++        'url': '/test',
++    }
++    
++    try:
++        builder = raygunmsgs.RaygunMessageBuilder().new()
++        result = builder.set_machine_name('test-host') \
++                      .set_version('1.0.0') \
++                      .set_client_details() \
++                      .set_request_details(http_request) \
++                      .set_user({'identifier': 'test-user'}) \
++                      .build()
++        
++        assert result.details['machineName'] == 'test-host'
++        assert result.details['version'] == '1.0.0'
++        assert 'client' in result.details
++        assert 'request' in result.details
++        assert result.details['request']['hostName'] == 'testserver'
++        assert result.details['user']['identifier'] == 'test-user'
++        
++        print("   SUCCESS: Basic method chaining works correctly!")
++        return True
++        
++    except Exception as e:
++        print(f"   ERROR: {e}")
++        return False
++
++def test_none_request():
++    """Test None request handling."""
++    print("2. Testing None request handling...")
++    
++    try:
++        builder = raygunmsgs.RaygunMessageBuilder().new()
++        result = builder.set_request_details(None) \
++                      .set_user({'identifier': 'test-user'}) \
++                      .build()
++        
++        # Should not have request details when None is passed
++        assert 'request' not in result.details or result.details.get('request') is None
++        assert result.details['user']['identifier'] == 'test-user'
++        
++        print("   SUCCESS: None request handled correctly!")
++        return True
++        
++    except Exception as e:
++        print(f"   ERROR: {e}")
++        return False
++
++def test_empty_dict_request():
++    """Test empty dict request handling."""
++    print("3. Testing empty dict request handling...")
++    
++    try:
++        builder = raygunmsgs.RaygunMessageBuilder().new()
++        result = builder.set_request_details({}) \
++                      .set_user({'identifier': 'test-user'}) \
++                      .build()
++        
++        # Empty dict may not create request details (implementation dependent)
++        # But the chaining should work regardless
++        assert result.details['user']['identifier'] == 'test-user'
++        
++        print("   SUCCESS: Empty dict request handled correctly!")
++        return True
++        
++    except Exception as e:
++        print(f"   ERROR: {e}")
++        return False
++
++def test_complex_request():
++    """Test complex request with various fields."""
++    print("4. Testing complex request handling...")
++    
++    http_request = {
++        'form': {'field1': 'value1'},
++        'headers': {
++            'Content-Type': 'application/json',
++            'User-Agent': 'Test Agent'
++        },
++        'hostName': 'api.example.com',
++        'httpMethod': 'POST',
++        'ipAddress': '192.168.1.1',
++        'queryString': 'param1=value1&param2=value2',
++        'url': '/api/v1/users',
++        'rawData': '{"test": "data"}'
++    }
++    
++    try:
++        builder = raygunmsgs.RaygunMessageBuilder().new()
++        result = builder.set_request_details(http_request) \
++                      .set_user({'identifier': 'complex-user'}) \
++                      .set_tags(['api', 'users']) \
++                      .build()
++        
++        assert result.details['request']['hostName'] == 'api.example.com'
++        assert result.details['request']['httpMethod'] == 'POST'
++        assert result.details['user']['identifier'] == 'complex-user'
++        assert 'tags' in result.details
++        
++        print("   SUCCESS: Complex request handled correctly!")
++        return True
++        
++    except Exception as e:
++        print(f"   ERROR: {e}")
++        return False
++
++def test_return_self_consistency():
++    """Test that set_request_details returns self consistently."""
++    print("5. Testing return self consistency...")
++    
++    try:
++        builder = raygunmsgs.RaygunMessageBuilder().new()
++        
++        # Test return value when request is None
++        result1 = builder.set_request_details(None)
++        assert result1 is builder, "set_request_details(None) should return self"
++        
++        # Test return value when request is provided
++        result2 = builder.set_request_details({'hostName': 'test'})
++        assert result2 is builder, "set_request_details(dict) should return self"
++        
++        print("   SUCCESS: Return self consistency verified!")
++        return True
++        
++    except Exception as e:
++        print(f"   ERROR: {e}")
++        return False
++
++def test_original_stacktrace_scenario():
++    """Test the exact scenario from the original stacktrace."""
++    print("6. Testing original stacktrace scenario...")
++    
++    # Recreate the exact scenario from the issue
++    http_request = {
++        'form': {}, 
++        'headers': {
++            'CONTENT_TYPE': 'application/octet-stream', 
++            'HTTP_COOKIE': '', 
++            'PATH_INFO': '/', 
++            'QUERY_STRING': ''
++        }, 
++        'hostName': 'testserver', 
++        'httpMethod': 'GET'
++    }
++    
++    try:
++        # This mimics the exact chain from raygunprovider.py lines 120-126
++        message = raygunmsgs.RaygunMessageBuilder().new() \
++            .set_machine_name('test-host') \
++            .set_version('1.0.0') \
++            .set_client_details() \
++            .set_exception_details(None) \
++            .set_environment_details({}) \
++            .set_tags(['django-novars']) \
++            .set_customdata(None) \
++            .set_request_details(http_request) \
++            .set_user({'identifier': 'test'}) \
++            .build()
++            
++        print("   SUCCESS: Original stacktrace scenario works!")
++        return True
++        
++    except Exception as e:
++        print(f"   ERROR: {e}")
++        return False
++
++if __name__ == "__main__":
++    print("Comprehensive testing of the AttributeError fix...")
++    print("=" * 60)
++    
++    tests = [
++        test_basic_method_chaining,
++        test_none_request,
++        test_empty_dict_request,
++        test_complex_request,
++        test_return_self_consistency,
++        test_original_stacktrace_scenario
++    ]
++    
++    passed = 0
++    total = len(tests)
++    
++    for test in tests:
++        if test():
++            passed += 1
++        print()
++    
++    print("=" * 60)
++    print(f"RESULTS: {passed}/{total} tests passed")
++    
++    if passed == total:
++        print("ALL TESTS PASSED - Fix is working correctly!")
++        sys.exit(0)
++    else:
++        print("SOME TESTS FAILED - Fix needs review!")
++        sys.exit(1)
+\ No newline at end of file
+diff --git a/debug_test.py b/debug_test.py
+new file mode 100644
+index 0000000..c7ab96c
+--- /dev/null
++++ b/debug_test.py
+@@ -0,0 +1,32 @@
++#!/usr/bin/env python3
++import sys
++import os
++sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'python3'))
++
++from raygun4py import raygunmsgs
++
++def test_empty_dict_request():
++    """Debug empty dict request handling."""
++    print("Testing empty dict request handling...")
++    
++    try:
++        builder = raygunmsgs.RaygunMessageBuilder().new()
++        result = builder.set_request_details({}) \
++                      .set_user({'identifier': 'test-user'}) \
++                      .build()
++        
++        print("Result details:", result.details.keys())
++        if 'request' in result.details:
++            print("Request details:", result.details['request'])
++        else:
++            print("No request details found")
++            
++        print("User details:", result.details.get('user'))
++        
++    except Exception as e:
++        import traceback
++        print(f"ERROR: {e}")
++        traceback.print_exc()
++
++if __name__ == "__main__":
++    test_empty_dict_request()
+\ No newline at end of file
+diff --git a/issue.md b/issue.md
+new file mode 100644
+index 0000000..55f3014
+--- /dev/null
++++ b/issue.md
+@@ -0,0 +1,33 @@
++### AttributeError: 'NoneType' object has no attribute 'set_user'
++Recently upgraded from 3.1.6 to 4.1.0 and it looks like `RaygunMessageBuilder.set_request_details` is returning `None` in some situations, causing exception sending to fail with an `AttributeError: 'NoneType' object has no attribute 'set_user'`
++
++https://github.com/MindscapeHQ/raygun4py/blob/v4.1.0/python3/raygun4py/raygunprovider.py#L124-L125
++https://github.com/MindscapeHQ/raygun4py/blob/v4.1.0/python3/raygun4py/raygunmsgs.py#L92-L97
++
++Stacktrace:
++```py
++/usr/local/lib/python3.6/site-packages/raygun4py/raygunprovider.py:96: in send_exception
++    message = self._create_message(errorMessage, tags, custom_data, http_request, extra_environment_data)
++_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
++
++self = <raygun4py.raygunprovider.RaygunSender object at 0x7f6dbbbf0320>, raygunExceptionMessage = <raygun4py.raygunmsgs.RaygunErrorMessage object at 0x7f6dbbbccf60>
++tags = ['django-novars'], user_custom_data = None
++http_request = {'form': {}, 'headers': {'CONTENT_TYPE': 'application/octet-stream', 'HTTP_COOKIE': '', 'PATH_INFO': '/', 'QUERY_STRING': '', ...}, 'hostName': 'testserver', 'httpMethod': 'GET', ...}
++extra_environment_data = {'frameworkVersion': '2.1.2'}
++
++    def _create_message(self, raygunExceptionMessage, tags, user_custom_data, http_request, extra_environment_data):
++        return raygunmsgs.RaygunMessageBuilder().new() \
++            .set_machine_name(socket.gethostname()) \
++            .set_version(self.userversion) \
++            .set_client_details() \
++            .set_exception_details(raygunExceptionMessage) \
++            .set_environment_details(extra_environment_data) \
++            .set_tags(tags) \
++            .set_customdata(user_custom_data) \
++>           .set_request_details(http_request) \
++            .set_user(self.user) \
++            .build()
++E       AttributeError: 'NoneType' object has no attribute 'set_user'
++
++/usr/local/lib/python3.6/site-packages/raygun4py/raygunprovider.py:124: AttributeError
++```
+\ No newline at end of file
+diff --git a/python3/raygun4py/raygunmsgs.py b/python3/raygun4py/raygunmsgs.py
+index c419558..2565336 100644
+--- a/python3/raygun4py/raygunmsgs.py
++++ b/python3/raygun4py/raygunmsgs.py
+@@ -96,6 +96,7 @@ class RaygunMessageBuilder(object):
+ 
+         rg_request_details = http_utilities.build_wsgi_compliant_request(request)
+         self.raygunMessage.details['request'] = rg_request_details
++        return self
+ 
+ 
+     def set_version(self, version):
+diff --git a/reproduce_issue.py b/reproduce_issue.py
+new file mode 100644
+index 0000000..780865e
+--- /dev/null
++++ b/reproduce_issue.py
+@@ -0,0 +1,88 @@
++#!/usr/bin/env python3
++"""
++Script to reproduce the AttributeError: 'NoneType' object has no attribute 'set_user' issue.
++"""
++
++import sys
++import os
++sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'python3'))
++
++from raygun4py import raygunmsgs
++
++def test_method_chaining_issue():
++    """Test that reproduces the method chaining issue."""
++    print("Testing method chaining with set_request_details...")
++    
++    # Create a sample request similar to what would come from Django/Werkzeug
++    http_request = {
++        'form': {},
++        'headers': {
++            'CONTENT_TYPE': 'application/octet-stream',
++            'HTTP_COOKIE': '',
++            'PATH_INFO': '/',
++            'QUERY_STRING': '',
++        },
++        'hostName': 'testserver',
++        'httpMethod': 'GET',
++    }
++    
++    try:
++        # This should work - method chaining pattern from raygunprovider.py
++        builder = raygunmsgs.RaygunMessageBuilder().new()
++        result = builder.set_machine_name('test-host') \
++                      .set_version('1.0.0') \
++                      .set_client_details() \
++                      .set_request_details(http_request) \
++                      .set_user({'identifier': 'test-user'}) \
++                      .build()
++        
++        print("SUCCESS: Method chaining worked correctly!")
++        print(f"Request details in message: {'request' in result.details}")
++        return True
++        
++    except AttributeError as e:
++        print(f"ERROR: {e}")
++        print("This confirms the bug - set_request_details() is returning None instead of self")
++        return False
++    except Exception as e:
++        print(f"UNEXPECTED ERROR: {e}")
++        return False
++
++def test_edge_cases():
++    """Test edge cases for set_request_details."""
++    print("\nTesting edge cases...")
++    
++    # Test with None request (should work)
++    try:
++        builder = raygunmsgs.RaygunMessageBuilder().new()
++        result = builder.set_request_details(None).set_user({'identifier': 'test'})
++        print("SUCCESS: None request handled correctly")
++    except Exception as e:
++        print(f"ERROR with None request: {e}")
++        return False
++    
++    # Test with empty dict request
++    try:
++        builder = raygunmsgs.RaygunMessageBuilder().new()
++        result = builder.set_request_details({}).set_user({'identifier': 'test'})
++        print("SUCCESS: Empty dict request handled correctly")
++    except Exception as e:
++        print(f"ERROR with empty dict request: {e}")
++        return False
++        
++    return True
++
++if __name__ == "__main__":
++    print("Reproducing the AttributeError issue...")
++    print("=" * 50)
++    
++    success = test_method_chaining_issue()
++    edge_success = test_edge_cases()
++    
++    print("\n" + "=" * 50)
++    if success and edge_success:
++        print("ALL TESTS PASSED - Issue is fixed!")
++        sys.exit(0)
++    else:
++        print("TESTS FAILED - Issue reproduced!")
++        sys.exit(1)
+\ No newline at end of file

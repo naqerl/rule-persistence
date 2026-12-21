@@ -1,0 +1,4 @@
+ M pypinfo/core.py
+?? comprehensive_test.py
+?? issue.md
+?? reproduce_issue.py

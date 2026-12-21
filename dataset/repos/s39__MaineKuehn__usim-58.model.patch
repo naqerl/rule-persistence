@@ -1,0 +1,25 @@
+diff --git a/usim/__init__.py b/usim/__init__.py
+index 61f1cf6..8d95ec4 100644
+--- a/usim/__init__.py
++++ b/usim/__init__.py
+@@ -8,6 +8,10 @@ from ._primitives.locks import Lock
+ from ._primitives.context import until, Scope, VolatileTaskClosed
+ from ._primitives.task import TaskCancelled, TaskState, TaskClosed
+ from ._primitives.concurrent_exception import Concurrent
++# Import basics functionality to flatten namespace
++from ._basics.streams import Channel, Queue, StreamClosed
++from ._basics.tracked import Tracked
++from ._basics.resource import Capacities, Resources, ResourcesUnavailable
+ 
+ 
+ __all__ = [
+@@ -16,6 +20,9 @@ __all__ = [
+     'until', 'Scope', 'TaskCancelled', 'VolatileTaskClosed', 'TaskClosed', 'TaskState',
+     'Flag', 'Lock',
+     'Concurrent',
++    # Basics functionality
++    'Channel', 'Queue', 'StreamClosed',
++    'Tracked', 'Capacities', 'Resources', 'ResourcesUnavailable',
+ ]
+ 
+ 

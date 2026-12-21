@@ -1,0 +1,403 @@
+diff --git a/canopen/nmt.py b/canopen/nmt.py
+index 401ad15..98385a7 100644
+--- a/canopen/nmt.py
++++ b/canopen/nmt.py
+@@ -89,7 +89,7 @@ class NmtBase:
+         if self._state in NMT_STATES:
+             return NMT_STATES[self._state]
+         else:
+-            return self._state
++            return f"UNKNOWN STATE '{self._state}'"
+ 
+     @state.setter
+     def state(self, new_state: str):
+@@ -122,6 +122,11 @@ class NmtMaster(NmtBase):
+             logger.debug("Received heartbeat can-id %d, state is %d", can_id, new_state)
+             for callback in self._callbacks:
+                 callback(new_state)
++            if new_state not in NMT_STATES:
++                logger.warning(
++                    "Received heartbeat can-id %d with invalid state %d",
++                    can_id, new_state
++                )
+             if new_state == 0:
+                 # Boot-up, will go to PRE-OPERATIONAL automatically
+                 self._state = 127
+diff --git a/final_verification.py b/final_verification.py
+new file mode 100644
+index 0000000..b58ee15
+--- /dev/null
++++ b/final_verification.py
+@@ -0,0 +1,82 @@
++#!/usr/bin/env python3
++"""
++Final verification that the issue has been completely resolved.
++"""
++
++import canopen
++from canopen.nmt import NmtMaster
++
++def main():
++    print("=== Final Verification of Issue Resolution ===")
++    
++    # Test the exact scenario from the issue
++    nmt = NmtMaster(2)
++    
++    # Before fix: this would cause state to return int
++    # After fix: this should always return str
++    
++    print(f"Initial state type: {type(nmt.state)}")
++    print(f"Initial state value: {nmt.state}")
++    
++    # Simulate the problematic code path
++    # This mimics what happens in NmtMaster.on_heartbeat with invalid state
++    nmt._state = 75  # Invalid state not in NMT_STATES
++    
++    result = nmt.state
++    result_type = type(result)
++    
++    print(f"After setting _state=75:")
++    print(f"  state value: {result}")
++    print(f"  state type: {result_type}")
++    
++    # Verify the fix
++    success = True
++    
++    if not isinstance(result, str):
++        print("❌ FAIL: state did not return str")
++        success = False
++    else:
++        print("✅ PASS: state returned str")
++        
++    if result != "UNKNOWN STATE '75'":
++        print(f"❌ FAIL: unexpected result format: {result}")
++        success = False
++    else:
++        print("✅ PASS: correct unknown state format")
++        
++    # Test that valid states still work
++    nmt._state = 5  # OPERATIONAL
++    operational_result = nmt.state
++    if operational_result != "OPERATIONAL":
++        print(f"❌ FAIL: valid state broken: {operational_result}")
++        success = False
++    else:
++        print("✅ PASS: valid states still work")
++        
++    # Test type consistency across many values
++    print("\nTesting type consistency...")
++    for test_value in [0, 1, 4, 5, 127, 200, -1, 999]:
++        nmt._state = test_value
++        test_result = nmt.state
++        if not isinstance(test_result, str):
++            print(f"❌ FAIL: _state={test_value} returned {type(test_result)}")
++            success = False
++            break
++    else:
++        print("✅ PASS: All tested values returned str")
++        
++    print(f"\n=== FINAL RESULT ===")
++    if success:
++        print("🎉 SUCCESS: Issue has been completely resolved!")
++        print("   • NmtBase.state always returns str")
++        print("   • Unknown states are formatted appropriately") 
++        print("   • Valid states work correctly")
++        print("   • Type consistency maintained")
++    else:
++        print("❌ FAILURE: Issue not fully resolved")
++        
++    return success
++
++if __name__ == "__main__":
++    success = main()
++    exit(0 if success else 1)
+\ No newline at end of file
+diff --git a/reproduce_issue.py b/reproduce_issue.py
+new file mode 100644
+index 0000000..d8fa46e
+--- /dev/null
++++ b/reproduce_issue.py
+@@ -0,0 +1,88 @@
++#!/usr/bin/env python3
++"""
++Script to reproduce the NmtBase.state issue where it can return an int instead of str.
++"""
++
++import canopen
++from canopen.nmt import NmtMaster
++
++def test_current_behavior():
++    """Test the current behavior that causes the issue."""
++    print("=== Testing Current Behavior ===")
++    
++    # Create an NmtMaster instance
++    nmt = NmtMaster(2)
++    
++    # Simulate receiving a heartbeat with an unknown state
++    # 0xCB = 203 decimal, after masking with 0x7F becomes 75
++    # 75 is not in NMT_STATES, so this should demonstrate the issue
++    
++    print(f"Initial state: {nmt.state} (type: {type(nmt.state)})")
++    print(f"Initial _state: {nmt._state}")
++    
++    # Call on_heartbeat with unknown state 75 (0xCB & 0x7F)
++    can_id = 0x702  # Heartbeat for node 2
++    data = bytes([0xCB])  # 203 decimal
++    timestamp = 1234567890.0
++    
++    print(f"\nCalling on_heartbeat with data {data.hex()} (value: {data[0]}, masked: {data[0] & 0x7F})")
++    nmt.on_heartbeat(can_id, data, timestamp)
++    
++    print(f"After on_heartbeat:")
++    print(f"  _state: {nmt._state} (type: {type(nmt._state)})")
++    print(f"  state: {nmt.state} (type: {type(nmt.state)})")
++    
++    # Check if state returns a string or int
++    if isinstance(nmt.state, int):
++        print("❌ ISSUE CONFIRMED: NmtBase.state returned an int instead of str!")
++        return True
++    elif isinstance(nmt.state, str):
++        print("✅ NmtBase.state correctly returned a str")
++        return False
++    else:
++        print(f"❓ Unexpected type: {type(nmt.state)}")
++        return True
++
++def test_valid_states():
++    """Test that valid states work correctly."""
++    print("\n=== Testing Valid States ===")
++    
++    nmt = NmtMaster(2)
++    
++    # Test with valid state values
++    valid_states = [0, 4, 5, 127]  # From NMT_STATES
++    
++    for state_code in valid_states:
++        # Reset to known state
++        nmt._state = 0
++        
++        # Simulate heartbeat with valid state
++        data = bytes([state_code])
++        nmt.on_heartbeat(0x702, data, 1234567890.0)
++        
++        print(f"State code {state_code}: _state={nmt._state}, state={nmt.state} (type: {type(nmt.state)})")
++        
++        if not isinstance(nmt.state, str):
++            print(f"❌ Valid state {state_code} returned non-string: {type(nmt.state)}")
++            return False
++            
++    print("✅ All valid states returned strings correctly")
++    return True
++
++if __name__ == "__main__":
++    print("Reproducing NmtBase.state issue...")
++    
++    # Test current problematic behavior
++    issue_found = test_current_behavior()
++    
++    # Test that valid states work
++    valid_works = test_valid_states()
++    
++    print(f"\n=== Summary ===")
++    print(f"Issue reproduced: {issue_found}")
++    print(f"Valid states work: {valid_works}")
++    
++    if issue_found:
++        print("🔧 Issue confirmed - NmtBase.state can return int instead of str")
++    else:
++        print("✅ No issue found - behavior is correct")
+\ No newline at end of file
+diff --git a/test/test_nmt.py b/test/test_nmt.py
+index c24e8d9..ac1cfdd 100644
+--- a/test/test_nmt.py
++++ b/test/test_nmt.py
+@@ -88,7 +88,6 @@ class TestNmtMaster(unittest.TestCase):
+         state = self.node.nmt.wait_for_heartbeat(self.TIMEOUT)
+         self.assertEqual(state, "PRE-OPERATIONAL")
+ 
+-    @unittest.expectedFailure
+     def test_nmt_master_on_heartbeat_unknown_state(self):
+         task = self.net.send_periodic(self.COB_ID, [0xcb], self.PERIOD)
+         self.addCleanup(task.stop)
+diff --git a/test_fix.py b/test_fix.py
+new file mode 100644
+index 0000000..1f6be01
+--- /dev/null
++++ b/test_fix.py
+@@ -0,0 +1,106 @@
++#!/usr/bin/env python3
++"""
++Comprehensive test script to verify the fix for NmtBase.state issue.
++"""
++
++import canopen
++from canopen.nmt import NmtMaster, NMT_STATES
++
++def test_edge_cases():
++    """Test various edge cases for the state property."""
++    print("=== Testing Edge Cases ===")
++    
++    nmt = NmtMaster(2)
++    
++    # Test all valid states from NMT_STATES
++    print("Testing valid states:")
++    for state_code, state_name in NMT_STATES.items():
++        nmt._state = state_code
++        result = nmt.state
++        print(f"  {state_code} -> {result} (type: {type(result)})")
++        assert isinstance(result, str), f"Expected str for state {state_code}, got {type(result)}"
++        assert result == state_name, f"Expected {state_name}, got {result}"
++    
++    # Test unknown states
++    print("\nTesting unknown states:")
++    unknown_states = [-1, 1, 2, 3, 6, 7, 75, 100, 255]
++    for unknown_state in unknown_states:
++        nmt._state = unknown_state
++        result = nmt.state
++        print(f"  {unknown_state} -> {result} (type: {type(result)})")
++        assert isinstance(result, str), f"Expected str for unknown state {unknown_state}, got {type(result)}"
++        assert result == f"UNKNOWN STATE '{unknown_state}'", f"Unexpected format for unknown state"
++    
++    print("✅ All edge cases passed")
++
++def test_heartbeat_scenarios():
++    """Test various heartbeat scenarios.""" 
++    print("\n=== Testing Heartbeat Scenarios ===")
++    
++    nmt = NmtMaster(2)
++    
++    # Test boot-up scenario (state 0)
++    print("Testing boot-up (state 0):")
++    nmt.on_heartbeat(0x702, bytes([0]), 1234567890.0)
++    result = nmt.state
++    print(f"  Boot-up -> {result} (type: {type(result)})")
++    assert isinstance(result, str), "Boot-up should return str"
++    assert result == "PRE-OPERATIONAL", f"Expected PRE-OPERATIONAL, got {result}"
++    
++    # Test valid heartbeat states
++    print("Testing valid heartbeat states:")
++    for state_code in [4, 5, 127]:  # STOPPED, OPERATIONAL, PRE-OPERATIONAL
++        data = bytes([state_code])
++        nmt.on_heartbeat(0x702, data, 1234567890.0)
++        result = nmt.state
++        expected = NMT_STATES[state_code]
++        print(f"  {state_code} -> {result} (type: {type(result)})")
++        assert isinstance(result, str), f"Heartbeat state {state_code} should return str"
++        assert result == expected, f"Expected {expected}, got {result}"
++    
++    # Test invalid heartbeat state
++    print("Testing invalid heartbeat state (0xCB = 203 -> 75):")
++    nmt.on_heartbeat(0x702, bytes([0xCB]), 1234567890.0)
++    result = nmt.state
++    print(f"  0xCB -> {result} (type: {type(result)})")
++    assert isinstance(result, str), "Invalid heartbeat state should return str"
++    assert result == "UNKNOWN STATE '75'", f"Expected UNKNOWN STATE '75', got {result}"
++    
++    print("✅ All heartbeat scenarios passed")
++
++def test_type_consistency():
++    """Test that state property always returns the same type."""
++    print("\n=== Testing Type Consistency ===")
++    
++    nmt = NmtMaster(2)
++    
++    # Test many different _state values
++    test_values = list(range(-10, 260))  # Wide range including negative and large values
++    
++    for value in test_values:
++        nmt._state = value
++        result = nmt.state
++        if not isinstance(result, str):
++            print(f"❌ FAIL: _state={value} produced result={result} with type {type(result)}")
++            return False
++    
++    print(f"✅ All {len(test_values)} test values returned str type")
++    return True
++
++if __name__ == "__main__":
++    print("Testing NmtBase.state fix...")
++    
++    try:
++        test_edge_cases()
++        test_heartbeat_scenarios() 
++        consistent = test_type_consistency()
++        
++        if consistent:
++            print("\n🎉 ALL TESTS PASSED - Fix is working correctly!")
++        else:
++            print("\n❌ Some tests failed")
++            
++    except Exception as e:
++        print(f"\n💥 ERROR during testing: {e}")
++        import traceback
++        traceback.print_exc()
+\ No newline at end of file
+diff --git a/test_logging.py b/test_logging.py
+new file mode 100644
+index 0000000..1d7a09e
+--- /dev/null
++++ b/test_logging.py
+@@ -0,0 +1,62 @@
++#!/usr/bin/env python3
++"""
++Test script to verify that logging works correctly for invalid states.
++"""
++
++import logging
++import io
++import sys
++import canopen
++from canopen.nmt import NmtMaster
++
++def test_logging():
++    """Test that invalid states produce appropriate log messages."""
++    print("=== Testing Logging for Invalid States ===")
++    
++    # Set up logging capture
++    log_stream = io.StringIO()
++    handler = logging.StreamHandler(log_stream)
++    logger = logging.getLogger('canopen.nmt')
++    logger.setLevel(logging.WARNING)
++    logger.addHandler(handler)
++    
++    try:
++        nmt = NmtMaster(2)
++        
++        # Test invalid state through on_heartbeat
++        print("Testing invalid heartbeat state logging...")
++        nmt.on_heartbeat(0x702, bytes([0xCB]), 1234567890.0)  # 0xCB = 203 -> 75 (invalid)
++        
++        # Get the log output
++        log_output = log_stream.getvalue()
++        print(f"Log output: {repr(log_output)}")
++        
++        if "invalid state 75" in log_output:
++            print("✅ Invalid state correctly logged")
++        else:
++            print("❌ Invalid state logging not found")
++            return False
++            
++        # Verify state still works correctly
++        result = nmt.state
++        if result == "UNKNOWN STATE '75'":
++            print("✅ State correctly returned formatted string")
++        else:
++            print(f"❌ Unexpected state result: {result}")
++            return False
++            
++    finally:
++        logger.removeHandler(handler)
++    
++    return True
++
++if __name__ == "__main__":
++    print("Testing logging behavior...")
++    
++    success = test_logging()
++    
++    if success:
++        print("\n🎉 Logging test passed!")
++    else:
++        print("\n❌ Logging test failed!")
++        sys.exit(1)
+\ No newline at end of file

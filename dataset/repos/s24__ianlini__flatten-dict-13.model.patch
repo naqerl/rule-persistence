@@ -1,0 +1,84 @@
+diff --git a/flatten_dict/flatten_dict.py b/flatten_dict/flatten_dict.py
+index 63a11e0..92a611b 100644
+--- a/flatten_dict/flatten_dict.py
++++ b/flatten_dict/flatten_dict.py
+@@ -2,18 +2,22 @@ from collections import Mapping
+ 
+ import six
+ 
+-from .reducer import tuple_reducer, path_reducer
+-from .splitter import tuple_splitter, path_splitter
++from .reducer import tuple_reducer, path_reducer, underscore_reducer
++from .splitter import tuple_splitter, path_splitter, underscore_splitter
+ 
+ 
+ REDUCER_DICT = {
+     'tuple': tuple_reducer,
+     'path': path_reducer,
++    'underscore': underscore_reducer,
++    '_': underscore_reducer,
+ }
+ 
+ SPLITTER_DICT = {
+     'tuple': tuple_splitter,
+     'path': path_splitter,
++    'underscore': underscore_splitter,
++    '_': underscore_splitter,
+ }
+ 
+ 
+@@ -24,11 +28,12 @@ def flatten(d, reducer='tuple', inverse=False, enumerate_types=()):
+     ----------
+     d : dict-like object
+         The dict that will be flattened.
+-    reducer : {'tuple', 'path', Callable}
++    reducer : {'tuple', 'path', 'underscore', '_', Callable}
+         The key joining method. If a `Callable` is given, the `Callable` will be
+         used to reduce.
+         'tuple': The resulting key will be tuple of the original keys.
+         'path': Use `os.path.join` to join keys.
++        'underscore' or '_': Use `_` to join keys.
+     inverse : bool
+         Whether you want invert the resulting key and value.
+     enumerate_types : Sequence[type]
+@@ -94,11 +99,12 @@ def unflatten(d, splitter='tuple', inverse=False):
+     ----------
+     d : dict-like object
+         The dict that will be unflattened.
+-    splitter : {'tuple', 'path', Callable}
++    splitter : {'tuple', 'path', 'underscore', '_', Callable}
+         The key splitting method. If a Callable is given, the Callable will be
+         used to split.
+         'tuple': Use each element in the tuple key as the key of the unflattened dict.
+         'path': Use `pathlib.Path.parts` to split keys.
++        'underscore' or '_': Use `str.split("_")` to split keys.
+     inverse : bool
+         Whether you want to invert the key and value before flattening.
+ 
+diff --git a/flatten_dict/reducer.py b/flatten_dict/reducer.py
+index 5eee3f3..aef4b72 100644
+--- a/flatten_dict/reducer.py
++++ b/flatten_dict/reducer.py
+@@ -11,3 +11,10 @@ def path_reducer(k1, k2):
+         return k2
+     else:
+         return os.path.join(k1, k2)
++
++
++def underscore_reducer(k1, k2):
++    if k1 is None:
++        return k2
++    else:
++        return str(k1) + "_" + str(k2)
+diff --git a/flatten_dict/splitter.py b/flatten_dict/splitter.py
+index d36faf2..e13fd9c 100644
+--- a/flatten_dict/splitter.py
++++ b/flatten_dict/splitter.py
+@@ -8,3 +8,7 @@ def tuple_splitter(flat_key):
+ def path_splitter(flat_key):
+     keys = PurePath(flat_key).parts
+     return keys
++
++
++def underscore_splitter(flat_key):
++    return flat_key.split("_")

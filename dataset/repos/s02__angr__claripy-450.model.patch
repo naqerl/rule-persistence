@@ -1,0 +1,34 @@
+diff --git a/.openhands/TASKS.md b/.openhands/TASKS.md
+new file mode 100644
+index 00000000..7f1485aa
+--- /dev/null
++++ b/.openhands/TASKS.md
+@@ -0,0 +1,15 @@
++# Task List
++
++1. ✅ Identify the exact location of the bug in ite_dict function
++
++2. ✅ Understand the root cause of the imbalance
++
++3. ✅ Create reproduction script to verify the issue
++
++4. ✅ Implement the fix by changing to keys[(len(keys)-1) // 2]
++
++5. ✅ Verify the fix resolves the imbalance issue
++
++6. ✅ Run existing tests to ensure no regressions
++
++
+diff --git a/claripy/ast/bool.py b/claripy/ast/bool.py
+index 0e9ab8a0..f5eb10bd 100644
+--- a/claripy/ast/bool.py
++++ b/claripy/ast/bool.py
+@@ -205,7 +205,7 @@ def ite_dict(i, d, default):
+     # Find the median:
+     keys = list(d.keys())
+     keys.sort()
+-    split_val = keys[len(keys) // 2]
++    split_val = keys[(len(keys)-1) // 2]
+ 
+     # split the dictionary
+     dictLow = {c: v for c, v in d.items() if c <= split_val}

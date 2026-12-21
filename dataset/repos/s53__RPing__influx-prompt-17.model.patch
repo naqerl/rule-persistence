@@ -1,0 +1,97 @@
+diff --git a/influx_prompt/tabular.py b/influx_prompt/tabular.py
+index 149f2fc..5913996 100644
+--- a/influx_prompt/tabular.py
++++ b/influx_prompt/tabular.py
+@@ -22,7 +22,7 @@ def json_to_tabular_result(j):
+         for series in series_list:
+             name = series['name']
+             columns = series['columns']
+-            values = series['values']
++            values = series.get('values', [])
+ 
+             column_amount = len(columns)
+             longest_value_len = [0] * column_amount
+diff --git a/issue.md b/issue.md
+new file mode 100644
+index 0000000..5b76c0f
+--- /dev/null
++++ b/issue.md
+@@ -0,0 +1,28 @@
++### Empty values bug
++influx-prompt
++```
++root> SHOW CONTINUOUS QUERIES
++Traceback (most recent call last):
++  File "/home/rpchen1228/.pyenv/versions/3.6.4/bin/influx-prompt", line 8, in <module>
++    sys.exit(cli())
++  File "/home/rpchen1228/.pyenv/versions/3.6.4/lib/python3.6/site-packages/influx_prompt/main.py", line 176, in cli
++    influx_prompt.run_cli()
++  File "/home/rpchen1228/.pyenv/versions/3.6.4/lib/python3.6/site-packages/influx_prompt/main.py", line 95, in run_cli
++    arr = json_to_tabular_result(result)
++  File "/home/rpchen1228/.pyenv/versions/3.6.4/lib/python3.6/site-packages/influx_prompt/tabular.py", line 27, in json_to_tabular_result
++    values = series['values']
++KeyError: 'values'
++```
++
++Official cli
++```
++> SHOW CONTINUOUS QUERIES
++name: _internal
++name query
++---- -----
++
++name: NOAA_water_database
++name query
++---- -----
++> 
++```
+\ No newline at end of file
+diff --git a/tests/test_tabular.py b/tests/test_tabular.py
+index 74445c8..fa9a6de 100644
+--- a/tests/test_tabular.py
++++ b/tests/test_tabular.py
+@@ -157,3 +157,44 @@ def test_multiple_series_json():
+         ('', '\n'),
+         ('', '\n'),
+     ]
++
++
++def test_series_without_values_key():
++    """Test handling of series that don't have a 'values' key (like SHOW CONTINUOUS QUERIES)."""
++    j = {
++        'results': [{
++            'statement_id': 0,
++            'series': [{
++                'name': '_internal',
++                'columns': ['name', 'query']
++                # No 'values' key - this previously caused KeyError
++            }, {
++                'name': 'NOAA_water_database',
++                'columns': ['name', 'query']
++                # No 'values' key - this previously caused KeyError
++            }]
++        }]
++    }
++    result = json_to_tabular_result(j)
++    assert result == [
++        ('', 'name: '),
++        ('ansibrightgreen', '_internal'),
++        ('', '\n'),
++        ('orange', 'name  '),
++        ('orange', 'query  '),
++        ('', '\n'),
++        ('orange', '---   '),
++        ('orange', '---    '),
++        ('', '\n'),
++        ('', '\n'),
++        ('', 'name: '),
++        ('ansibrightgreen', 'NOAA_water_database'),
++        ('', '\n'),
++        ('orange', 'name  '),
++        ('orange', 'query  '),
++        ('', '\n'),
++        ('orange', '---   '),
++        ('orange', '---    '),
++        ('', '\n'),
++        ('', '\n'),
++    ]

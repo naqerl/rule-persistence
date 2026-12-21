@@ -1,0 +1,8 @@
+ M pysmt/formula.py
+?? PySMT.egg-info/PKG-INFO
+?? PySMT.egg-info/SOURCES.txt
+?? PySMT.egg-info/dependency_links.txt
+?? PySMT.egg-info/entry_points.txt
+?? PySMT.egg-info/requires.txt
+?? PySMT.egg-info/top_level.txt
+?? issue.md

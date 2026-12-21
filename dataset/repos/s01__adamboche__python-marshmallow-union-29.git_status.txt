@@ -1,0 +1,11 @@
+ M src/marshmallow_union/__init__.py
+?? comprehensive_test.py
+?? debug_issue.py
+?? debug_reverse_test.py
+?? final_verification.py
+?? issue.md
+?? reproduce_issue.py
+?? reproduce_issue_exact.py
+?? test_error_cases.py
+?? test_mapping_scenario.py
+?? test_true_errors.py

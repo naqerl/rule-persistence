@@ -1,0 +1,10 @@
+diff --git a/aws_embedded_metrics/constants.py b/aws_embedded_metrics/constants.py
+index ea53e7b..4fcdc5f 100644
+--- a/aws_embedded_metrics/constants.py
++++ b/aws_embedded_metrics/constants.py
+@@ -12,4 +12,4 @@
+ # limitations under the License.
+ 
+ DEFAULT_NAMESPACE = "aws-embedded-metrics"
+-MAX_DIMENSIONS = 10
++MAX_DIMENSIONS = 9

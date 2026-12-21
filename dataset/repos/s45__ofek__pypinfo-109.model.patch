@@ -1,0 +1,212 @@
+diff --git a/comprehensive_test.py b/comprehensive_test.py
+new file mode 100644
+index 0000000..84c7387
+--- /dev/null
++++ b/comprehensive_test.py
+@@ -0,0 +1,93 @@
++#!/usr/bin/env python3
++"""Comprehensive test for the DATE_ADD fix"""
++
++from pypinfo.core import build_query, format_date
++from pypinfo.fields import Downloads, PythonVersion
++
++def test_various_scenarios():
++    print("Testing various date scenarios...")
++    
++    scenarios = [
++        # Negative days (the main issue case)
++        {"start": "-30", "end": "-1", "desc": "Negative days"},
++        {"start": "-7", "end": "-1", "desc": "Last week"},
++        {"start": "-1", "end": "-1", "desc": "Yesterday only"},
++        
++        # Specific dates
++        {"start": "2023-01-01", "end": "2023-01-31", "desc": "Specific date range"},
++        {"start": "2023-06-15", "end": "2023-06-15", "desc": "Single day"},
++    ]
++    
++    all_passed = True
++    
++    for scenario in scenarios:
++        try:
++            print(f"\nTesting: {scenario['desc']}")
++            query = build_query(
++                project="requests",
++                all_fields=[Downloads],
++                start_date=scenario["start"],
++                end_date=scenario["end"]
++            )
++            
++            print(f"  Generated query snippet:")
++            lines = query.split('\n')
++            for line in lines:
++                if 'BETWEEN' in line or 'TIMESTAMP_ADD' in line or 'TIMESTAMP(' in line:
++                    print(f"    {line.strip()}")
++            
++            # Check that we don't have the problematic pattern anymore
++            if "DATE_ADD(CURRENT_TIMESTAMP()" in query:
++                print(f"  ❌ FAILED: Still contains problematic DATE_ADD pattern")
++                all_passed = False
++            else:
++                print(f"  ✅ PASSED: No problematic DATE_ADD pattern found")
++                
++        except Exception as e:
++            print(f"  ❌ ERROR: {e}")
++            all_passed = False
++    
++    # Test the format_date function directly
++    print(f"\nTesting format_date function directly:")
++    result = format_date("-5", "dummy {}")
++    print(f"  format_date('-5', 'dummy {{}}') = {result}")
++    if "TIMESTAMP_ADD" in result:
++        print(f"  ✅ PASSED: Uses TIMESTAMP_ADD")
++    else:
++        print(f"  ❌ FAILED: Doesn't use TIMESTAMP_ADD")
++        all_passed = False
++        
++    return all_passed
++
++def test_complex_query():
++    print("\nTesting complex query with multiple fields...")
++    try:
++        query = build_query(
++            project="django",
++            all_fields=[PythonVersion, Downloads],
++            start_date="-90",
++            end_date="-1",
++            limit="20"
++        )
++        
++        print("  Complex query generated successfully")
++        if "TIMESTAMP_ADD(CURRENT_TIMESTAMP()" in query:
++            print("  ✅ PASSED: Uses correct TIMESTAMP_ADD function")
++            return True
++        else:
++            print("  ❌ FAILED: Doesn't use TIMESTAMP_ADD")
++            return False
++    except Exception as e:
++        print(f"  ❌ ERROR: {e}")
++        return False
++
++if __name__ == "__main__":
++    success1 = test_various_scenarios()
++    success2 = test_complex_query()
++    
++    if success1 and success2:
++        print("\n🎉 ALL TESTS PASSED!")
++        exit(0)
++    else:
++        print("\n💥 SOME TESTS FAILED!")
++        exit(1)
+\ No newline at end of file
+diff --git a/issue.md b/issue.md
+new file mode 100644
+index 0000000..89dc84c
+--- /dev/null
++++ b/issue.md
+@@ -0,0 +1,47 @@
++### No matching signature for function DATE_ADD for argument types: TIMESTAMP, INTERVAL INT64 DATE_TIME_PART
++Hi,
++
++After installation following instructions given in the `README.md`, I tried a simplest call:
++```bash
++pypinfo requests
++```
++Unfortunately getting following exception:
++```
++...
++  File "/Users/christianr/.venv/sett/lib/python3.9/site-packages/pypinfo/cli.py", line 166, in pypinfo
++    query_rows = query_job.result(timeout=timeout // 1000)
++  File "/Users/christianr/.venv/sett/lib/python3.9/site-packages/google/cloud/bigquery/job/query.py", line 1160, in result
++    super(QueryJob, self).result(retry=retry, timeout=timeout)
++  File "/Users/christianr/.venv/sett/lib/python3.9/site-packages/google/cloud/bigquery/job/base.py", line 631, in result
++    return super(_AsyncJob, self).result(timeout=timeout, **kwargs)
++  File "/Users/christianr/.venv/sett/lib/python3.9/site-packages/google/api_core/future/polling.py", line 134, in result
++    raise self._exception
++google.api_core.exceptions.BadRequest: 400 No matching signature for function DATE_ADD for argument types: TIMESTAMP, INTERVAL INT64 DATE_TIME_PART. Supported signature: DATE_ADD(DATE, INTERVAL INT64 DATE_TIME_PART) at [5:25]
++
++(job ID: 947e6084-e5e6-4bb5-ae12-bb8faad8ec0b)
++
++                                                 -----Query Job SQL Follows-----
++
++    |    .    |    .    |    .    |    .    |    .    |    .    |    .    |    .    |    .    |    .    |    .    |    .    |
++   1:SELECT
++   2:  FORMAT_TIMESTAMP("%Y", timestamp) as download_year,
++   3:  COUNT(*) as download_count,
++   4:FROM `the-psf.pypi.file_downloads`
++   5:WHERE timestamp BETWEEN DATE_ADD(CURRENT_TIMESTAMP(), INTERVAL -1826 DAY) AND DATE_ADD(CURRENT_TIMESTAMP(), INTERVAL -1 DAY)
++   6:  AND file.project = "blist"
++   7:  AND details.installer.name = "pip"
++   8:GROUP BY
++   9:  download_year
++  10:ORDER BY
++  11:  download_count DESC
++  12:LIMIT 10
++    |    .    |    .    |    .    |    .    |    .    |    .    |    .    |    .    |    .    |    .    |    .    |    .    |
++
++```
++Using the SQL query in the **BigQuery** SQL workspace pops up the same error message if I use the _public PyPI download statistics dataset_.
++
++My environment:
++```
++pypinfo, version 18.0.0
++Python 3.9.1
++```
+\ No newline at end of file
+diff --git a/pypinfo/core.py b/pypinfo/core.py
+index 1075ea9..41bbd8c 100644
+--- a/pypinfo/core.py
++++ b/pypinfo/core.py
+@@ -10,7 +10,7 @@ from google.cloud.bigquery.job import QueryJobConfig
+ from pypinfo.fields import AGGREGATES, Downloads
+ 
+ FROM = 'FROM `the-psf.pypi.file_downloads`'
+-DATE_ADD = 'DATE_ADD(CURRENT_TIMESTAMP(), INTERVAL {} DAY)'
++DATE_ADD = 'TIMESTAMP_ADD(CURRENT_TIMESTAMP(), INTERVAL {} DAY)'
+ START_TIMESTAMP = 'TIMESTAMP("{} 00:00:00")'
+ END_TIMESTAMP = 'TIMESTAMP("{} 23:59:59")'
+ START_DATE = '-31'
+diff --git a/reproduce_issue.py b/reproduce_issue.py
+new file mode 100644
+index 0000000..5474cc9
+--- /dev/null
++++ b/reproduce_issue.py
+@@ -0,0 +1,38 @@
++#!/usr/bin/env python3
++"""Script to reproduce the DATE_ADD issue"""
++
++from pypinfo.core import build_query
++from pypinfo.fields import Downloads
++
++def main():
++    print("Reproducing the DATE_ADD issue...")
++    
++    # Build a simple query like "pypinfo requests" would generate
++    try:
++        query = build_query(
++            project="requests",
++            all_fields=[Downloads],  # Just download count
++            start_date="-30",  # 30 days ago (negative number)
++            end_date="-1"      # Yesterday (negative number)
++        )
++        print("Generated query:")
++        print(query)
++        print()
++        
++        # Check if the problematic DATE_ADD pattern exists
++        if "DATE_ADD(CURRENT_TIMESTAMP()" in query:
++            print("❌ ISSUE FOUND: Query contains DATE_ADD(CURRENT_TIMESTAMP()) which will fail in BigQuery")
++            print("The BigQuery error will be:")
++            print('BadRequest: 400 No matching signature for function DATE_ADD for argument types: TIMESTAMP, INTERVAL INT64 DATE_TIME_PART')
++            return False
++        else:
++            print("✅ No issue found in query")
++            return True
++            
++    except Exception as e:
++        print(f"Error building query: {e}")
++        return False
++
++if __name__ == "__main__":
++    success = main()
++    exit(0 if success else 1)
+\ No newline at end of file

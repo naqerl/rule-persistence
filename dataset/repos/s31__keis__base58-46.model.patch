@@ -1,0 +1,87 @@
+diff --git a/base58.egg-info/PKG-INFO b/base58.egg-info/PKG-INFO
+new file mode 100644
+index 0000000..21d525e
+--- /dev/null
++++ b/base58.egg-info/PKG-INFO
+@@ -0,0 +1,23 @@
++Metadata-Version: 2.2
++Name: base58
++Version: 1.0.3
++Summary: Base58 and Base58Check implementation
++Home-page: https://github.com/keis/base58
++Author: David Keijser
++Author-email: keijser@gmail.com
++License: MIT
++Classifier: Development Status :: 5 - Production/Stable
++Classifier: Intended Audience :: Developers
++Classifier: Natural Language :: English
++Classifier: License :: OSI Approved :: MIT License
++Classifier: Programming Language :: Python
++Classifier: Programming Language :: Python :: 3
++Requires-Python: >=3.5
++License-File: COPYING
++Dynamic: author
++Dynamic: author-email
++Dynamic: classifier
++Dynamic: home-page
++Dynamic: license
++Dynamic: requires-python
++Dynamic: summary
+diff --git a/base58.egg-info/SOURCES.txt b/base58.egg-info/SOURCES.txt
+new file mode 100644
+index 0000000..356c9ac
+--- /dev/null
++++ b/base58.egg-info/SOURCES.txt
+@@ -0,0 +1,12 @@
++COPYING
++MANIFEST.in
++README.md
++base58.py
++setup.cfg
++setup.py
++test_base58.py
++base58.egg-info/PKG-INFO
++base58.egg-info/SOURCES.txt
++base58.egg-info/dependency_links.txt
++base58.egg-info/entry_points.txt
++base58.egg-info/top_level.txt
+\ No newline at end of file
+diff --git a/base58.egg-info/dependency_links.txt b/base58.egg-info/dependency_links.txt
+new file mode 100644
+index 0000000..8b13789
+--- /dev/null
++++ b/base58.egg-info/dependency_links.txt
+@@ -0,0 +1 @@
++
+diff --git a/base58.egg-info/entry_points.txt b/base58.egg-info/entry_points.txt
+new file mode 100644
+index 0000000..1a74a4c
+--- /dev/null
++++ b/base58.egg-info/entry_points.txt
+@@ -0,0 +1,2 @@
++[console_scripts]
++base58 = base58:main
+diff --git a/base58.egg-info/top_level.txt b/base58.egg-info/top_level.txt
+new file mode 100644
+index 0000000..b4c9d71
+--- /dev/null
++++ b/base58.egg-info/top_level.txt
+@@ -0,0 +1 @@
++base58
+diff --git a/base58.py b/base58.py
+index f1bded6..5714077 100644
+--- a/base58.py
++++ b/base58.py
+@@ -103,10 +103,11 @@ def b58decode(
+     return b'\0' * (origlen - newlen) + bytes(reversed(result))
+ 
+ 
+-def b58encode_check(v: bytes, alphabet: bytes = BITCOIN_ALPHABET) -> bytes:
++def b58encode_check(v: Union[str, bytes], alphabet: bytes = BITCOIN_ALPHABET) -> bytes:
+     """
+     Encode a string using Base58 with a 4 character checksum
+     """
++    v = scrub_input(v)
+ 
+     digest = sha256(sha256(v).digest()).digest()
+     return b58encode(v + digest[:4], alphabet=alphabet)

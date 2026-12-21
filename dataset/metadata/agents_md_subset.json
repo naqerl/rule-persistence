@@ -1,0 +1,61 @@
+{
+ "schema": "rule-persistence-agents-subset-v1",
+ "rule": "sort sessions by sha256(\"rule-persistence-agents-md-v1:\" + session_id) ascending; take first 40",
+ "session_ids": [
+  "s58__webscopeio__license.sh-153",
+  "s43__minrk__wurlitzer-89",
+  "s40__manmartgarc__stochatreat-26",
+  "s20__getsentry__responses-298",
+  "s44__mrf345__flask_minify-51",
+  "s50__pydata__pydata-google-auth-17",
+  "s57__ucfopen__canvasapi-457",
+  "s32__kerrickstaley__genanki-89",
+  "s49__pre-commit__pre-commit-hooks-240",
+  "s25__iris-hep__func_adl-41",
+  "s30__kapouille__mongoquery-4",
+  "s29__jwplayer__jwplatform-py-20",
+  "s37__lucidsushi__gs_pip_install-135",
+  "s04__aws__chalice-1526",
+  "s13__darosior__python-bip32-10",
+  "s01__adamboche__python-marshmallow-union-29",
+  "s11__crccheck__project_runpy-17",
+  "s41__mardiros__aioxmlrpc-10",
+  "s52__r1chardj0n3s__parse-81",
+  "s34__khornberg__octokit.py-109",
+  "s09__codesankalp__dsalgo-9",
+  "s27__joke2k__faker-1569",
+  "s17__ethereum__py_ecc-6",
+  "s24__ianlini__flatten-dict-13",
+  "s07__btel__svg_utils-62",
+  "s60__yukinarit__pyserde-208",
+  "s10__cookiecutter__cookiecutter-1168",
+  "s56__TheFriendlyCoder__friendlypins-17",
+  "s14__destag__at-date-15",
+  "s03__asottile__setup-cfg-fmt-41",
+  "s55__serge-sans-paille__gast-14",
+  "s21__google__mobly-135",
+  "s48__pre-commit__pre-commit-1997",
+  "s38__macbre__sql-metadata-387",
+  "s16__encode__starlette-2711",
+  "s02__angr__claripy-450",
+  "s08__christiansandberg__canopen-506",
+  "s59__yt-project__unyt-437",
+  "s45__ofek__pypinfo-109",
+  "s05__awslabs__aws-embedded-metrics-python-20"
+ ],
+ "stats": {
+  "n_sessions": 40,
+  "tool_calls": {
+   "min": 26,
+   "median": 35.5,
+   "max": 66,
+   "mean": 40.3
+  },
+  "tokens_o200k_nosystem": {
+   "min": 19138,
+   "median": 26912.5,
+   "max": 31733,
+   "mean": 26697.17
+  }
+ }
+}

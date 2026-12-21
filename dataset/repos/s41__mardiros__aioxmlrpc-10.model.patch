@@ -1,0 +1,19 @@
+diff --git a/aioxmlrpc/client.py b/aioxmlrpc/client.py
+index 35bca86..033f2b0 100644
+--- a/aioxmlrpc/client.py
++++ b/aioxmlrpc/client.py
+@@ -79,8 +79,12 @@ class AioTransport(xmlrpc.Transport):
+             raise
+         except Exception as exc:
+             log.error('Unexpected error', exc_info=True)
+-            raise ProtocolError(url, response.status,
+-                                str(exc), response.headers)
++            if response is not None:
++                raise ProtocolError(url, response.status,
++                                    str(exc), response.headers)
++            else:
++                # When response is None (e.g., connection error), use default values
++                raise ProtocolError(url, 0, str(exc), {})
+         return self.parse_response(body)
+ 
+     def parse_response(self, body):

@@ -1,0 +1,4 @@
+ M cookiecutter/prompt.py
+?? comprehensive_test.py
+?? issue.md
+?? test_reproduction.py

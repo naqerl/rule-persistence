@@ -1,0 +1,80 @@
+diff --git a/.openhands/TASKS.md b/.openhands/TASKS.md
+new file mode 100644
+index 0000000..9268f23
+--- /dev/null
++++ b/.openhands/TASKS.md
+@@ -0,0 +1,19 @@
++# Task List
++
++1. ✅ Understand the issue requirements and analyze existing code
++
++2. ✅ Create reproduction scripts to verify the issue
++
++3. ✅ Implement regex support in add_passthru method
++
++4. ✅ Fix unicode handling for regex patterns
++
++5. ✅ Update documentation to reflect regex support
++
++6. ✅ Test implementation with various scenarios
++
++7. ✅ Verify backward compatibility with existing tests
++
++8. ✅ Test the exact example from issue description
++
++
+diff --git a/issue.md b/issue.md
+new file mode 100644
+index 0000000..c26fb38
+--- /dev/null
++++ b/issue.md
+@@ -0,0 +1,4 @@
++### ability to pass a regex to add_passthru 
++e.g:
++`responses.add_passthru(re.compile(r'http(s?):\/\/(\w+)(:*)(\d*)\/api\/v1\/activities\/'))` 
++so that calls to any domain[:port] with this request path may call the upstream server.
+\ No newline at end of file
+diff --git a/responses.py b/responses.py
+index bc54b78..0e712c6 100644
+--- a/responses.py
++++ b/responses.py
+@@ -527,14 +527,19 @@ class RequestsMock(object):
+ 
+     def add_passthru(self, prefix):
+         """
+-        Register a URL prefix to passthru any non-matching mock requests to.
++        Register a URL prefix or pattern to passthru any non-matching mock requests to.
+ 
+         For example, to allow any request to 'https://example.com', but require
+         mocks for the remainder, you would add the prefix as so:
+ 
+         >>> responses.add_passthru('https://example.com')
++
++        Or to allow requests matching a regex pattern:
++
++        >>> import re
++        >>> responses.add_passthru(re.compile(r'https://example\.com/.*'))
+         """
+-        if _has_unicode(prefix):
++        if _is_string(prefix) and _has_unicode(prefix):
+             prefix = _clean_unicode(prefix)
+         self.passthru_prefixes += (prefix,)
+ 
+@@ -624,9 +629,14 @@ class RequestsMock(object):
+         resp_callback = self.response_callback
+ 
+         if match is None:
+-            if request.url.startswith(self.passthru_prefixes):
+-                logger.info("request.allowed-passthru", extra={"url": request.url})
+-                return _real_send(adapter, request, **kwargs)
++            # Check if URL matches any passthrough prefixes (strings) or patterns (regex)
++            for prefix in self.passthru_prefixes:
++                if isinstance(prefix, Pattern) and prefix.match(request.url):
++                    logger.info("request.allowed-passthru", extra={"url": request.url})
++                    return _real_send(adapter, request, **kwargs)
++                elif _is_string(prefix) and request.url.startswith(prefix):
++                    logger.info("request.allowed-passthru", extra={"url": request.url})
++                    return _real_send(adapter, request, **kwargs)
+ 
+             error_msg = (
+                 "Connection refused by Responses: {0} {1} doesn't "

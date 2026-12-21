@@ -1,0 +1,9 @@
+ M dandi/_version.py
+ M dandi/cli/base.py
+ M dandi/cli/cmd_organize.py
+ M dandi/cli/cmd_validate.py
+ M dandi/dandiarchive.py
+ M dandi/download.py
+ M dandi/models.py
+ M dandi/utils.py
+ M setup.cfg

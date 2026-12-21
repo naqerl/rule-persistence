@@ -1,1 +1,0 @@
- M taxii2client/__init__.py
