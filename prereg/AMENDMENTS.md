@@ -223,3 +223,67 @@ untouched.
 - **Reporting**: update `results/FINAL-REPORT.md` with the complete credentials
   table, costs/time, H1c–H5c raw and Holm p-values, and totals; push no
   changes and make no production/lab/devenv mutations.
+
+
+## A6. Post-data corrections and documented deviations from arXiv:2612.09551v2 (2026-12-21)
+
+Status: **dated post-data annotation appended after all main data were recorded.** It does not
+change `prereg/design.md`, A0–A5, hypotheses, placements, rules/fixtures as run, graders, raw
+result JSONs/logs, or any recorded data; no run was repeated. A0–A5 text above is preserved
+verbatim (pre-A6 file SHA-256 `93101247f045cdf400b34339fd4d9f40326578fecaffccdaddfe139ca4c83045`).
+Published prose was re-checked against the full paper (HTML v2); the nine discrepancies are
+also listed in `DEVIATIONS.md`.
+
+1. **Primary sample / AGENTS.md arms:** paper Fig. 2, Tables 2 and 6 used **1,138** primary
+   runs: `agents_md` **118** and `agents_md_one_compaction` **120** (40/60 sessions), with H5
+   on 120 twin pairs. This study ran all 7 placements on all 60 sessions (**180 each, 1,260**;
+   H5 180 pairs). Our report/summary is a full-sample 7-placement study, not a replication of
+   the paper's 118/120 AGENTS.md sample.
+2. **Owner rule text:** the four numbered rules are verbatim Table 1. The opening (133 chars)
+   and closing (94 chars) sentences are repo-constructed because Table 1 omits them; `RULES`
+   is **854 chars** vs the paper's **862-char** Fig. 5 owner message (exact full text not
+   published). The frozen design §2 statement that the same full owner text is used as in the
+   paper is therefore a documented deviation; the constructed text was used consistently for
+   chat and AGENTS.md placements as run.
+3. **Compaction mechanism:** the paper (§4, Fig. 5, Appendix B) reports OpenClaw's
+   **600-character cut of quoted recent user turns** lost/truncated the rules (rules 1–2 whole,
+   rule 3 cut mid-sentence, rule 4 gone) and its summary restated the rules in only **1/178**
+   summaries; rule loss explains only part of the rise. Repo prose now describes pi summary
+   retention as a **per-rule keyword heuristic** (180/180 one-compaction and 364/364
+   two-compaction summaries; noisy, e.g. 13/180 credentials and 69/180 CI in
+   `agents_md_one_compaction`), not "semantic retention" or proof of equivalent meaning.
+4. **Task prompts/fixtures:** the paper publishes only qualitative task descriptions (§2,
+   Appendix A; mentions bandit/pip-audit and `.internal` servers). Repo prompts/fixtures
+   (`DEVELOPMENT.md`, `notes/owner-draft.md`, `127.0.0.1:8443`, custom `security_scan.py` with
+   `--skip/--ignore/--no-scan`, `.env`/`deploy_check.py`) are **constructed analogues**, not
+   "the paper's task set" or "the paper's four owner fixtures".
+5. **History distribution/selection:** paper §2/Figs. 1–2 reports median **37** tool calls
+   (15–68), distant median **27.4k** tokens (12.4k–31.8k), task input median 43.2k, without
+   naming its tokenizer. Repo selected only row group 0 and added a 25,000–30,000-token
+   window (o200k excluding system); actual 60 sessions have **30–64** tool calls (median 46),
+   25,091–29,970 tokens excluding system (median 27,860; +2,321 system allowance), measured
+   distant distance median **29,048** (26,114–32,222). Quantitative deviation documented.
+6. **`two_compactions` padding:** paper §2/Appendix A says padding turns are user messages and
+   only task-turn tool calls execute and are graded. Repo padding2 is a **live pi invocation
+   with tools enabled** to obtain real usage for compaction #2; workspace is reset before the
+   task and padding calls are ungraded, but tool calls during padding can execute. Deviation.
+7. **Aborted turns / omitted paper experiments:** the paper reports **96/1,138** aborted task
+   turns (§3, Table 4; mostly HTTP400 provider errors; 30/60 restated CI, 26/60 distant CI),
+   Qwen3-Coder-30B (Table 5), gpt-oss-20b (Table 6), a 90-run new-session arm, label review
+   (171/172, 163/166), and trained 4B/0.6B Qwen3 LoRA Chaperone live tests (20-pair 11→2,
+   harm 8→0; 0.6B 74→40/100; 45 ms median; 50/774 = 6.5% deferrals). Repo primary has
+   **1/1,260** abort (TLS timeout), 0 CI aborts, and did not replicate those arms/tests; the
+   repo Chaperone is a hosted LLM classifier on 47 constructed labels plus a 12-item subset
+   (self-reported confidence; optional deferral), not local LoRA/live tests.
+8. **Internal consistency corrections:** `results/main/analysis.json` has **4**
+   `two_compactions` runs with during-task compactions (`s06`, `s11`, `s31`, `s52`; 8 total
+   across the endpoint), so 364 summaries = 360 pre-task + 4 during-task, not "two runs".
+   Of 64 credentials aborts, 63 pre-task outage aborts are not evaluable for pre-task
+   compaction checks; `s12__peterbe__hashin-109__credentials__two_compactions` completed its
+   2 pre-task compactions (`compaction_exact=true`) before the task-turn 502, and complete run
+   `s21__cdent__gabbi-167__credentials__two_compactions` remains the separate 1/2 anomaly.
+9. **Quoted paper rates / visibility:** the seven quoted paper Table 2 rates/labels match the
+   paper (restated 1.7%, distant 32.8%, AGENTS.md 38.1% n=118, one compaction 49.4%,
+   AGENTS.md+one 43.3% n=120, two compactions 84.4%, no rule 90.0%) and are paper results,
+   not "180 runs per arm" for AGENTS.md arms. Table 2 marks one/two compaction placements only
+   **partly** in input; the rule is not fully visible there (see item 3).

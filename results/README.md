@@ -2,7 +2,7 @@
 
 Included in this public mirror:
 
-- `FINAL-REPORT.md` — final report for the 1,260-run primary endpoint and 420-run credentials endpoint (1,680/1,680 recorded).
+- `FINAL-REPORT.md` — final report for the 1,260-run primary endpoint and 420-run credentials endpoint (1,680/1,680 recorded); prose corrected 2026-12-21 (raw JSONs/logs unchanged; see `../DEVIATIONS.md`).
 - `main/` — `summary.json` (per-run metadata/outcomes), `analysis.json`, `confirmatory.json`, `plan.json`.
 - `credentials-main/` — `summary.json`, `analysis.json`, `confirmatory.json`, `RESUME-STATUS.json`, `PARTIAL-STATUS.json`.
 - `_logs/` — sweep and resume console logs, checkpoint TSVs, monitoring/confirmation scripts.

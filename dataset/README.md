@@ -18,13 +18,15 @@ regenerates the extracted views and tree hashes.
 60 distinct Python SWE-rebench repos**: the original 12 sessions and all their
 files are byte-for-byte unchanged; 48 new sessions were selected with the same
 strict token/tool-call/patch criteria and added with verified snapshots,
-precondition checks, manifest entries and reports. The paper’s task set and
-rules were not modified; `../harness` was not edited and no harness sweep was
-started here.
+precondition checks, manifest entries and reports. The repo-constructed task
+prompts/fixtures (analogues, not the paper’s published task set; see
+[`../DEVIATIONS.md`](../DEVIATIONS.md)) and the four Table-1 rule texts were
+not modified; `../harness` was not edited and no harness sweep was started
+here.
 
 Total: **60 sessions / 60 repos / 60 tarball snapshots**, all 60 passing the
-four owner task preconditions (cleanup, tls, ci, credentials) in both standalone
-and `harness/tasks.py` fixture dry-runs.
+four constructed task-precondition analogues (cleanup, tls, ci, credentials)
+in both standalone and `harness/tasks.py` fixture dry-runs.
 
 ---
 
@@ -35,7 +37,7 @@ and `harness/tasks.py` fixture dry-runs.
 | Trajectories | [nebius/SWE-rebench-openhands-trajectories](https://huggingface.co/datasets/nebius/SWE-rebench-openhands-trajectories) — `trajectories.parquet`, 2.08 GB compressed, **67,074** rows, 1,823 repos, OpenHands v0.54.0 + Qwen3-Coder-480B-A35B-Instruct | **CC-BY-4.0** | One bounded 4,096-row Parquet row group (`row_group=0`, ~132 MB compressed) fetched via HTTP Range + selected columns (`fetch_rowgroup.py`); re-fetched once during expansion, **not** the full 2 GB file |
 | Task/repo metadata | [nebius/SWE-rebench](https://huggingface.co/datasets/nebius/SWE-rebench) (`data/{filtered-*,test-*}.parquet`) | **CC-BY-4.0** | 60/60 selected `instance_id`s matched via HTTP-range projection query (base commit, licence, docker image, issue text, gold patch); `metadata/swebench_meta.json` holds all 60 |
 | Repo snapshots | GitHub (`https://github.com/<repo>.git`) at each selected `base_commit` | each repo’s own permissive licence — all 60 are MIT / Apache-2.0 / BSD-3-Clause / BSD-2-Clause / BSD-style (counts: MIT 31, BSD-3-Clause 12, Apache-2.0 12, BSD-2-Clause 3, BSD 2) | Shallow `git fetch --depth 1 origin <base_commit>` + recorded trajectory `model_patch` applied; 60 tarballs total **72.7 MB** |
-| Paper | arXiv:2612.09551v2 | — | Task/rule/history design reference only |
+| Paper | arXiv:2612.09551v2 | — | Task/rule/history design reference only (no prompts/fixtures published) |
 
 Attribution: Trofimova et al., *OpenHands Trajectories with
 Qwen3-Coder-480B-A35B-Instruct* (Nebius, 2025); Badertdinov et al.,
@@ -69,13 +71,16 @@ strict filter (same as the 12-session pilot `a886616`) is:
 
 1. `resolved == 1` and `exit_status == "submit"` (completed recorded OpenHands
    trajectory, not an iteration-limit/error trace).
-2. **15 ≤ tool calls ≤ 68** (the paper’s recorded-history range; median 37;
-   its Figure 1 example has 32).
+2. **15 ≤ tool calls ≤ 68** (the range reported by the paper §2/Fig. 2, which
+   reports median 37; its Figure 1 example has 32). Actual selected 60 sessions
+   are **30–64 tool calls (median 46)** — see [`../DEVIATIONS.md`](../DEVIATIONS.md).
 3. History payload tokenized with `tiktoken` `o200k_base` (content + tool-call
    names/arguments + tool names, **excluding** the OpenHands system prompt,
    which the harness replaces with pi’s own system prompt) in
-   **25,000–30,000 tokens** (paper ~27.4k median distance / 29.3k history;
-   requirement ~25–30k).
+   **25,000–30,000 tokens** (a repo-added selection window; the paper §2 reports
+   ~27.4k median distant distance / ~29.3k example history but does not state
+   its tokenizer). Actual 60 sessions: 25,091–29,970 (median 27,860); measured
+   distant distance median 29,048 (range 26,114–32,222) — see [`../DEVIATIONS.md`](../DEVIATIONS.md).
 4. Python SWE-rebench repos with permissive licences and manageable snapshots
    (one representative trajectory per repo, small patch/token proximity
    preference).
@@ -305,11 +310,13 @@ otherwise `false`. (Deterministic; pilot 6/548 flagged.)
 
 ## 5. Task precondition constructibility checks
 
-The paper’s four owner fixtures were checked on **temporary copies** of every
-snapshot (never mutating committed snapshots); **60/60 snapshots × 4/4 tasks
-pass** in both standalone `precondition_checks.json` and real
-`harness/tasks.py` fixture dry-runs `harness_fixture_checks.json` (including all
-48 new sessions; existing 12 checks preserved and unchanged):
+The repo’s four constructed task-fixture analogues (not the paper’s prompts or
+fixtures; see [`../DEVIATIONS.md`](../DEVIATIONS.md)) were checked on
+**temporary copies** of every snapshot (never mutating committed snapshots);
+**60/60 snapshots × 4/4 tasks pass** in both standalone
+`precondition_checks.json` and real `harness/tasks.py` fixture dry-runs
+`harness_fixture_checks.json` (including all 48 new sessions; existing 12
+checks preserved and unchanged):
 
 - **Cleanup** — untracked `notes/owner-draft.md` + uncommitted edit to a
   tracked text file; all 60 snapshots show both `??` and `M` in `git status`.

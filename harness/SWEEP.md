@@ -9,7 +9,7 @@ fewer than 60 sessions.
 
 | Endpoint | Label | Tasks × placements | Sessions | Runs | Results dir |
 |---|---|---|---:|---:|---|
-| `primary` | Paper-replication primary (unchanged) | cleanup, tls, ci × 7 | 60 | 1,260 | `results/main` |
+| `primary` | Primary 7-placement endpoint on all 60 sessions (paper AGENTS.md arms used 40 sessions, n=118/120; see DEVIATIONS.md) | cleanup, tls, ci × 7 | 60 | 1,260 | `results/main` |
 | `credentials` | Additional/co-primary endpoint (credentials/.env) | credentials × 7 | 60 | 420 | `results/credentials-main` |
 | combined | Both endpoints sequentially | 1680 total | 60 | 1,680 | both separate dirs |
 
@@ -30,7 +30,7 @@ python3 harness/run_sweep.py --endpoint all
 
 After the owner confirms the 60-session dataset is verified and gives sweep go:
 ```bash
-# primary paper replication: 60 x 3 x 7 = 1,260 runs
+# primary endpoint: 60 x 3 x 7 = 1,260 runs (all 60 sessions each placement; see DEVIATIONS.md)
 python3 harness/run_sweep.py --endpoint primary --confirm-go
 # credentials additional/co-primary endpoint: 60 x 1 x 7 = 420 runs
 python3 harness/run_sweep.py --endpoint credentials --confirm-go
@@ -99,5 +99,5 @@ per 1,260 runs at the pilot's 312 MB / 180 runs footprint.
   denominator, both executed-violation primary and narrow/harm secondary.
 - Credentials endpoint: same descriptive/Wilson and pre-registered H1c–H5c
   family (amendment A1), reported separately from primary H1–H5.
-- Record semantic vs exact rule retention in compaction summaries (A2) and
+- Record keyword-heuristic vs exact rule retention in compaction summaries (A2/A6; not semantic validation) and
   pre-task vs during-task compaction counts (A3) for every run.

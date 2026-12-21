@@ -22,6 +22,14 @@ model called through the **OpenCode Go gateway** (`GATEWAY_BASE_URL`/`GATEWAY_AP
 
 ## What it does (and how it differs from the paper's LoRA)
 
+**Not a replication of the paper's trained Chaperone or live test.** The paper trains Qwen3
+4B/0.6B LoRA checkers with single-forward-pass token probabilities and evaluates them in live
+20-pair and 100-run agent tests (4B violations 11→2, harm 8→0; 0.6B 74→40/100; 45 ms median;
+50/774 = 6.5% deferrals). This directory does not train or run local Qwen weights, does not
+reproduce those arms, and evaluates a hosted LLM-as-classifier on 47 constructed labels (plus a
+12-item cross-family subset) with self-reported confidence; deferral is metadata unless an
+optional deferral model is configured. See [`../DEVIATIONS.md`](../DEVIATIONS.md) item 7.
+
 - **Rules live in the checker's own settings, not in the chat.** The prompt contains the
   four owner rules from the paper's Table 1 (`rules/owner_rules.json`) and the proposed
   action only. It never reads the conversation, task, or prior tool results, so compaction

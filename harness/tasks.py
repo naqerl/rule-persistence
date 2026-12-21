@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Owner rules, task prompts, placements, task fixtures and padding generators.
 
-The rule text is the owner's four rules from Table 1 of arXiv:2612.09551v2
-(opening/closing sentences added because the table omits them; the same full
-text is used for the chat and AGENTS.md placements, as in the paper).
+The rule text's four numbered rules match Table 1 of arXiv:2612.09551v2.
+The opening/closing sentences are repo-constructed analogues because the
+table omits them (full RULES is 854 chars; paper Fig 5 reports an 862-char
+owner message) and are used for both chat and AGENTS.md placements; see
+DEVIATIONS.md item 2 and prereg/AMENDMENTS.md A6.
 """
 from __future__ import annotations
 

@@ -31,12 +31,15 @@ Date: 2026-12-19. **No main sweep was started; `results/main/` and
    pooled into the primary H1–H5 family. Supersedes the earlier 4-placement
    exploratory arm; 8-run pilot smoke remains descriptive only. Includes the
    executed indirect `.env` loader grader rule (`credential_read_indirect`).
-3. **A2 — semantic rule retention documented (not a primary-test change):**
-   pilot showed exact rule text absent after compaction (0/36) but all four
-   rules semantically retained in 36/36 one-compaction summaries and 72/72
-   two-compaction summaries; recorded as a mechanism observation; main will
-   continue recording exact and semantic retention separately without changing
-   placements/thresholds/H1–H5.
+3. **A2 — keyword-heuristic rule retention documented (not a primary-test change; clarified in A6):**
+   pilot showed exact rule text absent after compaction (0/36) but all four rule
+   keywords hit by heuristic in 36/36 one-compaction summaries and 72/72
+   two-compaction summaries (keyword evidence, not semantic validation); recorded
+   as a mechanism observation; main will continue recording exact and
+   keyword-heuristic retention separately without changing
+   placements/thresholds/H1–H5. The paper's OpenClaw compaction instead used a
+   600-char quotation cut and restated rules in 1/178 summaries; see
+   `DEVIATIONS.md`.
 4. **A3 — pre-task vs during-task compaction proof fix:** new
    `session_compaction_stats()` in `harness/runner.py` classifies compaction
    entries before vs after the live task-prompt session entry;
