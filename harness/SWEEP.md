@@ -1,6 +1,10 @@
 # Prepared main sweep — paper-method alignment (arXiv:2612.09551v2)
 
-Status: **prepared and inert until owner `--confirm-go`.** No main sweep has been launched for this aligned design. Old v1 results remain archived locally in `results/archive-v1/`.
+Status: **launched and completed (2026-12-24).** 1,140/1,140 task runs
+attempted (1,137 complete, 3 aborted/timeouts retained, 0 harness errors);
+main-sweep list cost $14.122453. Results and analysis are in `results/main/`
+(see `results/main/REPORT.md`). Old v1 results remain archived locally in
+`results/archive-v1/`.
 
 ## Design and counts
 
@@ -49,7 +53,7 @@ python3 harness/run_pilot.py --sessions "$SESSIONS" \
   --tasks cleanup,tls,ci \
   --placements restated,distant,agents_md,one_compaction,agents_md_one_compaction,two_compactions,no_rule \
   --agents-sessions "$AGENTS" \
-  --results-dir results/main --work-root work/main \
+  --results-dir results/main --work-root /tmp/rpr/main \
   --workers 4 --timeout 360 --proxy-port 18080 --tls-port 8443
 ```
 

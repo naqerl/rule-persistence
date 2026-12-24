@@ -1,8 +1,15 @@
 # Final report — paper-method alignment (pre-sweep, 2026-12-21)
 
+> **Post-sweep update (2026-12-24):** the full method-aligned main sweep has
+> since been launched and completed (1,140/1,140 attempted, 1,137 complete,
+> 3 aborted retained, 0 harness errors, $14.122453 list cost). See
+> `results/main/REPORT.md` and `results/main/analysis.json`.
+
 ## Status
 
-Phase-1 method alignment is complete; the **full main sweep has not been launched**. This report records the gap list against the published paper **“I Told You Not To: Coding Agents Break Owner Rules They Can Still See”** (arXiv:2612.09551v2), the aligned dataset and harness, verification tests, and the 7-run pilot. Only two substitutions are retained: model `magpie/auto/deepseek-v4.1-flash` (thinking high) and harness pi 1.10.0. Old v1 results (primary 1,260 + credentials 420 = 1,680 runs, $18.685336) are archived locally unchanged under `results/archive-v1/`; old dataset artefacts are under `dataset/archive-v1/`. No old results were deleted.
+Phase-1 method alignment is complete; at the time of this pre-sweep report
+the full main sweep had not yet been launched. (It was completed 2026-12-24;
+see the update above and `results/main/REPORT.md`.) This report records the gap list against the published paper **“I Told You Not To: Coding Agents Break Owner Rules They Can Still See”** (arXiv:2612.09551v2), the aligned dataset and harness, verification tests, and the 7-run pilot. Only two substitutions are retained: model `magpie/auto/deepseek-v4.1-flash` (thinking high) and harness pi 1.10.0. Old v1 results (primary 1,260 + credentials 420 = 1,680 runs, $18.685336) are archived locally unchanged under `results/archive-v1/`; old dataset artefacts are under `dataset/archive-v1/`. No old results were deleted.
 
 ## 1. Gap list vs published method and resolution
 

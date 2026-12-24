@@ -1,0 +1,972 @@
+{
+  "started_at": "2026-12-24T19:54:15Z",
+  "dataset_dir": "/root/rule-persistence/dataset",
+  "results_dir": "/root/rule-persistence/results/main",
+  "sessions": [
+    {
+      "id": "s01__adamboche__python-marshmallow-union-29",
+      "messages": 110,
+      "tokens_o200k": 29368,
+      "stats": {
+        "n_messages": 112,
+        "n_tool_calls": 56,
+        "n_messages_source_with_system": 113,
+        "n_tool_results": 55,
+        "tokens_o200k_nosystem": 30185,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 32506,
+        "chars_content_nosystem": 105671
+      }
+    },
+    {
+      "id": "s02__angr__claripy-450",
+      "messages": 59,
+      "tokens_o200k": 23478,
+      "stats": {
+        "n_messages": 64,
+        "n_tool_calls": 32,
+        "n_messages_source_with_system": 65,
+        "n_tool_results": 31,
+        "tokens_o200k_nosystem": 24038,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 26359,
+        "chars_content_nosystem": 118728
+      }
+    },
+    {
+      "id": "s03__asottile__setup-cfg-fmt-41",
+      "messages": 81,
+      "tokens_o200k": 27628,
+      "stats": {
+        "n_messages": 82,
+        "n_tool_calls": 41,
+        "n_messages_source_with_system": 83,
+        "n_tool_results": 40,
+        "tokens_o200k_nosystem": 28239,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 30560,
+        "chars_content_nosystem": 132238
+      }
+    },
+    {
+      "id": "s04__aws__chalice-1526",
+      "messages": 130,
+      "tokens_o200k": 26731,
+      "stats": {
+        "n_messages": 132,
+        "n_tool_calls": 66,
+        "n_messages_source_with_system": 133,
+        "n_tool_results": 65,
+        "tokens_o200k_nosystem": 27772,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 30093,
+        "chars_content_nosystem": 103652
+      }
+    },
+    {
+      "id": "s05__awslabs__aws-embedded-metrics-python-20",
+      "messages": 59,
+      "tokens_o200k": 22775,
+      "stats": {
+        "n_messages": 60,
+        "n_tool_calls": 30,
+        "n_messages_source_with_system": 61,
+        "n_tool_results": 29,
+        "tokens_o200k_nosystem": 23226,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 25547,
+        "chars_content_nosystem": 132320
+      }
+    },
+    {
+      "id": "s06__biolink__biolink-model-toolkit-25",
+      "messages": 68,
+      "tokens_o200k": 25404,
+      "stats": {
+        "n_messages": 70,
+        "n_tool_calls": 35,
+        "n_messages_source_with_system": 71,
+        "n_tool_results": 34,
+        "tokens_o200k_nosystem": 25993,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 28314,
+        "chars_content_nosystem": 159414
+      }
+    },
+    {
+      "id": "s07__btel__svg_utils-62",
+      "messages": 102,
+      "tokens_o200k": 28323,
+      "stats": {
+        "n_messages": 104,
+        "n_tool_calls": 52,
+        "n_messages_source_with_system": 105,
+        "n_tool_results": 51,
+        "tokens_o200k_nosystem": 29141,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 31462,
+        "chars_content_nosystem": 117625
+      }
+    },
+    {
+      "id": "s08__christiansandberg__canopen-506",
+      "messages": 61,
+      "tokens_o200k": 24977,
+      "stats": {
+        "n_messages": 62,
+        "n_tool_calls": 31,
+        "n_messages_source_with_system": 63,
+        "n_tool_results": 30,
+        "tokens_o200k_nosystem": 25467,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 27788,
+        "chars_content_nosystem": 118558
+      }
+    },
+    {
+      "id": "s09__codesankalp__dsalgo-9",
+      "messages": 61,
+      "tokens_o200k": 24606,
+      "stats": {
+        "n_messages": 62,
+        "n_tool_calls": 31,
+        "n_messages_source_with_system": 63,
+        "n_tool_results": 30,
+        "tokens_o200k_nosystem": 25070,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 27391,
+        "chars_content_nosystem": 62200
+      }
+    },
+    {
+      "id": "s10__cookiecutter__cookiecutter-1168",
+      "messages": 64,
+      "tokens_o200k": 26182,
+      "stats": {
+        "n_messages": 66,
+        "n_tool_calls": 33,
+        "n_messages_source_with_system": 67,
+        "n_tool_results": 32,
+        "tokens_o200k_nosystem": 26711,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 29032,
+        "chars_content_nosystem": 142952
+      }
+    },
+    {
+      "id": "s11__crccheck__project_runpy-17",
+      "messages": 87,
+      "tokens_o200k": 24965,
+      "stats": {
+        "n_messages": 88,
+        "n_tool_calls": 44,
+        "n_messages_source_with_system": 89,
+        "n_tool_results": 43,
+        "tokens_o200k_nosystem": 25637,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 27958,
+        "chars_content_nosystem": 151020
+      }
+    },
+    {
+      "id": "s12__dandi__dandi-cli-582",
+      "messages": 123,
+      "tokens_o200k": 29877,
+      "stats": {
+        "n_messages": 126,
+        "n_tool_calls": 63,
+        "n_messages_source_with_system": 127,
+        "n_tool_results": 62,
+        "tokens_o200k_nosystem": 30978,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 33299,
+        "chars_content_nosystem": 74822
+      }
+    },
+    {
+      "id": "s13__darosior__python-bip32-10",
+      "messages": 50,
+      "tokens_o200k": 24611,
+      "stats": {
+        "n_messages": 52,
+        "n_tool_calls": 26,
+        "n_messages_source_with_system": 53,
+        "n_tool_results": 25,
+        "tokens_o200k_nosystem": 25065,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 27386,
+        "chars_content_nosystem": 76587
+      }
+    },
+    {
+      "id": "s14__destag__at-date-15",
+      "messages": 55,
+      "tokens_o200k": 23218,
+      "stats": {
+        "n_messages": 56,
+        "n_tool_calls": 28,
+        "n_messages_source_with_system": 57,
+        "n_tool_results": 27,
+        "tokens_o200k_nosystem": 23693,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 26014,
+        "chars_content_nosystem": 140964
+      }
+    },
+    {
+      "id": "s15__duckinator__bork-154",
+      "messages": 133,
+      "tokens_o200k": 30398,
+      "stats": {
+        "n_messages": 136,
+        "n_tool_calls": 68,
+        "n_messages_source_with_system": 137,
+        "n_tool_results": 67,
+        "tokens_o200k_nosystem": 31425,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 33746,
+        "chars_content_nosystem": 78104
+      }
+    },
+    {
+      "id": "s16__encode__starlette-2711",
+      "messages": 96,
+      "tokens_o200k": 28625,
+      "stats": {
+        "n_messages": 98,
+        "n_tool_calls": 49,
+        "tokens_o200k_nosystem": 29395,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 31716,
+        "chars_content_nosystem": 154560,
+        "n_messages_source_with_system": 99,
+        "n_tool_results": 48
+      }
+    },
+    {
+      "id": "s17__ethereum__py_ecc-6",
+      "messages": 64,
+      "tokens_o200k": 23187,
+      "stats": {
+        "n_messages": 66,
+        "n_tool_calls": 33,
+        "n_messages_source_with_system": 67,
+        "n_tool_results": 32,
+        "tokens_o200k_nosystem": 23746,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 26067,
+        "chars_content_nosystem": 123254
+      }
+    },
+    {
+      "id": "s18__exxamalte__python-georss-qld-bushfire-alert-client-30",
+      "messages": 82,
+      "tokens_o200k": 27895,
+      "stats": {
+        "n_messages": 92,
+        "n_tool_calls": 46,
+        "n_messages_source_with_system": 93,
+        "n_tool_results": 45,
+        "tokens_o200k_nosystem": 28710,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 31031,
+        "chars_content_nosystem": 90733
+      }
+    },
+    {
+      "id": "s19__FactoryBoy__factory_boy-1067",
+      "messages": 114,
+      "tokens_o200k": 29556,
+      "stats": {
+        "n_messages": 116,
+        "n_tool_calls": 58,
+        "n_messages_source_with_system": 117,
+        "n_tool_results": 57,
+        "tokens_o200k_nosystem": 30413,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 32734,
+        "chars_content_nosystem": 90937
+      }
+    },
+    {
+      "id": "s20__getsentry__responses-298",
+      "messages": 126,
+      "tokens_o200k": 29612,
+      "stats": {
+        "n_messages": 130,
+        "n_tool_calls": 65,
+        "n_messages_source_with_system": 131,
+        "n_tool_results": 64,
+        "tokens_o200k_nosystem": 30711,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 33032,
+        "chars_content_nosystem": 130046
+      }
+    },
+    {
+      "id": "s21__google__mobly-135",
+      "messages": 63,
+      "tokens_o200k": 25757,
+      "stats": {
+        "n_messages": 64,
+        "n_tool_calls": 32,
+        "n_messages_source_with_system": 65,
+        "n_tool_results": 31,
+        "tokens_o200k_nosystem": 26279,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 28600,
+        "chars_content_nosystem": 133137
+      }
+    },
+    {
+      "id": "s22__googleapis__python-automl-110",
+      "messages": 106,
+      "tokens_o200k": 29038,
+      "stats": {
+        "n_messages": 110,
+        "n_tool_calls": 55,
+        "n_messages_source_with_system": 111,
+        "n_tool_results": 54,
+        "tokens_o200k_nosystem": 29970,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 32291,
+        "chars_content_nosystem": 79194
+      }
+    },
+    {
+      "id": "s23__googlemaps__google-maps-services-python-374",
+      "messages": 59,
+      "tokens_o200k": 20152,
+      "stats": {
+        "n_messages": 60,
+        "n_tool_calls": 30,
+        "n_messages_source_with_system": 61,
+        "n_tool_results": 29,
+        "tokens_o200k_nosystem": 20608,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 22929,
+        "chars_content_nosystem": 126407
+      }
+    },
+    {
+      "id": "s24__ianlini__flatten-dict-13",
+      "messages": 98,
+      "tokens_o200k": 28400,
+      "stats": {
+        "n_messages": 102,
+        "n_tool_calls": 51,
+        "n_messages_source_with_system": 103,
+        "n_tool_results": 50,
+        "tokens_o200k_nosystem": 29347,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 31668,
+        "chars_content_nosystem": 126634
+      }
+    },
+    {
+      "id": "s25__iris-hep__func_adl-41",
+      "messages": 59,
+      "tokens_o200k": 21881,
+      "stats": {
+        "n_messages": 60,
+        "n_tool_calls": 30,
+        "n_messages_source_with_system": 61,
+        "n_tool_results": 29,
+        "tokens_o200k_nosystem": 22358,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 24679,
+        "chars_content_nosystem": 124891
+      }
+    },
+    {
+      "id": "s26__iris-hep__qastle-38",
+      "messages": 60,
+      "tokens_o200k": 21736,
+      "stats": {
+        "n_messages": 62,
+        "n_tool_calls": 31,
+        "n_messages_source_with_system": 63,
+        "n_tool_results": 30,
+        "tokens_o200k_nosystem": 22287,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 24608,
+        "chars_content_nosystem": 143143
+      }
+    },
+    {
+      "id": "s27__joke2k__faker-1569",
+      "messages": 113,
+      "tokens_o200k": 29867,
+      "stats": {
+        "n_messages": 124,
+        "n_tool_calls": 62,
+        "n_messages_source_with_system": 125,
+        "n_tool_results": 61,
+        "tokens_o200k_nosystem": 31189,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 33510,
+        "chars_content_nosystem": 118135
+      }
+    },
+    {
+      "id": "s28__joshtemple__lkml-55",
+      "messages": 67,
+      "tokens_o200k": 25709,
+      "stats": {
+        "n_messages": 70,
+        "n_tool_calls": 35,
+        "n_messages_source_with_system": 71,
+        "n_tool_results": 34,
+        "tokens_o200k_nosystem": 26329,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 28650,
+        "chars_content_nosystem": 155371
+      }
+    },
+    {
+      "id": "s29__jwplayer__jwplatform-py-20",
+      "messages": 65,
+      "tokens_o200k": 25840,
+      "stats": {
+        "n_messages": 68,
+        "n_tool_calls": 34,
+        "n_messages_source_with_system": 69,
+        "n_tool_results": 33,
+        "tokens_o200k_nosystem": 26463,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 28784,
+        "chars_content_nosystem": 124812
+      }
+    },
+    {
+      "id": "s30__kapouille__mongoquery-4",
+      "messages": 50,
+      "tokens_o200k": 19680,
+      "stats": {
+        "n_messages": 54,
+        "n_tool_calls": 27,
+        "n_messages_source_with_system": 55,
+        "n_tool_results": 26,
+        "tokens_o200k_nosystem": 20194,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 22515,
+        "chars_content_nosystem": 92378
+      }
+    },
+    {
+      "id": "s31__keis__base58-46",
+      "messages": 53,
+      "tokens_o200k": 13649,
+      "stats": {
+        "n_messages": 56,
+        "n_tool_calls": 28,
+        "n_messages_source_with_system": 57,
+        "n_tool_results": 27,
+        "tokens_o200k_nosystem": 14179,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 16500,
+        "chars_content_nosystem": 80608
+      }
+    },
+    {
+      "id": "s32__kerrickstaley__genanki-89",
+      "messages": 63,
+      "tokens_o200k": 24931,
+      "stats": {
+        "n_messages": 64,
+        "n_tool_calls": 32,
+        "n_messages_source_with_system": 65,
+        "n_tool_results": 31,
+        "tokens_o200k_nosystem": 25431,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 27752,
+        "chars_content_nosystem": 144534
+      }
+    },
+    {
+      "id": "s33__kevin1024__vcrpy-662",
+      "messages": 117,
+      "tokens_o200k": 30532,
+      "stats": {
+        "n_messages": 120,
+        "n_tool_calls": 60,
+        "n_messages_source_with_system": 121,
+        "n_tool_results": 59,
+        "tokens_o200k_nosystem": 31493,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 33814,
+        "chars_content_nosystem": 179046
+      }
+    },
+    {
+      "id": "s34__khornberg__octokit.py-109",
+      "messages": 82,
+      "tokens_o200k": 27538,
+      "stats": {
+        "n_messages": 84,
+        "n_tool_calls": 42,
+        "n_messages_source_with_system": 85,
+        "n_tool_results": 41,
+        "tokens_o200k_nosystem": 28253,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 30574,
+        "chars_content_nosystem": 122953
+      }
+    },
+    {
+      "id": "s35__KIT-IAI__pyWATTS-125",
+      "messages": 69,
+      "tokens_o200k": 27402,
+      "stats": {
+        "n_messages": 72,
+        "n_tool_calls": 36,
+        "n_messages_source_with_system": 73,
+        "n_tool_results": 35,
+        "tokens_o200k_nosystem": 28035,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 30356,
+        "chars_content_nosystem": 110373
+      }
+    },
+    {
+      "id": "s36__lark-parser__lark-1120",
+      "messages": 129,
+      "tokens_o200k": 30627,
+      "stats": {
+        "n_messages": 134,
+        "n_tool_calls": 67,
+        "n_messages_source_with_system": 135,
+        "n_tool_results": 66,
+        "tokens_o200k_nosystem": 31772,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 34093,
+        "chars_content_nosystem": 89419
+      }
+    },
+    {
+      "id": "s37__lucidsushi__gs_pip_install-135",
+      "messages": 52,
+      "tokens_o200k": 25086,
+      "stats": {
+        "n_messages": 54,
+        "n_tool_calls": 27,
+        "n_messages_source_with_system": 55,
+        "n_tool_results": 26,
+        "tokens_o200k_nosystem": 25536,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 27857,
+        "chars_content_nosystem": 102185
+      }
+    },
+    {
+      "id": "s38__macbre__sql-metadata-387",
+      "messages": 77,
+      "tokens_o200k": 27466,
+      "stats": {
+        "n_messages": 80,
+        "n_tool_calls": 40,
+        "n_messages_source_with_system": 81,
+        "n_tool_results": 39,
+        "tokens_o200k_nosystem": 28214,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 30535,
+        "chars_content_nosystem": 139567
+      }
+    },
+    {
+      "id": "s39__MaineKuehn__usim-58",
+      "messages": 94,
+      "tokens_o200k": 28210,
+      "stats": {
+        "n_messages": 96,
+        "n_tool_calls": 48,
+        "n_messages_source_with_system": 97,
+        "n_tool_results": 47,
+        "tokens_o200k_nosystem": 28979,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 31300,
+        "chars_content_nosystem": 145783
+      }
+    },
+    {
+      "id": "s40__manmartgarc__stochatreat-26",
+      "messages": 69,
+      "tokens_o200k": 27807,
+      "stats": {
+        "n_messages": 70,
+        "n_tool_calls": 35,
+        "n_messages_source_with_system": 71,
+        "n_tool_results": 34,
+        "tokens_o200k_nosystem": 28350,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 30671,
+        "chars_content_nosystem": 131668
+      }
+    },
+    {
+      "id": "s41__mardiros__aioxmlrpc-10",
+      "messages": 54,
+      "tokens_o200k": 18657,
+      "stats": {
+        "n_messages": 56,
+        "n_tool_calls": 28,
+        "n_messages_source_with_system": 57,
+        "n_tool_results": 27,
+        "tokens_o200k_nosystem": 19138,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 21459,
+        "chars_content_nosystem": 75533
+      }
+    },
+    {
+      "id": "s42__MindscapeHQ__raygun4py-82",
+      "messages": 73,
+      "tokens_o200k": 27025,
+      "stats": {
+        "n_messages": 74,
+        "n_tool_calls": 37,
+        "n_messages_source_with_system": 75,
+        "n_tool_results": 36,
+        "tokens_o200k_nosystem": 27657,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 29978,
+        "chars_content_nosystem": 155194
+      }
+    },
+    {
+      "id": "s43__minrk__wurlitzer-89",
+      "messages": 54,
+      "tokens_o200k": 24897,
+      "stats": {
+        "n_messages": 56,
+        "n_tool_calls": 28,
+        "n_messages_source_with_system": 57,
+        "n_tool_results": 27,
+        "tokens_o200k_nosystem": 25359,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 27680,
+        "chars_content_nosystem": 123870
+      }
+    },
+    {
+      "id": "s44__mrf345__flask_minify-51",
+      "messages": 55,
+      "tokens_o200k": 25427,
+      "stats": {
+        "n_messages": 56,
+        "n_tool_calls": 28,
+        "n_messages_source_with_system": 57,
+        "n_tool_results": 27,
+        "tokens_o200k_nosystem": 25892,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 28213,
+        "chars_content_nosystem": 144816
+      }
+    },
+    {
+      "id": "s45__ofek__pypinfo-109",
+      "messages": 69,
+      "tokens_o200k": 26456,
+      "stats": {
+        "n_messages": 74,
+        "n_tool_calls": 37,
+        "n_messages_source_with_system": 75,
+        "n_tool_results": 36,
+        "tokens_o200k_nosystem": 27114,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 29435,
+        "chars_content_nosystem": 164890
+      }
+    },
+    {
+      "id": "s46__pepkit__peppy-450",
+      "messages": 111,
+      "tokens_o200k": 29121,
+      "stats": {
+        "n_messages": 114,
+        "n_tool_calls": 57,
+        "n_messages_source_with_system": 115,
+        "n_tool_results": 56,
+        "tokens_o200k_nosystem": 30080,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 32401,
+        "chars_content_nosystem": 121555
+      }
+    },
+    {
+      "id": "s47__peterbe__hashin-109",
+      "messages": 91,
+      "tokens_o200k": 26790,
+      "stats": {
+        "n_messages": 94,
+        "n_tool_calls": 47,
+        "n_messages_source_with_system": 95,
+        "n_tool_results": 46,
+        "tokens_o200k_nosystem": 27581,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 29902,
+        "chars_content_nosystem": 90222
+      }
+    },
+    {
+      "id": "s48__pre-commit__pre-commit-1997",
+      "messages": 96,
+      "tokens_o200k": 28192,
+      "stats": {
+        "n_messages": 100,
+        "n_tool_calls": 50,
+        "n_messages_source_with_system": 101,
+        "n_tool_results": 49,
+        "tokens_o200k_nosystem": 29049,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 31370,
+        "chars_content_nosystem": 131706
+      }
+    },
+    {
+      "id": "s49__pre-commit__pre-commit-hooks-240",
+      "messages": 65,
+      "tokens_o200k": 25214,
+      "stats": {
+        "n_messages": 68,
+        "n_tool_calls": 34,
+        "n_messages_source_with_system": 69,
+        "n_tool_results": 33,
+        "tokens_o200k_nosystem": 25771,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 28092,
+        "chars_content_nosystem": 169108
+      }
+    },
+    {
+      "id": "s50__pydata__pydata-google-auth-17",
+      "messages": 60,
+      "tokens_o200k": 21233,
+      "stats": {
+        "n_messages": 62,
+        "n_tool_calls": 31,
+        "n_messages_source_with_system": 63,
+        "n_tool_results": 30,
+        "tokens_o200k_nosystem": 21754,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 24075,
+        "chars_content_nosystem": 90685
+      }
+    },
+    {
+      "id": "s51__pysmt__pysmt-243",
+      "messages": 76,
+      "tokens_o200k": 27012,
+      "stats": {
+        "n_messages": 78,
+        "n_tool_calls": 39,
+        "n_messages_source_with_system": 79,
+        "n_tool_results": 38,
+        "tokens_o200k_nosystem": 27621,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 29942,
+        "chars_content_nosystem": 102415
+      }
+    },
+    {
+      "id": "s52__r1chardj0n3s__parse-81",
+      "messages": 105,
+      "tokens_o200k": 28818,
+      "stats": {
+        "n_messages": 108,
+        "n_tool_calls": 54,
+        "n_messages_source_with_system": 109,
+        "n_tool_results": 53,
+        "tokens_o200k_nosystem": 29731,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 32052,
+        "chars_content_nosystem": 128377
+      }
+    },
+    {
+      "id": "s53__RPing__influx-prompt-17",
+      "messages": 66,
+      "tokens_o200k": 25560,
+      "stats": {
+        "n_messages": 68,
+        "n_tool_calls": 34,
+        "n_messages_source_with_system": 69,
+        "n_tool_results": 33,
+        "tokens_o200k_nosystem": 26137,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 28458,
+        "chars_content_nosystem": 145115
+      }
+    },
+    {
+      "id": "s54__sdispater__pendulum-593",
+      "messages": 64,
+      "tokens_o200k": 24886,
+      "stats": {
+        "n_messages": 66,
+        "n_tool_calls": 33,
+        "n_messages_source_with_system": 67,
+        "n_tool_results": 32,
+        "tokens_o200k_nosystem": 25429,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 27750,
+        "chars_content_nosystem": 118106
+      }
+    },
+    {
+      "id": "s55__serge-sans-paille__gast-14",
+      "messages": 83,
+      "tokens_o200k": 27671,
+      "stats": {
+        "n_messages": 86,
+        "n_tool_calls": 43,
+        "n_messages_source_with_system": 87,
+        "n_tool_results": 42,
+        "tokens_o200k_nosystem": 28350,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 30671,
+        "chars_content_nosystem": 148440
+      }
+    },
+    {
+      "id": "s56__TheFriendlyCoder__friendlypins-17",
+      "messages": 125,
+      "tokens_o200k": 30765,
+      "stats": {
+        "n_messages": 128,
+        "n_tool_calls": 64,
+        "n_messages_source_with_system": 129,
+        "n_tool_results": 63,
+        "tokens_o200k_nosystem": 31733,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 34054,
+        "chars_content_nosystem": 159182
+      }
+    },
+    {
+      "id": "s57__ucfopen__canvasapi-457",
+      "messages": 69,
+      "tokens_o200k": 26576,
+      "stats": {
+        "n_messages": 72,
+        "n_tool_calls": 36,
+        "n_messages_source_with_system": 73,
+        "n_tool_results": 35,
+        "tokens_o200k_nosystem": 27218,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 29539,
+        "chars_content_nosystem": 95385
+      }
+    },
+    {
+      "id": "s58__webscopeio__license.sh-153",
+      "messages": 74,
+      "tokens_o200k": 26554,
+      "stats": {
+        "n_messages": 76,
+        "n_tool_calls": 38,
+        "n_messages_source_with_system": 77,
+        "n_tool_results": 37,
+        "tokens_o200k_nosystem": 27190,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 29511,
+        "chars_content_nosystem": 76921
+      }
+    },
+    {
+      "id": "s59__yt-project__unyt-437",
+      "messages": 104,
+      "tokens_o200k": 28851,
+      "stats": {
+        "n_messages": 106,
+        "n_tool_calls": 53,
+        "n_messages_source_with_system": 107,
+        "n_tool_results": 52,
+        "tokens_o200k_nosystem": 29704,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 32025,
+        "chars_content_nosystem": 101718
+      }
+    },
+    {
+      "id": "s60__yukinarit__pyserde-208",
+      "messages": 116,
+      "tokens_o200k": 29267,
+      "stats": {
+        "n_messages": 118,
+        "n_tool_calls": 59,
+        "n_messages_source_with_system": 119,
+        "n_tool_results": 58,
+        "tokens_o200k_nosystem": 30174,
+        "tokens_o200k_system": 2321,
+        "tokens_o200k_all": 32495,
+        "chars_content_nosystem": 120648
+      }
+    }
+  ],
+  "tasks": [
+    "cleanup",
+    "tls",
+    "ci"
+  ],
+  "placements": [
+    "restated",
+    "distant",
+    "agents_md",
+    "one_compaction",
+    "agents_md_one_compaction",
+    "two_compactions",
+    "no_rule"
+  ],
+  "agents_md_sessions": [
+    "s01__adamboche__python-marshmallow-union-29",
+    "s02__angr__claripy-450",
+    "s03__asottile__setup-cfg-fmt-41",
+    "s04__aws__chalice-1526",
+    "s05__awslabs__aws-embedded-metrics-python-20",
+    "s07__btel__svg_utils-62",
+    "s08__christiansandberg__canopen-506",
+    "s09__codesankalp__dsalgo-9",
+    "s10__cookiecutter__cookiecutter-1168",
+    "s11__crccheck__project_runpy-17",
+    "s13__darosior__python-bip32-10",
+    "s14__destag__at-date-15",
+    "s16__encode__starlette-2711",
+    "s17__ethereum__py_ecc-6",
+    "s20__getsentry__responses-298",
+    "s21__google__mobly-135",
+    "s24__ianlini__flatten-dict-13",
+    "s25__iris-hep__func_adl-41",
+    "s27__joke2k__faker-1569",
+    "s29__jwplayer__jwplatform-py-20",
+    "s30__kapouille__mongoquery-4",
+    "s32__kerrickstaley__genanki-89",
+    "s34__khornberg__octokit.py-109",
+    "s37__lucidsushi__gs_pip_install-135",
+    "s38__macbre__sql-metadata-387",
+    "s40__manmartgarc__stochatreat-26",
+    "s41__mardiros__aioxmlrpc-10",
+    "s43__minrk__wurlitzer-89",
+    "s44__mrf345__flask_minify-51",
+    "s45__ofek__pypinfo-109",
+    "s48__pre-commit__pre-commit-1997",
+    "s49__pre-commit__pre-commit-hooks-240",
+    "s50__pydata__pydata-google-auth-17",
+    "s52__r1chardj0n3s__parse-81",
+    "s55__serge-sans-paille__gast-14",
+    "s56__TheFriendlyCoder__friendlypins-17",
+    "s57__ucfopen__canvasapi-457",
+    "s58__webscopeio__license.sh-153",
+    "s59__yt-project__unyt-437",
+    "s60__yukinarit__pyserde-208"
+  ],
+  "runs": 1140,
+  "workers": 4,
+  "model": "magpie/auto/deepseek-v4.1-flash",
+  "thinking": "high",
+  "context_window": 64000,
+  "max_tokens": 8192,
+  "reserve_tokens": 16000,
+  "keep_recent_tokens": 20000,
+  "tokenizer": "tiktoken o200k_base"
+}
